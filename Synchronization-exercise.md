@@ -61,3 +61,19 @@ The output file can be found in
 `/hdfs/local/$USER/ttHAnalysis/2017/2018Nov07/sync_ntuple/sync_Tallinn_v30.root`.
 
 This file contains many trees, including `syncTree`, which is used for object-level synchronization.
+
+# Comparing the sync Ntuples
+
+There are three-four major tools available in our FW that makes it relatively easy to find out discrepancies in the sync Ntuples:
+- `compare_sync_objects.py` which compares object level sync Ntuples by counting the number of dR-matched objects;
+- `compareRootRLENumbers.py` which compares event level sync Ntuples by performing various set operations based on the run, lumi and event numbers in each channel and region;
+- `compareSyncNtuples.C` which is a macro for producing plots of variables taken from object level sync Ntuple;
+- `tthSyncNtuple.py` to rerun the sync Ntuple production on the events that other groups select but we reject.
+
+## Comparing at the object level
+
+...
+
+## Comparing at the event level
+
+...
