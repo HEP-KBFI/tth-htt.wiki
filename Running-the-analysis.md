@@ -1,6 +1,4 @@
-# Instructions on how to run the analysis jobs
-
-## Running the analysis
+# Instructions
 
 Run the file:
 ```bash
@@ -17,7 +15,3 @@ make -f /home/$USER/ttHAnalysis/2017/2018Mar20/Makefile_3l_1tau -j 4
 ```
 This runs a python script (`sbatch_analyze_3l_1tau.py`) which submits the analysis jobs to SLURM and waits them to complete.
 The datacards are located under `datacards`; the run-lumi-event numbers of selected events are under `output_rle`.
-
-## How to produce a synchronization Ntuple
-
-TBD
