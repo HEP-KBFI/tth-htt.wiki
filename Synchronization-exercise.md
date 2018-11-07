@@ -51,8 +51,13 @@ To get the final sync Ntuple that can be compared to that provided by other grou
 ```bash
 ./test/tthSyncNtuple.py -e 2017 -v 2018Nov07 -O -o sync_Tallinn_v30.root
 ```
-**NB!!** Notice again the -O flag!
+**NB!!** Notice again the `-O` flag!
 It has the same meaning as before: the jets in the input Ntuple are not smeared and MET not recomputed.
+
+This script (`tthSyncNtuple.py`) is actually a wrapper for running multiple analyses all at once where each analysis job is told to produce a sync Ntuple from a single signal Ntuple.
+The workflow then `hadd`s the files together into a file specified by `-o` option.
 
 The output file can be found in
 `/hdfs/local/$USER/ttHAnalysis/2017/2018Nov07/sync_ntuple/sync_Tallinn_v30.root`.
+
+This file contains many trees, including `syncTree`, which is used for object-level synchronization.
