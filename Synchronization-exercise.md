@@ -33,3 +33,26 @@ cmsRun $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/nano_cfg_sync_2017.py &> log.txt
 ## Post-processing
 
 You need to rename the output file to `tree_1.root`, copy the output file to `/hdfs` and edit `python/samples/tthAnalyzeSamples_2017_nanoAOD_sync.py` to include the full path to the output file.
+Then you can proceed with post-processing the Ntuple by executing
+```bash
+./test/tthProdNtuple.py -e 2017 -v 2018Nov07 -m sync -O
+```
+**NB!** The Ntuples used in regular analysis are not produced with the `-O` flag.
+The flag does not smear the jets and thus not recompute MET with the smeared jets, i.e. we use "nominal" jets.
+We use this option only in the synchronization because other groups do not smear the jets; if we were to enable this feature during the synchronization exercise it would difficult to disentangle this effect from other (potentially more serious) problems that may arise in the synchronization.
+The output file should be written to `python/samples/tthAnalyzeSamples_2017_sync_nom.py`.
+
+However, in some cases it would be nice to see how large impact smearing the jets would have.
+In that case it makes sense to post-process the sync Ntuple again without the -O flag, put the output Ntuple into a different sample dictionary (`python/samples/tthAnalyzeSamples_2017_sync.py`) and perform synchronization exercise with ourselves.
+
+## Producing the sync Ntuple
+
+To get the final sync Ntuple that can be compared to that provided by other groups, you need to run the following command:
+```bash
+./test/tthSyncNtuple.py -e 2017 -v 2018Nov07 -O -o sync_Tallinn_v30.root
+```
+**NB!!** Notice again the -O flag!
+It has the same meaning as before: the jets in the input Ntuple are not smeared and MET not recomputed.
+
+The output file can be found in
+`/hdfs/local/$USER/ttHAnalysis/2017/2018Nov07/sync_ntuple/sync_Tallinn_v30.root`.
