@@ -18,9 +18,18 @@ The standard analyses -- `0l+2tau`, `1l+2tau` etc all the way to `4l`, including
 The sync Ntuples are produced not only for the signal regions (SRs) but also for fake application regions (ARs), flip ARs and MC closure regions (when applicable).
 We also have the capability to produce the sync Ntuples with the following shape uncertainties: `central`, `JES`, `JER`, `tauES`, `UnclusteredEn`, `btag`.
 
+The following examples are based on 2017 era.
+
 # Sync Ntuple production
 
 ## Ntupelization
 
 The starting point for all groups is a ttH signal MC MINIAODSIM file, which is Ntupelized by each group individually.
-In our framework we use our own custom nanoAO fork.
+In our framework we use our [custom nanoAO fork](https://github.com/HEP-KBFI/cmssw) to Ntupelize the MINIAOD file:
+```bash
+cmsRun $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/nano_cfg_sync_2017.py &> log.txt
+```
+
+## Post-processing
+
+You need to rename the output file to `tree_1.root`, copy the output file to `/hdfs` and edit `python/samples/tthAnalyzeSamples_2017_nanoAOD_sync.py` to include the full path to the output file.
