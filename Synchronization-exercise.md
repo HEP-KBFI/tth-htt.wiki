@@ -126,6 +126,8 @@ optional arguments:
   -o, --count-objects                          Count the number of preselected objects (default: False)
 ```
 
+Unfortunately, the plot function is a bit buggy, so you should avoid it.
+
 ### Counting the events and objects
 
 The counting function is useful when update the general sync table that is also filled by other groups:
@@ -195,15 +197,57 @@ The meaning of columns:
 
 From the above example we can tell the following:
 - both groups select roughly the same objects for leading and subleading muons, electrons and taus
-    - some discrepancy (< 1%) is expected because the frameworks may use different precision for the variables
+    - some discrepancy (< 1%) is expected and acceptable because the frameworks may use different precision for the variables
     - the number of unmatched electrons and taus looks relatively high, which may arise due to different cone size used in the cleaning of electrons and taus (but it can also mean nothing)
 - there are serious discrepancies in the way the jets are selected, though.
-    This high level of disagreement is likely due to a different strategy of cleaning the jets, due to JECs or due to smearing of the jets.
+    This high level of disagreement is likely due to a different strategy of cleaning the jets, due to JECs or due to smearing of the jets, or just that the jets were not ordered by pT.
     The sync plots are probably very noisy/fuzzy in all jet variables.
 
-### More plots
+By modifying the main loop of `compare_sync_objects.py` we can gain some insight into the matter:
 
-...
+```python
+  # Modify only between these long lines
+  ##################################################################################################
+  if not evt.jet1.is_matched or not evt.jet2.is_matched or not evt.jet3.is_matched or not evt.jet4.is_matched:
+    print('RLE: %s' % rle)
+    evt.jet1.printVars(['pt', 'E', 'eta', 'phi'])
+    evt.jet2.printVars(['pt', 'E', 'eta', 'phi'])
+    evt.jet3.printVars(['pt', 'E', 'eta', 'phi'])
+    evt.jet4.printVars(['pt', 'E', 'eta', 'phi'])
+    evt.tau1.printVars(['pt', 'eta', 'phi'])
+    evt.tau2.printVars(['pt', 'eta', 'phi'])
+
+  ##################################################################################################
+```
+
+Sure enough, after running the inspection on the first 20 events we see the following:
+```
+RLE: 1:8009:13579612
+  jet1  pt       149.500000  vs     149.528900  =>     -0.028900
+  jet1  E        452.318207  vs     452.394928  =>     -0.076721
+  jet1  eta        1.771240  vs       1.771216  =>      0.000025
+  jet1  phi        1.146484  vs       1.146584  =>     -0.000099
+  jet2  pt        58.656250  vs      67.665901  =>     -9.009651
+  jet2  E        209.465302  vs      68.779884  =>    140.685417
+  jet2  eta        1.945557  vs      -0.174771  =>      2.120327
+  jet2  phi        1.736572  vs       2.937042  =>     -1.200469
+  jet3  pt        53.437500  vs      58.651024  =>     -5.213524
+  jet3  E         55.312141  vs     209.422897  =>   -154.110756
+  jet3  eta        0.110275  vs       1.945438  =>     -1.835163
+  jet3  phi       -1.876709  vs       1.736583  =>     -3.613292
+  jet4  pt          -        vs      53.436680  =>       -      
+  jet4  E           -        vs      55.311844  =>       -      
+  jet4  eta         -        vs       0.110281  =>       -      
+  jet4  phi         -        vs      -1.876784  =>       -      
+  tau1  pt        60.447723  vs      60.447723  =>      0.000000
+  tau1  eta       -0.177399  vs      -0.177404  =>      0.000005
+  tau1  phi        2.938477  vs       2.938482  =>     -0.000005
+  tau2  pt        21.484795  vs      21.484795  =>      0.000000
+  tau2  eta        0.717651  vs       0.717695  =>     -0.000043
+  tau2  phi       -1.442871  vs      -1.442788  =>     -0.000083
+```
+So, it looks like the other group hasn't cleaned their jets wrt the hadronic taus.
+Further investigation indicates that the group hasn't cleaned their jets at all.
 
 ## Comparing at the event level
 
