@@ -197,13 +197,35 @@ So, this table serves as a cross-check for mutual exclusivity of the SRs, and SR
     |   Group2   | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR |
     +------------+---------+-----------+-----------+------------+------------+
     |  2lSS_SR   |   460   |     10    |     0     |     0      |     0      |
-    |   3l_SR    |    10   |    167    |     0     |     0      |     0      |
-    | WZctrl_SR  |    0    |     0     |     14    |     0      |     0      |
+    | 2lSS_Fake  |    10   |    167    |     1     |     0      |     0      |
+    | WZctrl_SR  |    0    |     1     |     14    |     0      |     0      |
     | ttWctrl_SR |    0    |     0     |     0     |     79     |     0      |
     | ttZctrl_SR |    0    |     0     |     0     |     0      |     43     |
     +------------+---------+-----------+-----------+------------+------------+
     ```
     Here we see that `Group2` has selected 177 events in the fake AR of 2lSS channel.
     However, 10 events from this region also enter the SR of the same channel, which is wrong.
+    There is 1 event selected in both the fake AR of 2lSS channel and SR of WZ CR, which is actually fine.
+    Some minor overlaps between the SR of one channel and AR of another channel are expected and acceptable.
 
-2. ...
+2. Files `cross_Group1_Group2.*`, `cross_Group2_Group3.*`, `cross_Group1_Group3.*` show the overlaps of all channels and regions common between the two groups.
+The tables don't tell who has implemented the event selection incorrectly, but they tell that some kind of event migration is going on between the two groups.
+
+    Example 2.1:
+    ```
+    +-----------------+---------+-----------+-----------+------------+------------+------+-------+
+    | Group1 v Group2 | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR | none | total |
+    +-----------------+---------+-----------+-----------+------------+------------+------+-------+
+    |    2lSS_SR      |   433   |     0     |     0     |     0      |     0      |  20  |  453  |
+    |   2lSS_Fake     |    2    |    142    |     0     |     0      |     0      |  5   |  149  |
+    |   WZctrl_SR     |    0    |     0     |     5     |     0      |     0      |  2   |   7   |
+    |   ttWctrl_SR    |    11   |     1     |     0     |     70     |     0      |  5   |   87  |
+    |   ttZctrl_SR    |    2    |    142    |     0     |     0      |     0      |  5   |  149  |
+    |      none       |    17   |     14    |     4     |     9      |     43     |  x   |   85  |
+    |     total       |   463   |    157    |     9     |     79     |     43     |  32  |   x   |
+    +-----------------+---------+-----------+-----------+------------+------------+------+-------+
+    ```
+
+    ...
+
+3. ....
