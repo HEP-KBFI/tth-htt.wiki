@@ -135,10 +135,10 @@ With the following command:
 ```bash
 compareRootRLENumbers.py \
   -i group_1.root group_3.root group_2.root \
-  -n GroupName1 GroupName3 GroupName2 \
+  -n Group1 Group3 Group2 \
   -T -v -f \
   -o ~/path/to/results \
-  -t syncTree_2lSS_SR syncTree_3l_SR syncTree_WZctrl_SR syncTree_ttWctrl_SR syncTree_ttZctrl_SR
+  -t syncTree_2lSS_SR 2lSS_Fake syncTree_WZctrl_SR syncTree_ttWctrl_SR syncTree_ttZctrl_SR
 ```
 you'll generate various tables which are helpful for determining any discrepancies between two groups.
 The meaning of the flags and options are the following:
@@ -151,3 +151,59 @@ The meaning of the flags and options are the following:
 - `-t` lists the tree names on which you want to synchronize on; if this option is not used, all trees are taken into account
 
 For more options, see `compareRootRLENumbers.py -h`.
+Note that there is no upper limit on how many sync Ntuples you want to perform the synchronization on; the minimum number of input files is obviously two.
+
+The tables are generated in two or three file formats:
+- `.txt` files are humand-readable tables
+- `.csv` are tables in CSV (comma-separated value) format
+- `.xls` are Excel tables which are produced only if `unoconv` program is installed
+
+It should be noted that this script is self-sufficient and requires the following prerequisites:
+- `pyROOT`
+- `prettytable` module
+- `unoconv` program (optional)
+
+The program works on any platform as long as those two (or three) requirements are satisfied.
+The first two requirements are automatically satisfied in any (recent) CMSSW release.
+
+### Analyzing the sync tables
+
+The command produces 5 types of files as a result:
+
+1. `cross_Group1.*`, `cross_Group2.*`, `cross_Group3.*` etc shows how many events in one channel & region are shared by another channel & region of the same group.
+You don't want to see any overlaps between two different SRs and between fake/flip AR and SR of the same channel.
+So, this table serves as a cross-check for mutual exclusivity of the SRs, and SRs and fake/flip ARs of the same channel.
+
+    Example 1.1: `cross_Group1.txt`
+
+    ```
+    +------------+---------+-----------+-----------+------------+------------+
+    |   Group1   | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR |
+    +------------+---------+-----------+-----------+------------+------------+
+    |  2lSS_SR   |   463   |     0     |     0     |     0      |     0      |
+    |   3l_SR    |    0    |    157    |     0     |     0      |     0      |
+    | WZctrl_SR  |    0    |     0     |     9     |     0      |     2      |
+    | ttWctrl_SR |    0    |     0     |     0     |     79     |     0      |
+    | ttZctrl_SR |    0    |     0     |     2     |     0      |     43     |
+    +------------+---------+-----------+-----------+------------+------------+
+    ```
+    According to this table `Group1` has 11 events in the SR of WZ CR, and 2 from those events also enter the SR of ttZ CR.
+    This is a bad sign because the SRs of two different channels should not overlap.
+
+    Example 1.2: `cross_Group2.txt`
+
+    ```
+    +------------+---------+-----------+-----------+------------+------------+
+    |   Group2   | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR |
+    +------------+---------+-----------+-----------+------------+------------+
+    |  2lSS_SR   |   460   |     10    |     0     |     0      |     0      |
+    |   3l_SR    |    10   |    167    |     0     |     0      |     0      |
+    | WZctrl_SR  |    0    |     0     |     14    |     0      |     0      |
+    | ttWctrl_SR |    0    |     0     |     0     |     79     |     0      |
+    | ttZctrl_SR |    0    |     0     |     0     |     0      |     43     |
+    +------------+---------+-----------+-----------+------------+------------+
+    ```
+    Here we see that `Group2` has selected 177 events in the fake AR of 2lSS channel.
+    However, 10 events from this region also enter the SR of the same channel, which is wrong.
+
+2. ...
