@@ -82,4 +82,4 @@ There are three-four major tools available in our FW that makes it relatively ea
 
 ## Comparing at the event level
 
-...
+The synchronization at the event level is based on the run, lumi and event (RLE) numbers in each channel and analysis region.
