@@ -83,3 +83,71 @@ There are three-four major tools available in our FW that makes it relatively ea
 ## Comparing at the event level
 
 The synchronization at the event level is based on the run, lumi and event (RLE) numbers in each channel and analysis region.
+If a group provides only the RLE numbers and nothing else, you can still use this information to build a minimal sync Ntuple for the event selection; example:
+
+```python
+#!/usr/bin/env python
+
+import ROOT
+import array
+
+input_map = {
+  'syncTree_2lSS_SR'    : '2lss_sr.txt',
+  'syncTree_3l_SR'      : '3l_sr.txt',
+  'syncTree_ttWctrl_SR' : 'ttW_CR.txt',
+  'syncTree_ttZctrl_SR' : 'ttZ_CR.txt',
+  'syncTree_WZctrl_SR'  : 'wz_CR.txt',
+}
+
+fn = 'sync_tree.root'
+f = ROOT.TFile.Open(fn, 'recreate')
+for tree in input_map:
+  tree_obj = ROOT.TTree(tree, tree)
+  
+  run = array.array('I', [0])
+  lumi = array.array('I', [0])
+  evt = array.array('L', [0])
+  
+  tree_obj.Branch("run", run, "run/i")
+  tree_obj.Branch("ls", lumi, "ls/i")
+  tree_obj.Branch("nEvent", evt, "nEvent/l")
+  
+  input_rles = input_map[tree]
+  with open(input_rles, 'r') as input_f:
+    for line in input_f:
+      rles = list(map(int, line.rstrip('\n').split(':')))
+      if len(rles) != 3:
+        continue
+      run[0] = rles[0]
+      lumi[0] = rles[1]
+      evt[0] = rles[2]
+      
+      tree_obj.Fill()
+  tree_obj.Write()
+
+f.Close()
+```
+
+### Generate sync tables
+
+With the following command:
+
+```bash
+compareRootRLENumbers.py \
+  -i group_1.root group_3.root group_2.root \
+  -n GroupName1 GroupName3 GroupName2 \
+  -T -v -f \
+  -o ~/path/to/results \
+  -t syncTree_2lSS_SR syncTree_3l_SR syncTree_WZctrl_SR syncTree_ttWctrl_SR syncTree_ttZctrl_SR
+```
+you'll generate various tables which are helpful for determining any discrepancies between two groups.
+The meaning of the flags and options are the following:
+- `-i` takes a list of full paths to the (event-level) sync Ntuples;
+- `-n` takes a **complementary** list of group names separated by a space (the order in which you pass these labels must match to the order in which you specify the input ROOT files)
+- `-T` generates various cross-tables
+- `-v` increases the on-screen verbosity level
+- `-o` tells where to store the tables
+- `-f` creates the output directory specified by `-o` if it doesn't exist
+- `-t` lists the tree names on which you want to synchronize on; if this option is not used, all trees are taken into account
+
+For more options, see `compareRootRLENumbers.py -h`.
