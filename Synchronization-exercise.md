@@ -83,7 +83,7 @@ The former is used to produce a bunch of plots that compare all branches in each
 It's a very useful tool that shows how well each and every object- and event-level variable agree in all channels and regions.
 However, the downside is that one needs to sift through a huge number of plots by hand.
 For instance, if there are 5 groups that each have provided 20 sync trees containing 50 variables, there will be `C(5; 2) * 20 * 50 = 30'000` plots.
-Although, to be fair we're only interested in how well are *we* in sync with the other groups (`C(5; 2) -> `C(5; 1) = 5`) and in the object level-sync we should only look at the inclusive tree (called `syncTree`: `20` -> `1`), which leaves only `5 * 50 = 250` plots.
+Although, to be fair we're only interested in how well are *we* in sync with the other groups (`C(5; 2) -> C(5; 1) = 5`) and in the object level-sync we should only look at the inclusive tree (called `syncTree`: `20 -> 1`), which leaves only `5 * 50 = 250` plots.
 
 When looking at the sync plots, you should pay attention to the following:
 - are the variables cut off differently between the two groups?
@@ -247,17 +247,17 @@ The tables don't tell who has implemented the event selection incorrectly, but t
 
     Here rows (columns) correspond to channels & regions by `Group2` (`Group1`).
     - the same 433 events are selected in 2lSS SR by both Group1 and Group2
-    - 11 events selected in 2lSS SR by Group1 are actually selected in ttW SR by Group2
-    - 2 events selected in 2lSS SR by Group2 are actually selected in 2lSS fake AR by Group2
+    - 11 events selected in 2lSS SR by `Group1` are actually selected in ttW SR by `Group2`
+    - 2 events selected in 2lSS SR by `Group2` are actually selected in 2lSS fake AR by `Group2`
     - etc etc
     - `none` means that the events selected in one category by one group are not selected at all by some other group
 
 3. For each cell in tables 1. are text files containing the RLE numbers of these events:
-    - cross_rle_Group1_syncTree_2lSS_SR_syncTree_2lSS_SR.txt
-    - cross_rle_Group1_syncTree_2lSS_SR_syncTree_2lSS_Fake.txt
-    - cross_rle_Group1_syncTree_2lSS_SR_syncTree_WZctrl_SR.txt
+    - `cross_rle_Group1_syncTree_2lSS_SR_syncTree_2lSS_SR.txt`
+    - `cross_rle_Group1_syncTree_2lSS_SR_syncTree_2lSS_Fake.txt`
+    - `cross_rle_Group1_syncTree_2lSS_SR_syncTree_WZctrl_SR.txt`
     - ...
-    - cross_rle_Group3_syncTree_ttZctrl_SR_syncTree_ttZctrl_SR.txt
+    - `cross_rle_Group3_syncTree_ttZctrl_SR_syncTree_ttZctrl_SR.txt`
 
 4. `table_syncTree_$CHANNEL_$REGION.txt` shows the same information as 2. but it compares multiple groups at once.
     This is extremely useful when multiple groups have covered the same channel and SR -- easier to see who to "blame".
@@ -310,7 +310,7 @@ Explanation:
     - `syncTree_2lSS_SR_Group1_select_Group3_reject.txt`
     - `syncTree_2lSS_SR_Group2_Group3_select_Group1_reject.txt`
     - `syncTree_2lSS_SR_Group2_Group3_select.txt`
-    - `syncTree_2lSS_SR_Group2_select_Group1_Group3_reject.txt
+    - `syncTree_2lSS_SR_Group2_select_Group1_Group3_reject.txt`
     - `syncTree_2lSS_SR_Group2_select_Group1_reject.txt`
     - `syncTree_2lSS_SR_Group2_select_Group3_reject.txt`
     - `syncTree_2lSS_SR_Group3_select_Group1_Group2_reject.txt`
