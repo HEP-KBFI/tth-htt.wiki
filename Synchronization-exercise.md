@@ -196,7 +196,7 @@ So, this table serves as a cross-check for mutual exclusivity of the SRs, and SR
     +------------+---------+-----------+-----------+------------+------------+
     |   Group2   | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR |
     +------------+---------+-----------+-----------+------------+------------+
-    |  2lSS_SR   |   460   |     10    |     0     |     0      |     0      |
+    |  2lSS_SR   |   453   |     10    |     0     |     0      |     0      |
     | 2lSS_Fake  |    10   |    167    |     1     |     0      |     0      |
     | WZctrl_SR  |    0    |     1     |     14    |     0      |     0      |
     | ttWctrl_SR |    0    |     0     |     0     |     79     |     0      |
@@ -216,7 +216,7 @@ The tables don't tell who has implemented the event selection incorrectly, but t
     +-----------------+---------+-----------+-----------+------------+------------+------+-------+
     | Group1 v Group2 | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR | none | total |
     +-----------------+---------+-----------+-----------+------------+------------+------+-------+
-    |    2lSS_SR      |   433   |     2     |     0     |     0      |     0      |  27  |  460  |
+    |    2lSS_SR      |   433   |     2     |     0     |     0      |     0      |  18  |  453  |
     |   2lSS_Fake     |    0    |    142    |     0     |     0      |     0      |  25  |  167  |
     |   WZctrl_SR     |    0    |     0     |     5     |     0      |     0      |  2   |   7   |
     |   ttWctrl_SR    |    11   |     1     |     0     |     70     |     0      |  5   |   87  |
@@ -231,6 +231,7 @@ The tables don't tell who has implemented the event selection incorrectly, but t
     - 11 events selected in 2lSS SR by Group1 are actually selected in ttW SR by Group2
     - 2 events selected in 2lSS SR by Group2 are actually selected in 2lSS fake AR by Group2
     - etc etc
+    - `none` means that the events selected in one category by one group are not selected at all by some other group
 
 3. For each cell in tables 1. are text files containing the RLE numbers of these events:
     - cross_rle_Group1_syncTree_2lSS_SR_syncTree_2lSS_SR.txt
@@ -239,4 +240,28 @@ The tables don't tell who has implemented the event selection incorrectly, but t
     - ...
     - cross_rle_Group3_syncTree_ttZctrl_SR_syncTree_ttZctrl_SR.txt
 
-4. 
+4. `table_syncTree_$CHANNEL_$REGION.txt` shows the same information as 2. but it compares multiple groups at once.
+    This is extremely useful when multiple groups have covered the same channel and SR -- easier to see who to "blame".
+
+    Example 4.1: `table_syncTree_2lSS_SR.txt`
+
+```
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+    |     syncTree_2lSS_SR     | none | Group2 | Group3 | Group1 | Group2 & Group3 | Group1 & Group2 | Group1 & Group3 | total |
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+    |          Group2          |      |        |   19   |   20   |                 |                 |        19       |  453  |
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+    |          Group3          |      |   24   |        |   1    |                 |        0        |                 |  458  |
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+    |          Group1          |      |   30   |   6    |        |        6        |                 |                 |  463  |
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+    |     Group2 & Group3      | 434  |        |        |   1    |                 |                 |                 |       |
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+    |     Group1 & Group2      | 433  |        |   0    |        |                 |                 |                 |       |
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+    |     Group1 & Group3      | 457  |   24   |        |        |                 |                 |                 |       |
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+    | Group1 & Group2 & Group3 | 433  |        |        |        |                 |                 |                 |       |
+    +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
+```
+
