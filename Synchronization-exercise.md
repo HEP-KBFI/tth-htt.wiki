@@ -90,14 +90,96 @@ When looking at the sync plots, you should pay attention to the following:
     - if one or the other group cuts on the variable we sync it becomes apparent in the sync plot
 - is the plot that does a relative bin-by-bin comparison of the event counts in the bottom shifted up or down a bit?
     - this indicates that the two groups select different number of objects.
-      If the normalized distributions match in the main plot, look more carefully either the first or the last bin: there must be some kind of excess of events by some group.
+      If the normalized distributions match in the main plot, look more carefully either the first or the last bin: there must be some kind of excess of events.
 - do the distributions match, but not quite exactly?
     - if the variables are plotted for objects that depend on the cleaning (electrons, taus, jets), then you need to take into account this effect when looking at the plots
 - if only the positive range is filled, then it's likely that the absolute value is taken before filling the sync tree
 - if the distributions don't look nothing alike, then it's a major pitfall that needs to be sorted out
 
 However, these plots tell only half-truths: the two groups may select completely different object at times but the overall distribution of object-level variables still remain the same either because the variables naturally follow the same trends or because number of such cases is small relative to the sample size.
+
 This is where `compare_sync_objects.py` comes into play.
+The program has only two prerequisites - `pyROOT` and `matplotlib` - so in principle it's can be run on any platform.
+
+According to its help message, the script has three functions:
+```bash
+$ ./scripts/compare_sync_objects.py -h
+usage: compare_sync_objects.py [-h] {count,inspect,plot} ...
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+commands:
+  {count,inspect,plot}
+```
+
+Each of these functions have their own help message, viz
+
+```bash
+$ ./scripts/compare_sync_objects.py count -h
+usage: compare_sync_objects.py count [-h] -i path [path ...] [-t name] [-o]
+
+optional arguments:
+  -h, --help                                   show this help message and exit
+  -i path [path ...], --input path [path ...]  Input files (default: None)
+  -t name, --tree name                         TTree name (default: syncTree)
+  -o, --count-objects                          Count the number of preselected objects (default: False)
+```
+
+### Counting the events and objects
+
+The counting function is useful when update the general sync table that is also filled by other groups:
+
+```bash
+$ ./scripts/compare_sync_objects.py count -i /some/path/to/sync_Tallinn_v30.root
+/some/path/to/sync_Tallinn_v30.root:
+  syncTree:                      56465
+  syncTree_0l2tau_Fake:          38
+  syncTree_0l2tau_SR:            37
+  syncTree_0l2tau_mcClosure_t:   75
+  ...
+  syncTree_ttZctrl_SR:           43
+  syncTree_ttZctrl_mcClosure_e:  51
+  syncTree_ttZctrl_mcClosure_m:  54
+```
+
+When adding `-o` to the previous command, you'll also get the object counts at the very end:
+```
+  n_presel_mu:  18464
+  n_presel_ele: 17660
+  n_presel_tau: 14458
+  n_presel_jet: 56440
+```
+
+### Comparing the objects
+
+The second function, `inspect`, takes so-called reference Ntuple (`-i`) and test Ntuple (`-j`) as inputs and compares the objects in sync tree specified by `-t` (default to `syncTree` aka the object-level sync tree) by dR-matching the objects with cone size given by `-c` (defaults to `0.01`).
+It's also possible to limit the number of events in this test by either setting the maximum number of events with `-n` or by giving the list of RLE numbers or a file containing the RLE numbers as argument to `r`.
+Finally, `-v` increases the verbosity level as usual.
+
+Example:
+```bash
+$ ./scripts/compare_sync_objects.py inspect -i sync_Tallinn_v30.root -j other_object_ntuple.root 
+Total number of events considered: 56465
+ispresel       mu1:     18464 (      7) in ref,   18464 (      7) in test,   18457 dR-matched
+isfakeablesel  mu1:     13847 (      4) in ref,   13848 (      5) in test,   13843 dR-matched
+ismvasel       mu1:     11790 (      4) in ref,   11791 (      5) in test,   11786 dR-matched
+ispresel       mu2:      2890 (      6) in ref,    2889 (      5) in test,    2884 dR-matched
+isfakeablesel  mu2:      1982 (      3) in ref,    1981 (      2) in test,    1979 dR-matched
+ismvasel       mu2:      1522 (      4) in ref,    1519 (      1) in test,    1518 dR-matched
+ispresel       ele1:    17660 (     27) in ref,   17765 (    132) in test,   17633 dR-matched
+isfakeablesel  ele1:    10945 (     18) in ref,   11000 (     73) in test,   10927 dR-matched
+ismvasel       ele1:     9345 (     17) in ref,    9395 (     67) in test,    9328 dR-matched
+ispresel       ele2:     2721 (      8) in ref,    2750 (     37) in test,    2713 dR-matched
+isfakeablesel  ele2:     1562 (      3) in ref,    1580 (     21) in test,    1559 dR-matched
+ismvasel       ele2:     1192 (      2) in ref,    1210 (     20) in test,    1190 dR-matched
+ispresel       tau1:    14458 (      2) in ref,   14458 (      2) in test,   14456 dR-matched
+ispresel       tau2:     2262 (      1) in ref,    2261 (      0) in test,    2261 dR-matched
+ispresel       jet1:    56440 (   1509) in ref,   56454 (   1523) in test,   54931 dR-matched
+ispresel       jet2:    56170 (   3593) in ref,   56307 (   3730) in test,   52577 dR-matched
+ispresel       jet3:    54997 (   5664) in ref,   55604 (   6271) in test,   49333 dR-matched
+ispresel       jet4:    51532 (   6915) in ref,   53125 (   8508) in test,   44617 dR-matched
+```
 
 ## Comparing at the event level
 
