@@ -3,7 +3,7 @@
 Run the file:
 ```bash
 cd $CMSSW_BASE/src/tthAnalysis/HiggsToTauTau
-./test/tthAnalyzeRun_3l_1tau.py -m VHbb -v 2018Mar20 -e 2017
+./test/tthAnalyzeRun_3l_1tau.py -m default -v 2018Mar20 -e 2017
 ```
 and wait until you're prompted to run the job exectution, e.g.
 ```bash
