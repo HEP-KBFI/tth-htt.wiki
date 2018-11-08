@@ -187,7 +187,7 @@ So, this table serves as a cross-check for mutual exclusivity of the SRs, and SR
     | ttZctrl_SR |    0    |     0     |     2     |     0      |     43     |
     +------------+---------+-----------+-----------+------------+------------+
     ```
-    According to this table `Group1` has 11 events in the SR of WZ CR, and 2 from those events also enter the SR of ttZ CR.
+    According to this table `Group1` has 9 events in the SR of WZ CR, and 2 from those events also enter the SR of ttZ CR.
     This is a bad sign because the SRs of two different channels should not overlap.
 
     Example 1.2: `cross_Group2.txt`
@@ -203,7 +203,7 @@ So, this table serves as a cross-check for mutual exclusivity of the SRs, and SR
     | ttZctrl_SR |    0    |     0     |     0     |     0      |     43     |
     +------------+---------+-----------+-----------+------------+------------+
     ```
-    Here we see that `Group2` has selected 177 events in the fake AR of 2lSS channel.
+    Here we see that `Group2` has selected 167 events in the fake AR of 2lSS channel.
     However, 10 events from this region also enter the SR of the same channel, which is wrong.
     There is 1 event selected in both the fake AR of 2lSS channel and SR of WZ CR, which is actually fine.
     Some minor overlaps between the SR of one channel and AR of another channel are expected and acceptable.
@@ -216,16 +216,16 @@ The tables don't tell who has implemented the event selection incorrectly, but t
     +-----------------+---------+-----------+-----------+------------+------------+------+-------+
     | Group1 v Group2 | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR | none | total |
     +-----------------+---------+-----------+-----------+------------+------------+------+-------+
-    |    2lSS_SR      |   433   |     0     |     0     |     0      |     0      |  20  |  453  |
-    |   2lSS_Fake     |    2    |    142    |     0     |     0      |     0      |  5   |  149  |
+    |    2lSS_SR      |   433   |     0     |     0     |     0      |     0      |  27  |  460  |
+    |   2lSS_Fake     |    0    |    142    |     0     |     0      |     0      |  25  |  167  |
     |   WZctrl_SR     |    0    |     0     |     5     |     0      |     0      |  2   |   7   |
     |   ttWctrl_SR    |    11   |     1     |     0     |     70     |     0      |  5   |   87  |
-    |   ttZctrl_SR    |    2    |    142    |     0     |     0      |     0      |  5   |  149  |
-    |      none       |    17   |     14    |     4     |     9      |     43     |  x   |   85  |
-    |     total       |   463   |    157    |     9     |     79     |     43     |  32  |   x   |
+    |   ttZctrl_SR    |    2    |     0     |     0     |     0      |     0      |  5   |    7  |
+    |      none       |    17   |     14    |     4     |     9      |     43     |  x   |   76  |
+    |     total       |   463   |    157    |     9     |     79     |     43     |  62  |   x   |
     +-----------------+---------+-----------+-----------+------------+------------+------+-------+
     ```
 
-    ...
+    Here rows (columns) correspond to channels & regions by `Group2` (`Group1`). 
 
 3. ....
