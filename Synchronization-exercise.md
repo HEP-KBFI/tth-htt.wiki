@@ -302,7 +302,7 @@ Explanation:
 
 What can be done with all this information:
 - fix our code if we see an overlap between the same SRs or between the SR and fake/flip AR of the same channel
-- send the RLE numbers that the other group rejects but we select in the same channel & region
+- send the RLE numbers (`syncTree_$CHANNEL_$REGION_Tallinn_select_*_reject.txt`) that the other group rejects but we select in the same channel & region
 - figure out why we reject the events that the other group selects
 
 The last point can be executed in an automatic way:
@@ -310,5 +310,13 @@ The last point can be executed in an automatic way:
 ```bash
 ./test/tthSyncNtuple.py \
   -e 2017 -v 2018Nov07_debug -O -o sync_Tallinn_v30.root \
-  -S "~/path/to/results/%s_Group1_Group2_select_Tallinn_reject.txt" -D -c 2lss ttWctrl ttZctrl WZctrl
+  -S "~/path/to/results/%s_Group1_Group2_select_Tallinn_reject.txt" \
+  -D -c 2lss ttWctrl ttZctrl WZctrl
 ```
+The new options are:
+  - `-S` basically tells each analysis job where the RLE numbers are ('`%s`' is placeholder for the tree name)
+  - `-D` enables debugging messages in each analysis job
+  - `-c` lists the channels (to save time on waiting)
+
+Note that this command won't produce any sync Ntuples because the jobs are run on events that we reject but other groups (`Group1` and `Group2` in this example) reject.
+The important output of this command are actually the log files, which include the cutflow table and detailed information about each event (only if `-D` flag is supplied).
