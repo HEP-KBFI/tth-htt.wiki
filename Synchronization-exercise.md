@@ -216,16 +216,27 @@ The tables don't tell who has implemented the event selection incorrectly, but t
     +-----------------+---------+-----------+-----------+------------+------------+------+-------+
     | Group1 v Group2 | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR | none | total |
     +-----------------+---------+-----------+-----------+------------+------------+------+-------+
-    |    2lSS_SR      |   433   |     0     |     0     |     0      |     0      |  27  |  460  |
+    |    2lSS_SR      |   433   |     2     |     0     |     0      |     0      |  27  |  460  |
     |   2lSS_Fake     |    0    |    142    |     0     |     0      |     0      |  25  |  167  |
     |   WZctrl_SR     |    0    |     0     |     5     |     0      |     0      |  2   |   7   |
     |   ttWctrl_SR    |    11   |     1     |     0     |     70     |     0      |  5   |   87  |
     |   ttZctrl_SR    |    2    |     0     |     0     |     0      |     0      |  5   |    7  |
-    |      none       |    17   |     14    |     4     |     9      |     43     |  x   |   76  |
+    |      none       |    17   |     12    |     4     |     9      |     43     |  x   |   76  |
     |     total       |   463   |    157    |     9     |     79     |     43     |  62  |   x   |
     +-----------------+---------+-----------+-----------+------------+------------+------+-------+
     ```
 
-    Here rows (columns) correspond to channels & regions by `Group2` (`Group1`). 
+    Here rows (columns) correspond to channels & regions by `Group2` (`Group1`).
+    - the same 433 events are selected in 2lSS SR by both Group1 and Group2
+    - 11 events selected in 2lSS SR by Group1 are actually selected in ttW SR by Group2
+    - 2 events selected in 2lSS SR by Group2 are actually selected in 2lSS fake AR by Group2
+    - etc etc
 
-3. ....
+3. For each cell in tables 1. are text files containing the RLE numbers of these events:
+    - cross_rle_Group1_syncTree_2lSS_SR_syncTree_2lSS_SR.txt
+    - cross_rle_Group1_syncTree_2lSS_SR_syncTree_2lSS_Fake.txt
+    - cross_rle_Group1_syncTree_2lSS_SR_syncTree_WZctrl_SR.txt
+    - ...
+    - cross_rle_Group3_syncTree_ttZctrl_SR_syncTree_ttZctrl_SR.txt
+
+4. 
