@@ -78,7 +78,26 @@ There are three-four major tools available in our FW that makes it relatively ea
 
 ## Comparing at the object level
 
-...
+There are two main tools to tackle the object level synchronization: `compareSyncNtuples.C` and `compare_sync_objects.py`.
+The former is used to produce a bunch of plots that compare all branches in each tree between any two groups.
+It's a very useful tool that shows how well each and every object- and event-level variable agree in all channels and regions.
+However, the downside is that one needs to sift through a huge number of plots by hand.
+For instance, if there are 5 groups that each have provided 20 sync trees containing 50 variables, there will be `C(5; 2) * 20 * 50 = 30'000` plots.
+Although, to be fair we're only interested in how well are *we* in sync with the other groups (`C(5; 2) -> `C(5; 1) = 5`) and in the object level-sync we should only look at the inclusive tree (called `syncTree`: `20` -> `1`), which leaves only `5 * 50 = 250` plots.
+
+When looking at the sync plots, you should pay attention to the following:
+- are the variables cut off differently between the two groups?
+    - if one or the other group cuts on the variable we sync it becomes apparent in the sync plot
+- is the plot that does a relative bin-by-bin comparison of the event counts in the bottom shifted up or down a bit?
+    - this indicates that the two groups select different number of objects.
+      If the normalized distributions match in the main plot, look more carefully either the first or the last bin: there must be some kind of excess of events by some group.
+- do the distributions match, but not quite exactly?
+    - if the variables are plotted for objects that depend on the cleaning (electrons, taus, jets), then you need to take into account this effect when looking at the plots
+- if only the positive range is filled, then it's likely that the absolute value is taken before filling the sync tree
+- if the distributions don't look nothing alike, then it's a major pitfall that needs to be sorted out
+
+However, these plots tell only half-truths: the two groups may select completely different object at times but the overall distribution of object-level variables still remain the same either because the variables naturally follow the same trends or because number of such cases is small relative to the sample size.
+This is where `compare_sync_objects.py` comes into play.
 
 ## Comparing at the event level
 
