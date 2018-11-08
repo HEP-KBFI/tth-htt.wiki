@@ -62,7 +62,11 @@ The workflow then `hadd`s the files together into a file specified by `-o` optio
 The output file can be found in
 `/hdfs/local/$USER/ttHAnalysis/2017/2018Nov07/sync_ntuple/sync_Tallinn_v30.root`.
 
-This file contains many trees, including `syncTree`, which is used for object-level synchronization.
+This file contains many trees, including `syncTree`, which is used for object-level synchronization; other event-level trees are named after the convention `syncTree_$CHANNEL_$REGION`.
+The tree structure is the same regardless of the tree.
+As mention earlier, the workflow also supports the production of sync Ntuple for various cases of systematic uncertainties.
+Although we are currently (as of writing) the only group who has implemented this feature and at first glance would seem like it's unnecessary use-case, it's actually a useful way of quantifying the effects of various shape uncertainties at the sync Ntuple level.
+Synchronizing with ourselves on central vs shape uncertainties serves as a preliminary sanity check because running whole analyses with various shape uncertainties is very expensive in terms of computing and human time, and we would want to catch the mistakes as early as possible.
 
 # Comparing the sync Ntuples
 
