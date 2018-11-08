@@ -154,7 +154,7 @@ When adding `-o` to the previous command, you'll also get the object counts at t
 ### Comparing the objects
 
 The second function, `inspect`, takes so-called reference Ntuple (`-i`) and test Ntuple (`-j`) as inputs and compares the objects in sync tree specified by `-t` (default to `syncTree` aka the object-level sync tree) by dR-matching the objects with cone size given by `-c` (defaults to `0.01`).
-It's also possible to limit the number of events in this test by either setting the maximum number of events with `-n` or by giving the list of RLE numbers or a file containing the RLE numbers as argument to `r`.
+It's also possible to limit the number of events in this test by either setting the maximum number of events with `-n` or by giving the list of RLE numbers or a file containing the RLE numbers as argument to `-r`.
 Finally, `-v` increases the verbosity level as usual.
 
 Example:
@@ -180,6 +180,30 @@ ispresel       jet2:    56170 (   3593) in ref,   56307 (   3730) in test,   525
 ispresel       jet3:    54997 (   5664) in ref,   55604 (   6271) in test,   49333 dR-matched
 ispresel       jet4:    51532 (   6915) in ref,   53125 (   8508) in test,   44617 dR-matched
 ```
+Here, the Tallinn Ntuple is used as a reference; other group's object Ntuple is the reference.
+The meaning of columns:
+- 1st column says which level of object select the object has passed
+    - `ispresel` means loose
+    - `isfakeablesel` means fakeable
+    - `ismvasel` means tight
+- 2nd column tells which object we are dealing with
+    - `mu`, `ele`, `tau`, `jet` stand for muon, electron, hadronic tau and jet, respectively
+    - the number tells the order of object (1 for leading, 2 for subleading etc)
+- 3rd (4th) column tells how many objects the reference group selected (how many objects the reference group selected but aren't dR-matched with the objects of the same class from the test Ntuple)
+- 5th (6th) column tells how many objects the test group selected (how many objects the test group selected but aren't dR-matched with the objects of the same class from the reference Ntuple)
+- the last column tells how many objects selected by both reference and test group were actually dR-matched.
+
+From the above example we can tell the following:
+- both groups select roughly the same objects for leading and subleading muons, electrons and taus
+    - some discrepancy (< 1%) is expected because the frameworks may use different precision for the variables
+    - the number of unmatched electrons and taus looks relatively high, which may arise due to different cone size used in the cleaning of electrons and taus (but it can also mean nothing)
+- there are serious discrepancies in the way the jets are selected, though.
+    This high level of disagreement is likely due to a different strategy of cleaning the jets, due to JECs or due to smearing of the jets.
+    The sync plots are probably very noisy/fuzzy in all jet variables.
+
+### More plots
+
+...
 
 ## Comparing at the event level
 
