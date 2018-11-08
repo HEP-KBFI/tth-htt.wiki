@@ -29,6 +29,8 @@ In our framework we use our [custom nanoAO fork](https://github.com/HEP-KBFI/cms
 ```bash
 cmsRun $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/nano_cfg_sync_2017.py &> log.txt
 ```
+Even though we have already Ntupelized the whole sample, there is no such Ntuple available that is derived only from this MINIAOD file.
+When we Ntupelize complete datasets with CRAB, we lose the one-to-one correspondence between the MINIAOD and nanoAOD files because each CRAB job either processes multiple MINIAOD files or splits them between multiple jobs to match the target event count in the output file (50k or less).
 
 ## Post-processing
 
