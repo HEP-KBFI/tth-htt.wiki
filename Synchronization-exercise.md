@@ -265,3 +265,53 @@ The tables don't tell who has implemented the event selection incorrectly, but t
     +--------------------------+------+--------+--------+--------+-----------------+-----------------+-----------------+-------+
 ```
 
+
+
+    Explanation:
+    - the same 433 events are selected by `Group1`, `Group2` and `Group3`
+    - `Group1` and `Group3` select the same 457 events but 24 of those events are rejected by `Group2`
+    - `Group2` and `Group3` select the same 434 events but 1 of those events are rejected by `Group1`
+    - `Group1` selects
+        - 30 events that are rejected by `Group2`
+        - 6 events that are rejected by `Group2` and `Group3`
+    - `Group2` selects
+        - 20 events that are rejected by `Group1`
+        - 19 events that are rejected by `Group1` and `Group3`
+    - `Group3` selects
+        - 1 event that is rejected by `Group1`
+        - 24 events that are rejected by `Group2`
+    - conclusion: `Group1` and `Group3` agree the most and `Group2` has some catch up to do. Although in practice there have been instances where the group that disagreed the most was actually right...
+
+5. For each filled cell in tables 4. there are files containing with the corresponding RLE numbers:
+
+    - syncTree_2lSS_SR_Group1_Group2_Group3_select.txt
+    - syncTree_2lSS_SR_Group1_Group2_select_Group3_reject.txt
+    - syncTree_2lSS_SR_Group1_Group2_select.txt
+    - syncTree_2lSS_SR_Group1_Group3_select_Group2_reject.txt
+    - syncTree_2lSS_SR_Group1_Group3_select.txt
+    - syncTree_2lSS_SR_Group1_select_Group2_Group3_reject.txt
+    - syncTree_2lSS_SR_Group1_select_Group2_reject.txt
+    - syncTree_2lSS_SR_Group1_select_Group3_reject.txt
+    - syncTree_2lSS_SR_Group2_Group3_select_Group1_reject.txt
+    - syncTree_2lSS_SR_Group2_Group3_select.txt
+    - syncTree_2lSS_SR_Group2_select_Group1_Group3_reject.txt
+    - syncTree_2lSS_SR_Group2_select_Group1_reject.txt
+    - syncTree_2lSS_SR_Group2_select_Group3_reject.txt
+    - syncTree_2lSS_SR_Group3_select_Group1_Group2_reject.txt
+    - syncTree_2lSS_SR_Group3_select_Group1_reject.txt
+    - syncTree_2lSS_SR_Group3_select_Group2_reject.txt
+
+### Further action
+
+What can be done with all this information:
+- fix our code if we see an overlap between the same SRs or between the SR and fake/flip AR of the same channel
+- send the RLE numbers that the other group rejects but we select in the same channel & region
+- figure out why we reject the events that the other group selects
+
+The last point can be executed in an automatic way:
+
+```bash
+./test/tthSyncNtuple.py \
+  -e 2017 -v 2018Nov07_debug -O -o sync_Tallinn_v30.root \
+  -S "~/path/to/results/%s_Group1_Group2_select_Tallinn_reject.txt" -D -c 2lss ttWctrl ttZctrl WZctrl
+```
