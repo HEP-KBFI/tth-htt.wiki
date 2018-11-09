@@ -82,8 +82,8 @@ There are two main tools to tackle the object level synchronization: `compareSyn
 The former is used to produce a bunch of plots that compare all branches in each tree between any two groups.
 It's a very useful tool that shows how well each and every object- and event-level variable agree in all channels and regions.
 However, the downside is that one needs to sift through a huge number of plots by hand.
-For instance, if there are 5 groups that each have provided 20 sync trees containing 50 variables, there will be `C(5; 2) * 20 * 50 = 30'000` plots.
-Although, to be fair we're only interested in how well are *we* in sync with the other groups (`C(5; 2) -> C(5; 1) = 5`) and in the object level-sync we should only look at the inclusive tree (called `syncTree`: `20 -> 1`), which leaves only `5 * 50 = 250` plots.
+For instance, if there are 5 groups that each have provided 20 sync trees containing 50 variables, there will be `C(5; 2) * 20 * 150 = 90'000` plots.
+Although, to be fair we're only interested in how well are *we* in sync with the other groups (`C(5; 2) -> C(5; 1) = 5`) and in the object level-sync we should only look at the inclusive tree (called `syncTree`: `20 -> 1`), which leaves only `5 * 150 = 750` plots.
 
 When looking at the sync plots, you should pay attention to the following:
 - are the variables cut off differently between the two groups?
