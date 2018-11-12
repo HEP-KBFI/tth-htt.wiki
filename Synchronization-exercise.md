@@ -182,7 +182,7 @@ ispresel       jet2:    56170 (   3593) in ref,   56307 (   3730) in test,   525
 ispresel       jet3:    54997 (   5664) in ref,   55604 (   6271) in test,   49333 dR-matched
 ispresel       jet4:    51532 (   6915) in ref,   53125 (   8508) in test,   44617 dR-matched
 ```
-Here, the Tallinn Ntuple is used as a reference; other group's object Ntuple is the reference.
+Here, the Tallinn Ntuple is used as a reference; the other group's object Ntuple is the test.
 The meaning of columns:
 - 1st column says which level of object select the object has passed
     - `ispresel` means loose
