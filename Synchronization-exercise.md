@@ -350,7 +350,7 @@ So, this table serves as a cross-check for mutual exclusivity of the SRs, and SR
     |   Group1   | 2lSS_SR | 2lSS_Fake | WZctrl_SR | ttWctrl_SR | ttZctrl_SR |
     +------------+---------+-----------+-----------+------------+------------+
     |  2lSS_SR   |   463   |     0     |     0     |     0      |     0      |
-    |   3l_SR    |    0    |    157    |     0     |     0      |     0      |
+    | 2lSS_Fake  |    0    |    157    |     0     |     0      |     0      |
     | WZctrl_SR  |    0    |     0     |     9     |     0      |     2      |
     | ttWctrl_SR |    0    |     0     |     0     |     79     |     0      |
     | ttZctrl_SR |    0    |     0     |     2     |     0      |     43     |
