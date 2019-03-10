@@ -1,5 +1,3 @@
-# HDFS
-
 (what is it all about)
 
 ## HDFS python module
