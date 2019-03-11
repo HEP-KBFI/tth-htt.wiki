@@ -1,4 +1,78 @@
-(what is it all about)
+[HDFS](http://hadoop.apache.org/) (Hadoop Distributed File System) is the chosen file system for our main storage.
+
+The users should be concerned about two directories:
+- `/cms/store/` which hosts CMS MC and data files, and the output of CMS grid (i.e. CRAB) jobs.
+Files in this subdirectory can only be added or removed via grid proxy by anyone with proper credentials (read: anyone who has a valid grid certificate).
+- `/local/$USER` which is meant for personal storage.
+It is important to remember that local users share the same resources as the rest of world.
+
+There a few things that every user should be aware of:
+- the central part of HDFS is the name node which acts like a DNS server for the file system.
+Whenever users try to access certain file on the file system, these request go through the name node which then points to actual data blocks in data nodes that make up the files.
+- data blocks have a fixed size of 128MiB;
+    - this means that the files stored on HDFS should be as big as possible.
+      If the files stored there are very small and the data block that backs up the file gets corrupted, it would also render the remaining files corrupted if they are backed by the same data block.
+    - if there are too many small files, HDFS rebalancing may take ages.
+- HDFS has built-in redundancy by which every data block is backed up by its copy in a different data node.
+    - even though we have plenty of free storage in HDFS for most of the time, it doesn't really hurt to think twice when copying over *huge* datasets.
+For instance, if you plan to copy over 1 TB of data, it will take up 2 TB of physical storage.
+Tools like `df` report the physical storage and doesn't take into account the redundancy factor of HDFS.
+- the file system supports only read and writes, which means that
+    - files cannot be opened in append mode (i.e. you cannot "grow" a file);
+    - files cannot be given executable rights;
+- HDFS is written in Java and needs JVM to function.
+
+The HDFS storage is mounted via [FUSE](https://github.com/libfuse/libfuse) to `/hdfs` so that it looks like a regular file system.
+Thus, every path that starts with `/hdfs` must go through FUSE.
+On the other hand, "pure" HDFS is completely clueless about `/hdfs` mount point and would consider paths that start with `/hdfs` as invalid paths.
+FUSE also makes the usage of POSIX tools (`cd`, `mkdir`, `ls`, `rm`, `touch` etc) totally seamless.
+
+Unfortunately, FUSE appears to perform suboptimal when executing `ls` on a directory that contains hundreds or event thousands of files.
+From what we know and understand, once the user executes `ls` on the directory FUSE tries to cache the file names in memory before passing it on to the user.
+When multiple users act like that FUSE might run out of memory.
+The situation becomes especially dire when `ls --color=auto` is called since this would force FUSE to look up and cache additional file attributes such as file type and permissions.
+
+It's not entirely clear which JVM options have been changed to win in performance and it's even more mysterious how JVM settings could affect FUSE (since it's just a library written in C) but all we know is that experimentation with such settings has not been fruitful and FUSE should be avoided as much as possible.
+Besides, playing around with various JVM options is expensive as it would require complete restart of HDFS.
+This in turn implies significant downtime and is therefore prohibitive.
+
+At the very minimum, the users should avoid `ls`-ing a directory that contains hundreds or thousands of files with `--color=auto` enabled.
+Fortunately, Hadoop stack comes with alternative tools that can access files on HDFS *almost* like a regular file system.
+Each command should start with `hdfs dfs` followed by POSIX-equivalent option.
+The most common options that the users should be aware of are:
+- `-ls [-d] [-h] [-R] [<path> ...]`
+- `-mkdir [-p] <path> ...`
+- `-rm [-f] [-r|-R] <src> ...`
+- `-copyFromLocal <localsrc> ... <dst>`
+- `-copyToLocal [-ignoreCrc] [-crc] <src> ... <localdst>`
+- `-du [-s] [-h] <path> ...`
+
+For example, `hdfs dfs -ls /local/$USER` does the same job as `ls /hdfs/local/$USER` but the former skips FUSE altogether (which is the preferred choice).
+
+These tools are not very comfortable to use, though:
+- there is no autocompletion of non-FUSEd paths since vanilla bash recognizes the paths that are visible through regular mount points.
+There *may* be a possibility to create custom autocomplete function that supports pure HDFS paths but this needs to be investigated.
+- there is no equivalent for POSIX `find` in the HDFS stack.
+The next best thing is to use `hdfs dfs -ls -R`.
+With or without FUSE, its a bit prohibitive anyways in case a directory contains tens of thousands of files.
+- the commands are very long to type.
+Therefore, it makes sense to `alias` them into shorter number of characters, e.g.
+```bash
+alias hls='hdfs dfs -ls'          # example: hls /local/$USER
+alias hcp='hdfs dfs -copyToLocal' # example: hcp /local/$USER/afile.txt /home/$USER/afile.txt
+# (make up your own aliases)
+```
+All these aliases should be put to `~/.bashrc` file (and source it if you want these changes to immediately take effect).
+
+As mentioned earlier, HDFS relies on JVM which in turn is set by JRE libraries.
+It turns out that the setup for grid computing uses a bit different set of libraries which are incompatible with HDFS stack.
+This mismatch of libraries comes basically down to one environment variable: `JAVA_HOME`.
+In vanilla shell session this variable is unset and the above `hdfs` commands work, but grid setup populates it with some value that breaks these commands.
+The solution is to temporarily unset `JAVA_HOME` when executing these commands:
+```bash
+alias hdfs='JAVA_HOME="" hdfs'
+```
+This line should also be placed to `~/.bashrc` with the other aliases.
 
 ## HDFS python module
 
