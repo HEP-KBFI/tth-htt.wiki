@@ -35,7 +35,7 @@ From what we know and understand, once the user executes `ls` on the directory F
 When multiple users act like that FUSE might run out of memory.
 The situation becomes especially dire when `ls --color=auto` is called since this would force FUSE to look up and cache additional file attributes such as file type and permissions.
 
-It's not entirely clear which JVM options have been changed to win in performance and it's even more mysterious how JVM settings could affect FUSE (since it's just a library written in C) but all we know is that experimentation with such settings has not been fruitful and FUSE should be avoided as much as possible.
+It's not entirely clear what JVM options have been tried to gain in performance and stability and it's even more confusing how JVM settings could even affect FUSE in the first place (since it's just a library written in C) but all we know right now is that experimentation with such settings has not been fruitful and FUSE should be avoided as much as possible.
 Besides, playing around with various JVM options is expensive as it would require complete restart of HDFS.
 This in turn implies significant downtime and is therefore prohibitive.
 
