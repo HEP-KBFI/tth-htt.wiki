@@ -18,8 +18,11 @@ Whenever users try to access certain file on the file system, these request go t
 For instance, if you plan to copy over 1 TB of data, it will take up 2 TB of physical storage.
 Tools like `df` report the physical storage and doesn't take into account the redundancy factor of HDFS.
 - the file system supports only read and writes, which means that
-    - files cannot be opened in append mode (i.e. you cannot "grow" a file);
+    - files cannot be opened in append mode (i.e. you cannot "grow" or downright edit the file);
     - files cannot be given executable rights;
+- there can be significant delays of O(10s) between the creation of a file on HDFS and its "actual" creation.
+This behavior is not fully understood but it probably happens more often during heavy loads on the file system as it creates higher latency environment and puts more stress on the name node.
+For instance, in case the user needs to check if a file has been copied over successfully to HDFS, there must be at least a 10 second delay between the copy operation and such check.
 - HDFS is written in Java and needs JVM to function.
 
 The HDFS storage is mounted via [FUSE](https://github.com/libfuse/libfuse) to `/hdfs` so that it looks like a regular file system.
@@ -76,7 +79,54 @@ This line should also be placed to `~/.bashrc` with the other aliases.
 
 ## HDFS python module
 
-(examples)
+In the python code we make extensive use of `os.path.*` functions that all eventually go through FUSE.
+The reasoning is that these functions come down to basic syscalls such as `stat()` which can only see "conventional" files accessible via regular mount points and not pure HDFS files.
+
+Fortunately, we don't necessarily need to use FUSE here either thanks to our [`hdfs` python module](https://github.com/HEP-KBFI/tth-htt/blob/master/python/hdfs.py) which automatically skips FUSE when appropriate.
+Since the module works as a wrapper for both HDFS and non-HDFS paths, the user is still expected to pass FUSE-compatible paths to the functions as this is the only distinguishable factor in the path name that tells the module to use direct calls to HDFS and not treat it as "regular" path.
+
+The direct calls are possible only when appropriate "session" has been established between the user and HDFS service.
+In Python this can be done simply by executing:
+```python
+from tthAnalysis.HiggsToTauTau.hdfs import hdfs
+```
+Note that there is only a single session established per one process as it's expensive (read: slow as in seconds or more) to create the session.
+Therefore, it is ill-advised to access the module with many individual processes at a time.
+In other words, don't call `python -c "from tthAnalysis.HiggsToTauTau.hdfs import hdfs; hdfs..."` in a loop but try to make use of one `hdfs` instance as much as possible.
+
+Here are some examples how to use it (more examples can be found in [unit tests](https://github.com/HEP-KBFI/tth-htt/blob/master/test/hdfs/testHDFS.py)):
+
+1. check if a file or directory exists on the file system:
+```python
+# on HDFS
+hdfs.exists(os.path.join('/hdfs/local', getpass.getuser()))
+# True
+
+# on regular file system
+hdfs.exists(os.path.expanduser('~'))
+# True
+```
+2. check if a given path is directory
+```python
+# on HDFS
+hdfs.isdir(os.path.join('/hdfs/local', getpass.getuser()))
+# True
+
+# on regular file system
+hdfs.isdir(os.path.expanduser('~'))
+# True
+```
+
+3. check if a given path is file
+```python
+# on HDFS
+hdfs.isfile(os.path.join('/hdfs/local', getpass.getuser()))
+# False
+
+# on regular file system
+hdfs.isfile(os.path.expanduser('~'))
+# False
+```
 
 ## HDFS plugin
 
