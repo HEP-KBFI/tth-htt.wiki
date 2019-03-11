@@ -51,6 +51,7 @@ The most common options that the users should be aware of are:
 - `-du [-s] [-h] <path> ...`
 
 For example, `hdfs dfs -ls /local/$USER` does the same job as `ls /hdfs/local/$USER` but the former skips FUSE altogether (which is the preferred choice).
+For more information see `hdfs dfs -help`.
 
 These tools are not very comfortable to use, though:
 - there is no autocompletion of non-FUSEd paths since vanilla bash recognizes the paths that are visible through regular mount points.
@@ -94,8 +95,7 @@ Note that there is only a single session established per one process as it's exp
 Therefore, it is ill-advised to access the module with many individual processes at a time.
 In other words, don't call `python -c "from tthAnalysis.HiggsToTauTau.hdfs import hdfs; hdfs..."` in a loop but try to make use of one `hdfs` instance as much as possible.
 
-Here are some examples how to use it (more examples can be found in [unit tests](https://github.com/HEP-KBFI/tth-htt/blob/master/test/hdfs/testHDFS.py)):
-
+Here are some examples how to use it:
 1. check if a file or directory exists on the file system:
 ```python
 # on HDFS
@@ -128,6 +128,49 @@ hdfs.isfile(os.path.expanduser('~'))
 # False
 ```
 
+4. obtain file sizes in bytes (not working with a directory!)
+```python
+# on HDFS
+hdfs.getsize(os.path.join('/hdfs/local', getpass.getuser(), 'somefile.txt'))
+# 10242
+
+# on regular file system
+hdfs.getsize(os.path.join('/home', getpass.getuser(), 'someotherfile.txt'))
+# 15644
+```
+
+5. check the file type and its size in more efficient way (works only with HDFS paths!)
+```python
+path_object = hdfs.get_path_info(os.path.join('/hdfs/local', getpass.getuser(), 'somefile.txt'))
+path_object.isfile()
+# True
+path_object.size
+# 10242
+```
+
+6. get list of files as string array
+```python
+# on HDFS
+hdfs.listdir(os.path.join('/hdfs/local', getpass.getuser()))
+# [ '/hdfs/local/$USER/somefile.txt', '/hdfs/local/$USER/someotherfile.txt', ... ]
+
+# on regular file system
+hdfs.listdir(os.path.expanduser('~'))
+# [ '/home/$USER/somefile.txt', '/home/$USER/someotherfile.txt', ... ]
+```
+
+7. get list of files as object arrays (works only with HDFS paths!)
+```python
+# on HDFS
+path_objs = hdfs.listdir(os.path.join('/hdfs/local', getpass.getuser()), return_objs = True)
+path_objs[0].name
+# '/hdfs/local/$USER/somefile.txt'
+path_objs[1].size
+# 15644
+```
+
+More examples on how to e.g. move, copy, remove files/directories and create directories can be found in [the unit tests](https://github.com/HEP-KBFI/tth-htt/blob/master/test/hdfs/testHDFS.py).
+
 ## HDFS plugin
 
 Since FUSE appears to be buggy, accessing files via /hdfs mountpoint is really slow (especially when a given folder contains thousands of files).
@@ -143,4 +186,8 @@ TFile * f = TFile::Open("hdfs:///your/desired/path");
 ```
 anywhere. NB! The plugin does not support writing via this protocol.
 
-(Description of why the plugin is deprecated.)
+**Disclaimer**: some problems surfaced with the plugin a while back when running analysis jobs in full scale.
+If my memory serves right, the problem was that each analysis job spawned a ridiculous number of JVM threads which quickly hit the limit of maximum number of threads in JVM.
+The experimentation with the plugin was a while back before we totally abandoned `TChain` in favor of `TTreeWrapper` that keeps only one file link alive per analysis job.
+It may be the case that each file link spawned their own set of JVM threads and therefore hit the cap quickly.
+It may be worth to revisit this problem again but for now **it's not recommended to use this plugin**.
