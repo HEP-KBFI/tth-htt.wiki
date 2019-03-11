@@ -58,7 +58,7 @@ These tools are not very comfortable to use, though:
 There *may* be a possibility to create custom autocomplete function that supports pure HDFS paths but this needs to be investigated.
 - there is no equivalent for POSIX `find` in the HDFS stack.
 The next best thing is to use `hdfs dfs -ls -R`.
-With or without FUSE, its a bit prohibitive anyways in case a directory contains tens of thousands of files.
+With or without FUSE, its a bit prohibitive anyways in case the directory contains tens of thousands of files.
 - the commands are very long to type.
 Therefore, it makes sense to `alias` them into shorter number of characters, e.g.
 ```bash
@@ -173,8 +173,8 @@ More examples on how to e.g. move, copy, remove files/directories and create dir
 
 ## HDFS plugin
 
-Since FUSE appears to be buggy, accessing files via /hdfs mountpoint is really slow (especially when a given folder contains thousands of files).
-One of the (viable) solutions is to build the HDFS plugin ourselves because CMSSW stack doesn't ship ROOT with HDFS support.
+Another avenue of avoiding FUSE is to use HDFS plugin in ROOT.
+However, we need to build the HDFS plugin ourselves because CMSSW stack doesn't ship ROOT with HDFS support.
 This can be done by executing the following command which builds the plugin and sets necessary environment variables to access any file via the HDFS protocol:
 
 ```bash
