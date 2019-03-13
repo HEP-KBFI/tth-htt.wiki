@@ -95,12 +95,16 @@ Note that there is only a single session established per one process as it's exp
 Therefore, it is ill-advised to access the module with many individual processes at a time.
 In other words, don't call `python -c "from tthAnalysis.HiggsToTauTau.hdfs import hdfs; hdfs..."` in a loop but try to make use of one `hdfs` instance as much as possible.
 
-**Important** When your program also imports ROOT module *after* it imports the `hdfs` module, make sure to reset signal handlers after that
+---
+
+**Important** When your program also imports ROOT module *after* it imports the `hdfs` module, make sure to reset signal handlers after that:
 ```python
 import ROOT
 ROOT.gSystem.ResetSignals()
 ```
-This prevents massive segfault that happens due to ROOT overriding default Java signal handlers and thus breaking HDFS Java libraries.
+This prevents massive segfault that happens due to ROOT overriding default Java signal handlers and thus breaking HDFS Java libraries ([source](https://root-forum.cern.ch/t/seg-fault-when-loading-library-with-links-to-root-libs/8047)).
+
+---
 
 Here are some examples how to use the module:
 1. check if a file or directory exists on the file system:
