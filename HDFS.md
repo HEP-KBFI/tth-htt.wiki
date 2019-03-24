@@ -97,12 +97,16 @@ In other words, don't call `python -c "from tthAnalysis.HiggsToTauTau.hdfs impor
 
 ---
 
-**Important** When your program also imports ROOT module *after* it imports the `hdfs` module, make sure to reset signal handlers after that:
+**Important** It turns out that importing `ROOT` overrides default Java signal handlers which in turn break the HDFS Java libraries (as explained [here](https://root-forum.cern.ch/t/seg-fault-when-loading-library-with-links-to-root-libs/8047)).
+This can be prevented by resetting `ROOT` signal handlers with `ROOT.gSystem.ResetSignals()`.
+For some reason, it also overrides the ability for `argparse` to properly parse `sys.argv`.
+The only viable solution I found is to temporarily set `sys.argv` to an empty array before `import ROOT` is issued.
+Since all of this implies quite a few lines of code that the user should keep in mind, I've encapsulated all of it into [`python/safe_root.py`](https://github.com/HEP-KBFI/tth-htt/blob/master/python/safe_root.py).
+Whenever the user needs to `import ROOT`, they should use
 ```python
-import ROOT
-ROOT.gSystem.ResetSignals()
+from tthAnalysis.HiggsToTauTau.safe_root import ROOT
 ```
-This prevents massive segfault that happens due to ROOT overriding default Java signal handlers and thus breaking HDFS Java libraries ([source](https://root-forum.cern.ch/t/seg-fault-when-loading-library-with-links-to-root-libs/8047)).
+instead.
 
 ---
 
