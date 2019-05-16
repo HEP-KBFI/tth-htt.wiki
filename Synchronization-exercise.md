@@ -101,7 +101,96 @@ Notice that there's no question about the dataset file anymore since the user ha
 
 ## Sample dictionaries
 
-TODO.
+The location of Ntuples is managed via sample dictionaries, which come about in multiple stages.
+
+### JSON files
+
+The only part that's written by a human are JSON files:
+- `datasets.json` -- specifies all MC samples used in ttH analysis;
+- `datasets_sync.json` -- specifies MC samples used in ttH synchronization exercise;
+- `datasets_hh_multilepton.json` --  specifies all MC signal samples used in HH multilepton analysis;
+- `datasets_hh_bbww.json` --  specifies all MC signal samples used in HH bbWW analysis;
+- `datasets_hh_bbww_sync.json` -- specifies MC samples used in HH bbWW synchronization exercise;
+
+These JSON files follow certain rules:
+- samples grouped into an array of categories;
+- each category is split into samples that share the same physics and information about the cross section;
+- each sample is further split into production campaigns;
+- all DAS names (`dbs`) or locations (`loc`) of each individual sample or file name (`file`) are defined for every production campaign. It may be the case that there are multiple samples covering the same phase space (e.g. samples with parton shower weights or extended samples), so they must be defined in the same production campaign but must be given a different name via `alt` option.
+
+For instance, `datasets_hh_bbww_sync.json` currently reads:
+```json
+[
+  {
+    "category": "signal",
+    "comment": "",
+    "samples": [
+      {
+        "name": "signal_ggf_spin0_750_hh_2b2v",
+        "enabled": 1,
+        "use_case": "signal extraction",
+        "process": "HH -> bbWW, WW -> 2l 2v (GGF)",
+        "datasets": {
+          "RunIISummer16MiniAODv2": [],
+          "RunIISummer16MiniAODv3": [],
+          "RunIIFall17MiniAOD": [],
+          "RunIIFall17MiniAODv2": [
+            {
+              "dbs": "/GluGluToRadionToHHTo2B2VTo2L2Nu_M-750_narrow_13TeV-madgraph_correctedcfg/RunIIFall17MiniAODv2-PU2017_12Apr2018_94X_mc2017_realistic_v14-v1/MINIAODSIM",
+              "file": "/local/karl/store/mc/RunIIFall17MiniAODv2/GluGluToRadionToHHTo2B2VTo2L2Nu_M-750_narrow_13TeV-madgraph_correctedcfg/MINIAODSIM/PU2017_12Apr2018_94X_mc2017_realistic_v14-v1/10000/F86CC95D-A1B0-E811-B516-0242AC130002.root"
+            }
+          ],
+          "RunIIAutumn18MiniAOD": []
+        },
+        "xs": {
+          "value": 0.026422,
+          "order": "",
+          "references": [
+            "https://twiki.cern.ch/twiki/bin/view/LHCPhysics/CERNYellowReportPageBR",
+            "http://pdglive.lbl.gov/BranchingRatio.action?desig=7&parCode=S043"
+          ],
+          "comment": "normalized to 1 pb: 2*BR(H->bb)*BR(H->WW)*BR(W->lnu)^2=2*0.5824*0.2137*0.3258^2"
+        }
+      }
+    ]
+  }
+]
+```
+From this JSON, it's clear that the sample from `RunIIFall17MiniAODv2` campaign is considered for the HH bbWW synchronization exercise.
+
+The JSON files give rise to so-called dataset tables and sample sum tables that are grouped by production campaigns (which is clear from the file names).
+They're generated with `generate_dataset_table.py` script like so:
+```
+generate_dataset_table.py -i test/datasets/json/datasets.json
+```
+The output will be stored in `$CMSSW_BASE/src/tthAnalysis/NanoAOD/test/datasets/txt`.
+For instance, `generate_dataset_table.py -i test/datasets/json/datasets_hh_bbww_sync.json` creates only one file `$CMSSW_BASE/src/tthAnalysis/NanoAOD/test/datasets/txt/datasets_hh_bbww_sync_2017_RunIIFall17MiniAODv2.txt` which has the following content:
+```
+# file generated at 2019-05-12 02:26:43 with the following command:
+# generate_dataset_table.py -i test/datasets/json/datasets_hh_bbww_sync.json
+
+# HH -> bbWW, WW -> 2l 2v (GGF)
+/GluGluToRadionToHHTo2B2VTo2L2Nu_M-750_narrow_13TeV-madgraph_correctedcfg/RunIIFall17MiniAODv2-PU2017_12Apr2018_94X_mc2017_realistic_v14-v1/MINIAODSIM 1 signal signal_ggf_spin0_750_hh_2b2v 0.026422 /local/karl/store/mc/RunIIFall17MiniAODv2/GluGluToRadionToHHTo2B2VTo2L2Nu_M-750_narrow_13TeV-madgraph_correctedcfg/MINIAODSIM/PU2017_12Apr2018_94X_mc2017_realistic_v14-v1/10000/F86CC95D-A1B0-E811-B516-0242AC130002.root  #  [1][2]; normalized to 1 pb: 2*BR(H->bb)*BR(H->WW)*BR(W->lnu)^2=2*0.5824*0.2137*0.3258^2
+
+# References:
+# [1] https://twiki.cern.ch/twiki/bin/view/LHCPhysics/CERNYellowReportPageBR
+# [2] http://pdglive.lbl.gov/BranchingRatio.action?desig=7&parCode=S043
+```
+As it's evident from the first line in this file, each dataset table shows the actual command that was used to generate the tables.
+This is useful information because
+1. the user doesn't have to memorize the commands that were used to generate the dataset tables;
+2. when there's a mistake in the dataset tables, it's easier to track down the bug in the original JSON file.
+
+The dataset files serve two purposes:
+1. they are read by `launchall_nanoaod.sh` script that generates config files for CRAB jobs or sync Ntuple production jobs;
+1. they are instrumental in building the so-called meta dictionaries from which sample dictionaries are generated;
+
+**NB!** Unless find new datasets that are missing in the JSON files, you don't need to generate the dataset tables. But if you do, please make sure that you push newly generated tables to [the repository](https://github.com/HEP-KBFI/tth-nanoAOD/).
+
+### Meta dictionaries
+
+### Sample dictionaries
+
 
 ## Post-processing
 
