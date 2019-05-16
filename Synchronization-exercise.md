@@ -179,18 +179,65 @@ For instance, `generate_dataset_table.py -i test/datasets/json/datasets_hh_bbww_
 As it's evident from the first line in this file, each dataset table shows the actual command that was used to generate the tables.
 This is useful information because
 1. the user doesn't have to memorize the commands that were used to generate the dataset tables;
-2. when there's a mistake in the dataset tables, it's easier to track down the bug in the original JSON file.
+1. when there's a mistake in the dataset tables, it's easier to track down the bug in the original JSON file.
 
 The dataset files serve two purposes:
 1. they are read by `launchall_nanoaod.sh` script that generates config files for CRAB jobs or sync Ntuple production jobs;
 1. they are instrumental in building the so-called meta dictionaries from which sample dictionaries are generated;
 
-**NB!** Unless find new datasets that are missing in the JSON files, you don't need to generate the dataset tables. But if you do, please make sure that you push newly generated tables to [the repository](https://github.com/HEP-KBFI/tth-nanoAOD/).
+**NB!** Unless you find new datasets that are missing in the JSON files, you don't need to generate the dataset tables. But if you do, please make sure that you push newly generated tables to [the repository](https://github.com/HEP-KBFI/tth-nanoAOD/).
 
 ### Meta dictionaries
 
+The so-called meta-dictionaries contain basic information about the MINIAOD datasets: what are sample names, category names, cross sections, how many MINIAOD files the dataset has, how many (unweighted) events the dataset includes, in what CMSSW release the MINIAOD files were produced and what's the status of the dataset according to DBS.
+All this information can be fetched only if you have opened a grid proxy for sufficient amount of time.
+
+Examples of meta dictionaries can be found in `$CMSSW_BASE/src/tthAnalysis/HiggsToTauTau/python/samples/metaDict_2017_sync.py` and in `$CMSSW_BASE/src/hhAnalysis/bbww/python/samples/metaDict_2017_hh_sync.py`.
+Each meta-dictionary contain the exact command that was used to generate the meta-dictionary.
+For instance, `metaDict_2017_hh_sync.py` was generated in `$CMSSW_BASE/src/hhAnalysis/bbww` with
+```bash
+find_samples.py -V -i ../../tthAnalysis/NanoAOD/test/datasets/txt/datasets_hh_bbww_sync_2017_RunIIFall17MiniAODv2.txt -m python/samples/metaDict_2017_hh_sync.py
+```
+as is evident from the content of this meta-dictionary:
+```python
+from collections import OrderedDict as OD
+
+# file generated at 2019-05-02 01:40:57 with the following command:
+# find_samples.py -V -i ../../tthAnalysis/NanoAOD/test/datasets/txt/datasets_hh_bbww_sync_2017_RunIIFall17MiniAODv2.txt -m python/samples/metaDict_2017_hh_sync.py
+
+meta_dictionary = OD()
+
+
+### event sums
+
+sum_events = { 
+}
+
+
+meta_dictionary["/GluGluToRadionToHHTo2B2VTo2L2Nu_M-750_narrow_13TeV-madgraph_correctedcfg/RunIIFall17MiniAODv2-PU2017_12Apr2018_94X_mc2017_realistic_v14-v1/MINIAODSIM"] =  OD([
+  ("crab_string",           ""),
+  ("sample_category",       "signal"),
+  ("process_name_specific", "signal_ggf_spin0_750_hh_2b2v"),
+  ("nof_db_events",         200000),
+  ("nof_db_files",          11),
+  ("fsize_db",              11931037531),
+  ("xsection",              0.026422),
+  ("use_it",                True),
+  ("genWeight",             True),
+  ("comment",               "status: VALID; size: 11.93GB; nevents: 200.00k; release: 9_4_7; last modified: 2018-10-06 03:20:04"),
+])
+
+
+# event statistics by sample category:
+# signal: 200.00k
+```
+Unlike JSON files and dataset tables which belong to [tth-nanoAOD repository](https://github.com/HEP-KBFI/tth-nanoAOD/), the meta-dictionaries are part of certain analysis.
+
+**NB!** There's no need to generate any meta-dictionaries unless there has something changed in the dataset tables (which in turn implies changes in the JSON files).
+
 ### Sample dictionaries
 
+TODO.
 
 ## Post-processing
 
