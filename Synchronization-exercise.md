@@ -374,7 +374,7 @@ However, the script that generates sample dictionaries (`create_dictionary.py`) 
 Furthermore, in order to maintain the compatibility with directory structure produced by CRAB jobs, the Ntuple must be placed in another subdirectory called `0000` and renamed as `tree_1.root`
 Good examples of the locations to the NanoAOD Ntuples that haven't been post-processed are:
 ```
-/hdfs/local/$USER/sync_ntuples/2016/nanoAODproduction/2019May04/ttHToNonbb_M125_powheg/0000/tree_1.root
+/hdfs/local/$USER/sync_ntuples/2017/nanoAODproduction/2019May04/ttHJetToNonbb_M125_amcatnlo/0000/tree_1.root
 /hdfs/local/$USER/sync_ntuples/2017/nanoAODproduction/2019May01/signal_ggf_spin0_750_hh_2b2v/0000/tree_1.root
 ```
 
@@ -403,6 +403,48 @@ For instance, to run Ntuple post-production for bbWW sync, you need to use `hh_b
 However, if it's not possible to create any files to `/hdfs`, you have to set `outputDir` to `configDir` in `./test/tthProdNtuple.py`.
 
 ## Producing the sync Ntuple
+
+### Copying the file
+
+Similarly to previous step, a sample dictionary must be generated -- this time for the post-processed NanoAOD Ntuple.
+However, there's no need to copy the output file explicitly, unless you ran the post-production job interactively (and even in that case you don't have to create the directory structure yourself -- it's been already created by `tthProdNtuple.py` script).
+By continuing the above examples, the post-processed Ntuple should be placed to:
+```
+/hdfs/local/$USER/ttHNtupleProduction/2017/2018Nov07_woPresel_nonNom_sync/ntuples/ttHJetToNonbb_M125_amcatnlo/0000/tree_1.root
+```
+
+in ttH analysis and
+
+```
+/hdfs/local/$USER/ttHNtupleProduction/2017/2019May02_woPresel_nonNom_hh_bbww_sync/ntuples/signal_ggf_spin0_750_hh_2b2v/0000/tree_1.root
+```
+
+in HH bbWW analysis.
+
+The respective sample dictionaries can be created with:
+```bash
+# in $CMSSW_BASE/src/tthAnalysis/HiggsToTauTau
+create_dictionary.py \
+  -m python/samples/metaDict_2017_sync.py \
+  -p /hdfs/local/$USER/ttHNtupleProduction/2017/2018Nov07_woPresel_nonNom_sync/ntuples \
+  -N samples_2017 \
+  -E 2017 \
+  -o python/samples \
+  -g tthAnalyzeSamples_2017_sync.py \
+  -M
+
+# in $CMSSW_BASE/src/hhAnalysis/bbww
+create_dictionary.py \
+  -m python/samples/metaDict_2017_hh_sync.py \
+  -p /hdfs/local/$USER/ttHNtupleProduction/2017/2019May02_woPresel_nonNom_hh_bbww_sync/ntuples \
+  -N samples_2017 \
+  -E 2017 \
+  -o python/samples \
+  -g hhAnalyzeSamples_2017_sync.py \
+  -M
+```
+
+### Running the jobs
 
 To get the final sync Ntuple that can be compared to that provided by other groups, you need to run the following command:
 ```bash
