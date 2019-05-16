@@ -365,19 +365,28 @@ samples_2017["sum_events"] = [
 
 **NB!** A sample dictionary for the post-processed Ntuples must be always generated after the post-processing step because the scripts that submit the analysis jobs read the Ntuple location from these sample dictionaries.
 
-
-
 ## Post-processing
 
-You need to rename the output file to `tree_1.root`, copy the output file to `/hdfs` and edit `python/samples/tthAnalyzeSamples_2017_nanoAOD_sync.py` to include the full path to the output file.
-Then you can proceed with post-processing the Ntuple by executing
+### Copying the file
+
+Once the `cmsRun` job is done, you need to copy the output file `tree.root` to `/hdfs/local/$USER`.
+However, the script that generates sample dictionaries (`create_dictionary.py`) assumes that the Ntuples are stored in a subdirectory that has the same name as the process name.
+Furthermore, in order to maintain the compatibility with directory structure produced by CRAB jobs, the Ntuple must be placed in another subdirectory called `0000` and renamed as `tree_1.root`
+Good examples of the locations to the NanoAOD Ntuples that haven't been post-processed are:
+```
+/hdfs/local/$USER/sync_ntuples/2016/nanoAODproduction/2019May04/ttHToNonbb_M125_powheg/0000/tree_1.root
+/hdfs/local/$USER/sync_ntuples/2017/nanoAODproduction/2019May01/signal_ggf_spin0_750_hh_2b2v/0000/tree_1.root
+```
+
+### Running the jobs
+
+You can now proceed with post-processing the Ntuple by executing
 ```bash
 ./test/tthProdNtuple.py -e 2017 -v 2018Nov07 -m sync -O
 ```
 **NB!** The Ntuples used in regular analysis are not produced with the `-O` flag.
 The flag does not smear the jets and thus not recompute MET with the smeared jets, i.e. we use "non-nominal" jets.
 We use this option only in the synchronization because other groups do not smear the jets; if we were to enable this feature during the synchronization exercise it would difficult to disentangle this effect from other (potentially more serious) problems that may arise in the synchronization.
-The output file should be written to `python/samples/tthAnalyzeSamples_2017_sync_nom.py`.
 
 However, in some cases it would be nice to see how large impact smearing the jets would have.
 In that case it makes sense to post-process the sync Ntuple again without the -O flag, put the output Ntuple into a different sample dictionary (`python/samples/tthAnalyzeSamples_2017_sync.py`) and perform synchronization exercise with ourselves.
@@ -387,6 +396,9 @@ For instance, to run Ntuple post-production for bbWW sync, you need to use `hh_b
 ```bash
 ./test/tthProdNtuple.py -e 2017 -v 2018Nov07 -m hh_bbww_sync -O
 ```
+**Note** that in case it's not possible to run the job on cluster, you have two options:
+1. either run the makefile in "local" mode by adding `-R makefile` at the end of above command; or
+1. run the Ntuple post-production interactively by refusing to submit the jobs to SLURM (which can be automatically done with `-E` option) and run `produceNtuple.sh` command directly on the generated config file.
 
 ## Producing the sync Ntuple
 
