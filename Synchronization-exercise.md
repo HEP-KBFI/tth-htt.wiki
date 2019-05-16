@@ -99,6 +99,10 @@ Sure you want to use this config file: $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/
 After pressing `y` the config file for this job is generated.
 Notice that there's no question about the dataset file anymore since the user has already provided one.
 
+## Sample dictionaries
+
+TODO.
+
 ## Post-processing
 
 You need to rename the output file to `tree_1.root`, copy the output file to `/hdfs` and edit `python/samples/tthAnalyzeSamples_2017_nanoAOD_sync.py` to include the full path to the output file.
@@ -107,12 +111,18 @@ Then you can proceed with post-processing the Ntuple by executing
 ./test/tthProdNtuple.py -e 2017 -v 2018Nov07 -m sync -O
 ```
 **NB!** The Ntuples used in regular analysis are not produced with the `-O` flag.
-The flag does not smear the jets and thus not recompute MET with the smeared jets, i.e. we use "nominal" jets.
+The flag does not smear the jets and thus not recompute MET with the smeared jets, i.e. we use "non-nominal" jets.
 We use this option only in the synchronization because other groups do not smear the jets; if we were to enable this feature during the synchronization exercise it would difficult to disentangle this effect from other (potentially more serious) problems that may arise in the synchronization.
 The output file should be written to `python/samples/tthAnalyzeSamples_2017_sync_nom.py`.
 
 However, in some cases it would be nice to see how large impact smearing the jets would have.
 In that case it makes sense to post-process the sync Ntuple again without the -O flag, put the output Ntuple into a different sample dictionary (`python/samples/tthAnalyzeSamples_2017_sync.py`) and perform synchronization exercise with ourselves.
+
+**NBB!** In case you want to run sync Ntuple post-production for another analysis, you need to specify this accordingly with `-m/--mode` option.
+For instance, to run Ntuple post-production for bbWW sync, you need to use `hh_bbww_sync` mode like so:
+```bash
+./test/tthProdNtuple.py -e 2017 -v 2018Nov07 -m hh_bbww_sync -O
+```
 
 ## Producing the sync Ntuple
 
