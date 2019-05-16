@@ -157,7 +157,7 @@ The program has only two prerequisites - `pyROOT` and `matplotlib` - so in princ
 
 According to its help message, the script has three functions:
 ```bash
-$ ./scripts/compare_sync_objects.py -h
+$ compare_sync_objects.py -h
 usage: compare_sync_objects.py [-h] {count,inspect,plot} ...
 
 optional arguments:
@@ -170,7 +170,7 @@ commands:
 Each of these functions have their own help message, viz
 
 ```bash
-$ ./scripts/compare_sync_objects.py count -h
+$ compare_sync_objects.py count -h
 usage: compare_sync_objects.py count [-h] -i path [path ...] [-t name] [-o]
 
 optional arguments:
@@ -187,7 +187,7 @@ Unfortunately, the plot function is a bit buggy, so you should avoid it.
 The counting function is useful when update the general sync table that is also filled by other groups:
 
 ```bash
-$ ./scripts/compare_sync_objects.py count -i /some/path/to/sync_Tallinn_v30.root
+$ compare_sync_objects.py count -i /some/path/to/sync_Tallinn_v30.root
 /some/path/to/sync_Tallinn_v30.root:
   syncTree:                      56465
   syncTree_0l2tau_Fake:          38
@@ -215,7 +215,7 @@ Finally, `-v` increases the verbosity level as usual.
 
 Example:
 ```bash
-$ ./scripts/compare_sync_objects.py inspect -i sync_Tallinn_v30.root -j other_object_ntuple.root 
+$ compare_sync_objects.py inspect -i sync_Tallinn_v30.root -j other_object_ntuple.root 
 Total number of events considered: 56465
 ispresel       mu1:     18464 (      7) in ref,   18464 (      7) in test,   18457 dR-matched
 isfakeablesel  mu1:     13847 (      4) in ref,   13848 (      5) in test,   13843 dR-matched
