@@ -400,6 +400,8 @@ For instance, to run Ntuple post-production for bbWW sync, you need to use `hh_b
 1. either run the makefile in "local" mode by adding `-R makefile` at the end of above command; or
 1. run the Ntuple post-production interactively by refusing to submit the jobs to SLURM (which can be automatically done with `-E` option) and run `produceNtuple.sh` command directly on the generated config file.
 
+However, if it's not possible to create any files to `/hdfs`, you have to set `outputDir` to `configDir` in `./test/tthProdNtuple.py`.
+
 ## Producing the sync Ntuple
 
 To get the final sync Ntuple that can be compared to that provided by other groups, you need to run the following command:
