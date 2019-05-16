@@ -25,12 +25,66 @@ The following examples are based on 2017 era.
 ## Ntupelization
 
 The starting point for all groups is a ttH signal MC MINIAODSIM file, which is Ntupelized by each group individually.
-In our framework we use our [custom nanoAO fork](https://github.com/HEP-KBFI/cmssw) to Ntupelize the MINIAOD file:
-```bash
-cmsRun $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/nano_cfg_sync_2017.py &> log.txt
+In our framework we use our [custom nanoAO fork](https://github.com/HEP-KBFI/cmssw) to Ntupelize the MINIAOD file.
+The Ntupelization is carried out with `cmsRun` executable that requires a Python config file as an input.
+The config files are generated with a script called `launchall_nanoaod.sh` which is inspired by the `launchall.sh` script from the old VHbb days.
+Even though the script is globally available, it should be always executed in `$CMSSW_BASE/src/tthAnalysis/NanoAOD` for it to function properly.
+The help message of this script is currently:
 ```
-Even though we have already Ntupelized the whole sample, there is no such Ntuple available that is derived only from this MINIAOD file.
-When we Ntupelize complete datasets with CRAB, we lose the one-to-one correspondence between the MINIAOD and nanoAOD files because each CRAB job either processes multiple MINIAOD files or splits them between multiple jobs to match the target event count in the output file (50k or less).
+Usage: launchall_nanoaod.sh -e <era>
+                            -j <type>
+                            [-d]
+                            [-g]
+                            [-f <dataset file>]
+                            [-v version]
+                            [-w whitelist]
+                            [-n <job events = 50000>]
+                            [-N <cfg events = -1>]
+                            [-r <frequency = 1000>]
+                            [-t <threads = 1>]
+                            [ -p <publish: 0|1 = 1> ]
+Available eras: 2016v2, 2016v3, 2017v1, 2017v2, 2018, 2018prompt
+Available job types: data, mc, fast, sync
+```
+And the explanation of each option or flag:
+- `-e <era>`: mandatory option that specifies the MiniAOD production campaign you want to Ntupelize.
+    Available eras are: `2016v2` (RunIISummer16MiniAODv2), `2016v3` (RunIISummer16MiniAODv3), `2017v1` (RunIIFall17MiniAOD), `2017v2` (RunIIFall17MiniAODv2), `2018` (RunIIAutumn18MiniAOD) and `2018prompt` (only for processing 2018RunD data files).
+- `-j <type>`: mandatory option that specifies which type of files you want to Ntupelize.
+    Available options are: `data`, `mc` (FullSim MC), `fast` (FastSim MC) and `sync` (MINIAODSIM for the syncrhonization exercise);
+- `-d`: flag that submits CRAB jobs with the `--dryrun` option. Useful when you want to validate CRAB submission;
+- `-g`: flag that tells the script to only generate config files, not prepare any CRAB jobs;
+- `-f <dataset file>`: optional. Specifies the the location to the text file that lists all datasets the user wants to Ntupelize. If this option is not provided, then the the location is automatically guessed from the job type and campaign era. In specialized analyses like multilepton or bbWW HH analysis the option is mandatory, because valid guesses are made only when you Ntupelize MINIAOD files in ttH analysis;
+- `-v <version>`: optional. Specifies the directory name of the CRAB jobs in `/store/cms/user/`. When the option is not provided, a default one is generated (consists of era and date of submission);
+- `-w whitelist`: optional comma-separated list of sites that the user wants their jobs to run on;
+- `-n <job events = 50000>`: (optional) number of events to process per CRAB job. Defaults to 50'000 events per CRAB job;
+- `-N <cfg events = -1>`: (optional) number of events to process per `cmsRun` task. Should never be changed, unless the user wants to test sync Ntuple production on a few events;
+- `-r <frequency = 1000>`: optional setting that tells how often the job should inform user about the progress. Defaults to 1000, which means that after every 1000th event a statement is made about the progress;
+- `-t <threads = 1>`: option that specifies the number of concurrent threads in the job. Setting it to a higher value is reasonable when the Ntupelization job is run locally (e.g. when Ntupelizing for the synchronization), but should never be touched when submitting CRAB jobs;
+- `-p <publish: 0|1 = 1>`: option that specifies whether the processed datasets should be published on DAS (1: the default) or not (0). Has no effect when `-g` flag is enabled.
+
+**Example.** Let's say we want to produce synchronization Ntuple for 2017 legacy ttH analysis.
+In order to do that, we need to generate `cmsRun` config file with the following command:
+```bash
+launchall_nanoaod.sh -e 2017v2 -j sync -g -r 1 -t 4
+```
+The command basically tells that we want to only generate the config files (`-g`) from RunIIFall17MiniAODv2 (`2017v2`) MiniAOD for the synchronization exercise (`-j sync`) where the reporting frequency is set to 1 per every event (`-r 1`) and that the `cmsRun` job should use 4 threads (`-t 4`).
+The user is first prompted the following message:
+```
+Sure you want to run NanoAOD production on samples defined in $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/datasets/txt/datasets_sync_2017_RunIIFall17MiniAODv2.txt? [y/N]
+```
+In other words, the script has made an educated guess for the location of the file that contains the list of datasets subject to processing.
+After pressing `y` character, the user is prompted again with another question:
+```
+Sure you want to use this config file: $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/cfgs/nano_sync_RunIIFall17MiniAODv2_cfg.py? [y/N]
+```
+The script made another educated guess for the location of generated config file. After entering `y`, the script proceeds to generate the config file for the Ntupelization job.
+
+Finally, the Ntupelization job can be run anywhere, but the general advice is that you create a directory somewhere on you `$HOME` with the name that is descriptive enough for the job you're about to run, and then execute the following:
+```bash
+cmsRun $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/cfgs/nano_sync_RunIIFall17MiniAODv2_cfg.py &> log.txt
+```
+The standard output and standard error streams are redirected to file `log.txt` that is placed in the same directory where you executed the above command.
+You can use `tail -F log.txt` to track progress of the job in another shell session.
 
 ## Post-processing
 
