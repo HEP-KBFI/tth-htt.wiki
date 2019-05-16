@@ -394,13 +394,14 @@ In that case it makes sense to post-process the sync Ntuple again without the -O
 **NBB!** In case you want to run sync Ntuple post-production for another analysis, you need to specify this accordingly with `-m/--mode` option.
 For instance, to run Ntuple post-production for bbWW sync, you need to use `hh_bbww_sync` mode like so:
 ```bash
-./test/tthProdNtuple.py -e 2017 -v 2018Nov07 -m hh_bbww_sync -O
+./test/tthProdNtuple.py -e 2017 -v 2019May02 -m hh_bbww_sync -O
 ```
 **Note** that in case it's not possible to run the job on cluster, you have two options:
 1. either run the makefile in "local" mode by adding `-R makefile` at the end of above command; or
 1. run the Ntuple post-production interactively by refusing to submit the jobs to SLURM (which can be automatically done with `-E` option) and run `produceNtuple.sh` command directly on the generated config file.
 
 However, if it's not possible to create any files to `/hdfs`, you have to set `outputDir` to `configDir` in `./test/tthProdNtuple.py`.
+The same tips apply to analysis jobs as well.
 
 ## Producing the sync Ntuple
 
@@ -464,6 +465,8 @@ The tree structure is the same regardless of the tree.
 As mention earlier, the workflow also supports the production of sync Ntuple for various cases of systematic uncertainties.
 Although we are currently (as of writing) the only group who has implemented this feature and at first glance would seem like it's unnecessary use-case, it's actually a useful way of quantifying the effects of various shape uncertainties at the sync Ntuple level.
 Synchronizing with ourselves on central vs shape uncertainties serves as a preliminary sanity check because running whole analyses with various shape uncertainties is very expensive in terms of computing and human time, and we would want to catch the mistakes as early as possible.
+
+**Note** that in the sync exercise of HH bbWW analysis the sync Ntuple is generated with `./test/hhSyncNtuple.py` in `$CMSSW_BASE/src/hhAnalysis/bbww`.
 
 # Comparing the sync Ntuples
 
