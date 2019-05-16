@@ -62,6 +62,11 @@ And the explanation of each option or flag:
 - `-t <threads = 1>`: option that specifies the number of concurrent threads in the job. Setting it to a higher value is reasonable when the Ntupelization job is run locally (e.g. when Ntupelizing for the synchronization), but should never be touched when submitting CRAB jobs;
 - `-p <publish: 0|1 = 1>`: option that specifies whether the processed datasets should be published on DAS (1: the default) or not (0). Has no effect when `-g` flag is enabled.
 
+When running Ntuple mass production, you need to open grid proxy for long time (~weeks) before running the script.
+However, in case of synchronization exercise we don't need massive computing resources that the grid computing provides -- we want the results as soon as possible.
+So, the plan of attack is to generate only the config files (use `-g` option), increase the number of concurrent threads to something reasonable (with `-t` option) and run the `cmsRun` job locally.
+If the job is run locally, there's no need to open the grid proxy at all.
+
 **Example.** Let's say we want to produce synchronization Ntuple for 2017 legacy ttH analysis.
 In order to do that, we need to generate `cmsRun` config file with the following command:
 ```bash
