@@ -11,10 +11,10 @@ We consider two types of synchronizations:
 - synchronization at the event level: to check if the event-level cuts are implemented correctly.
 
 The trees and branches in the output Ntuple should be named according to some kind of nomenclature that all groups have agreed to follow.
-In 2017 analysis we decided on the nomenclature as explained [here](https://gitlab.cern.ch/ttH_leptons/doc/blob/master/2017/synchronization_taus.md#1022-b-event-selection) and [here](https://gitlab.cern.ch/ttH_leptons/doc/blob/master/2017/taus/sync/vars.md).
+In 2016+2017+2018 analysis we decided on the nomenclature as explained [here](https://gitlab.cern.ch/ttH_leptons/doc/blob/master/Legacy/event_selection.md) and [here](https://gitlab.cern.ch/ttH_leptons/doc/blob/master/Legacy/vars.md).
 
 For the object level synchronization we have a dedicated analysis executable `analyze_inclusive` which doesn't select any events but computes proper objects used in the analyses.
-The standard analyses -- `0l+2tau`, `1l+2tau` etc all the way to `4l`, including the three CRs (`ttW`, `ttZ`, `WZ`) are capable of producing event-level sync Ntuples.
+The standard analyses -- `0l+2tau`, `1l+1tau` etc all the way up to `4l`, including four CRs (`ttW`, `ttZ`, `WZ`, `ZZ`) are capable of producing event-level sync Ntuples.
 The sync Ntuples are produced not only for the signal regions (SRs) but also for fake application regions (ARs), flip ARs and MC closure regions (when applicable).
 We also have the capability to produce the sync Ntuples with the following shape uncertainties: `central`, `JES`, `JER`, `tauES`, `UnclusteredEn`, `btag`.
 
