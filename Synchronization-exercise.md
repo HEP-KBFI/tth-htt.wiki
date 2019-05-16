@@ -86,6 +86,19 @@ cmsRun $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/cfgs/nano_sync_RunIIFall17MiniAO
 The standard output and standard error streams are redirected to file `log.txt` that is placed in the same directory where you executed the above command.
 You can use `tail -F log.txt` to track progress of the job in another shell session.
 
+**Example \#2.**
+Let's say we want to Ntupelize a MINIAODSIM file for the synchronization exercise in HH bbWW analysis.
+We start with the same command as in the previous example, but provide `-f` option:
+```bash
+launchall_nanoaod.sh -e 2017v2 -j sync -g -r 1 -t 4 -f test/datasets/txt/datasets_hh_bbww_sync_2017_RunIIFall17MiniAODv2.txt
+```
+The script prompts the following question:
+```
+Sure you want to use this config file: $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/cfgs/nano_sync_RunIIFall17MiniAODv2_cfg.py? [y/N]
+```
+After pressing `y` the config file for this job is generated.
+Notice that there's no question about the dataset file anymore since the user has already provided one.
+
 ## Post-processing
 
 You need to rename the output file to `tree_1.root`, copy the output file to `/hdfs` and edit `python/samples/tthAnalyzeSamples_2017_nanoAOD_sync.py` to include the full path to the output file.
