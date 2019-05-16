@@ -524,6 +524,7 @@ optional arguments:
   -i path [path ...], --input path [path ...]  Input files (default: None)
   -t name, --tree name                         TTree name (default: syncTree)
   -o, --count-objects                          Count the number of preselected objects (default: False)
+  -a analysis, --analysis analysis             Type of analysis the sync Ntuple was produced in (default: tth)
 ```
 
 Unfortunately, the plot function is a bit buggy, so you should avoid it.
@@ -553,11 +554,36 @@ When adding `-o` to the previous command, you'll also get the object counts at t
   n_presel_jet: 56440
 ```
 
+In order to compare sync Ntuple produced in HH bbWW analysis, you have to add `-a hh_bbww` to the above command.
+This is needed because the nomenclature of the branch names in the sync Ntuples are a bit different between the two analyses.
+
 ### Comparing the objects
 
 The second function, `inspect`, takes so-called reference Ntuple (`-i`) and test Ntuple (`-j`) as inputs and compares the objects in sync tree specified by `-t` (default to `syncTree` aka the object-level sync tree) by dR-matching the objects with cone size given by `-c` (defaults to `0.01`).
 It's also possible to limit the number of events in this test by either setting the maximum number of events with `-n` or by giving the list of RLE numbers or a file containing the RLE numbers as argument to `-r`.
-Finally, `-v` increases the verbosity level as usual.
+Flag `-v` increases the verbosity level as usual.
+Finally, option `-a` tells in which analysis the sync Ntuple was produced (default to `tth`).
+Here's the full help message:
+```
+$ compare_sync_objects.py inspect -h
+usage: compare_sync_objects.py inspect [-h] -i path -j path [-t name]
+                                       [-r path/list [path/list ...]]
+                                       [-n number] [-d cone size] [-v]
+                                       [-a analysis]
+
+optional arguments:
+  -h, --help                                           show this help message
+                                                       and exit
+  -i path, --input-ref path                            Input reference file (default: None)
+  -j path, --input-test path                           Input test file (default: None)
+  -t name, --tree name                                 TTree name (default: syncTree)
+  -r path/list [path/list ...], --rle path/list [path/list ...]
+                                                       Path to the list of run:lumi:event numbers, or explicit space-separated list of those (default: [])
+  -n number, --max-events number                       Maximum number of events to be considered (default: -1, i.e. all dR-matched objects) (default: -1)
+  -d cone size, --dr cone size                         Maximum cone size used in object dR-matching (default: 0.01)
+  -v, --verbose                                        Enable verbose output (default: False)
+  -a analysis, --analysis analysis                     Type of analysis the sync Ntuple was produced in (default: tth)
+```
 
 Example:
 ```bash
