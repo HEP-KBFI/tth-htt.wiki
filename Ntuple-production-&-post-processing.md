@@ -192,6 +192,8 @@ For this purpose we have a script that generates the pie chart by parsing the CR
 plot_crab_status.py -i ~/crab_projects -p crab_2017v2_2019May31_.* -o pie.png
 ```
 
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/pie.png)
+
 # Post-production
 
 ## Generate meta-dictionaries (before post-processing)
