@@ -100,13 +100,9 @@ Notice that in some cases `-s` option may be used.
 This option is there to give the generated NanoAOD configuration file a different name, so that they wouldn't be overwritten by the next command.
 
 The submission alone may take a few hours.
-Unfortunately, it's not possible to redirect the screen output to a file because CRAB server might ask you the password to your grid certificate interactively (even though you had opened the grid proxy recently).
+Unfortunately, it's not possible to redirect the screen output to a file because CRAB server might ask you the password to your grid certificate interactively (even though you had entered the password recently when opening the grid proxy).
 
 The CRAB log files will be stored in the subdirectories of `~/crab_projects`.
-Clean up your `~/crab_projects` before the submission:
-```bash
-rm -rf ~/crab_projects/*
-```
 
 ### 2016
 
