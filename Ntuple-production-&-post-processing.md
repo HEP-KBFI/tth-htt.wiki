@@ -2,6 +2,12 @@
 
 ## Preparing CMSSW area
 
+The CRAB submission should be done in a clean environment.
+If you have more packages (e.g. ttH packages) in your CMSSW area, it would increase the job payload which will slow down the job (re)submission substantially.
+The jobs might never be submitted if the payload (which is the collection of all binary and data files in your CMSSW area) exceeds 100MB.
+
+Dedicated CMSSW area in CRAB submission ensures that the jobs are submitted with the intended state of the CMSSW software.
+
 ```bash
 # source exactly in this order
 source /cvmfs/cms.cern.ch/crab3/crab.sh
@@ -27,6 +33,10 @@ git pull
 
 # important
 git clone -b production_legacy_v2 https://github.com/HEP-KBFI/tth-nanoAOD $CMSSW_BASE/src/tthAnalysis/NanoAOD
+
+# compile
+$CMSSW_BASE/src
+scram b -j 8
 ```
 
 ## Preparing grid proxy
