@@ -1,18 +1,6 @@
-Clone this repository into `$CMSSW_BASE/src/tthAnalysis/HiggsToTauTau`, i.e.
-```bash
-git clone git@github.com:HEP-KBFI/tth-htt.git $CMSSW_BASE/src/tthAnalysis/HiggsToTauTau
-```
-### Dependencies
+See: https://twiki.cern.ch/twiki/bin/viewauth/CMS/TTHtautauFor13TeV-Tallinn
 
-One needs to install `ClassicSVfit` and its dependency `SVfitTF` in order to compile the whole project; do
-```bash
-git clone https://github.com/veelken/ClassicSVfit $CMSSW_BASE/src/TauAnalysis/ClassicSVfit
-git clone https://github.com/veelken/SVfitTF      $CMSSW_BASE/src/TauAnalysis/SVfitTF
-```
-
-Set up your CMSSW working environment and do `scram b -j8` in `$CMSSW_BASE/src`.
-
-### Prerequisites for running lepton fake rate analysis
+**Prerequisites for running lepton fake rate analysis**
 
 You need to install the CombineHarvester package by following [these](http://cms-analysis.github.io/CombineHarvester/) and [these](https://twiki.cern.ch/twiki/bin/viewauth/CMS/SWGuideHiggsAnalysisCombinedLimit#ROOT6_SLC6_release_CMSSW_7_4_X) instructions.
 At the time of writing, the instructions are:
