@@ -192,9 +192,24 @@ For this purpose we have a script that generates the pie chart by parsing the CR
 plot_crab_status.py -i ~/crab_projects -p crab_2017v2_2019May31_.* -o pie.png
 ```
 
-Example:
+Example (production of 193 data & MC datasets, roughly 4.8 billion events):
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/pie.png)
+
+### Failures
+
+At the time of writing this text, there should be no obvious problems with the NanoAOD software, except for [this issue](https://github.com/cms-sw/cmssw/issues/26954) where the 900th event in the MiniAOD file triggers a 500MB jump in memory consumption, probably due to "poor clustering" of this event.
+There are no workaround to this problem, unless maybe increasing the memory limit of the CRAB jobs.
+
+Unfortunately, it's not possible to distinguish genuine memory overconsumption from "fake" overconsumption: the jobs may fail due to poor network conditions (or due to poor implementation of gsiftp/xrd protocol) that may cause a temporary spike in memory consumption.
+This in turn causes the job to exit with error code that corresponds to memory overconsumption instead of code that stands for file reading errors.
+The same argument applies to jobs that fail due to segmentation violation.
+The argument is supported by the fact that the errors are not reproducable interactively, the error logs oftentimes show warnings about network connection and that the jobs that have been resubmitted repeatedly have eventually succeeded.
+
+The main reason why the jobs are idling and why many of them fail is because the datasets are replicated on a very few number of tier-2 (or lower) sites where CRAB jobs can run.
+The only "solution" is to wait for the datasets to be replicated on more sites, which will increase the probability for the jobs to start and finish successfully.
+
+Raising the memory limit on CRAB jobs should be used as a last resort, i.e. when most of the jobs have run at least once and failed due to genuinely hitting the memory cap.
 
 # Post-production
 
