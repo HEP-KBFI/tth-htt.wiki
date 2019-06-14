@@ -211,6 +211,11 @@ Combined with limited availability of the datasets and the fact that it's not po
 
 # Post-production
 
+The full analysis software is needed to run post-production due to complicated dependencies.
+[Here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TTHtautauFor13TeV-Tallinn) are the instruction of setting up the rest of the software.
+
+**NB!** Different CMSSW area should be used than what was used to submit CRAB jobs, especially if the CRAB jobs are still running.
+
 ## Generate meta-dictionaries (before post-processing)
 
 ## Generate sample-dictionaries (before post-processing)
@@ -219,6 +224,10 @@ Combined with limited availability of the datasets and the fact that it's not po
 
 ## Run post-production
 
-## Obtain denominators for non-resonant GGF HH samples
+## Generate sample-dictionaries (after post-processing)
 
-## Conclusion
+## Obtain denominators of non-resonant GGF HH samples
+
+---
+
+The Ntuples are finally ready for the analysis.
