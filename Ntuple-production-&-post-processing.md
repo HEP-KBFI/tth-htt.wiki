@@ -93,7 +93,7 @@ Here's what the script does:
   However, some of these datasets may contain too large files and cannot be processed in a single CRAB job without exceeding the default time limit of 21h 55mins.
   To overcome that, multiple configuration files need to be generated to process one MiniAOD file in multiple jobs.
   For instance, if a CRAB job processes 100'000 but the largest file in the dataset has 250'000 events, three configuration files are generated, where the first one processes the first 100'000 events, the second one 100'000th to 200'000th event and the third one 200'000th to 250'000th event;
-- checks if the grid proxy is long enough;
+- checks if the grid proxy is open long enough;
 - submits the job, one dataset at a time.
 
 Notice that in some cases `-s` option may be used.
