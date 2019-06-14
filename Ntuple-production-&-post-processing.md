@@ -100,6 +100,7 @@ Notice that in some cases `-s` option may be used.
 This option is there to give the generated NanoAOD configuration file a different name, so that they wouldn't be overwritten by the next command.
 
 The submission alone may take a few hours.
+Unfortunately, it's not possible to redirect the screen output to a file because CRAB server might ask you the password to your grid certificate interactively (even though you had opened the grid proxy recently).
 
 The CRAB log files will be stored in the subdirectories of `~/crab_projects`.
 Clean up your `~/crab_projects` before the submission:
@@ -149,6 +150,47 @@ launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2018_RunIIAutumn18
 ```
 
 ## Monitoring & resubmission
+
+In the examples below it is assumed that 2017v2 jobs are submitted on May 31st.
+
+### First course of action
+
+First, you have to make sure that all jobs have been submitted and that there are no errors.
+The easiest way is to loop over the subdirectories in your `~/crab_projects` area and run `crab status` on them like so:
+
+```bash
+for d in ~/crab_projects/crab_2017v2_2019May31_*; do crab status -d $d; done
+```
+
+You may want to dumpt it to a file so because running `crab status` hundreds of times may take a while:
+```
+for d in ~/crab_projects/crab_2017v2_2019May31_*; do crab status -d $d; done &> crab_status.log
+```
+
+### Resubmission
+
+Initially, you want to wait for some jobs to fail before you can resubmit them.
+Once the Ntuple production gets going, you can resubmit them automatically like so:
+```
+while true; do for d in ~/crab_projects/crab_2017v2_2019May31_*; do crab resubmit -d $d; done; echo "Sleeping for 20000 seconds"; echo `date`; sleep 20000; done
+```
+The one-liner automatically resubmits all failed jobs every ~6 hours.
+
+### Monitoring
+
+There are currently two web site available for monitoring:
+- http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis
+- https://monit-grafana.cern.ch/d/cmsTMGlobal/cms-tasks-monitoring-globalview
+
+The first one will be deprecated very soon.
+Also, it doesn't display all CRAB tasks for some reason.
+
+The second website is what we're supposed to migrate over to.
+Unfortunately, the website doesn't provide a pie chart summarizing the progress of all CRAB tasks.
+For this purpose we have a script that generates the pie chart by parsing the CRAB log files locally:
+```bash
+plot_crab_status.py -i ~/crab_projects -p crab_2017v2_2019May31_.* -o pie.png
+```
 
 # Post-production
 
