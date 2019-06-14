@@ -1,60 +1,154 @@
 # Ntuple production
 
-Submit the jobs that Ntupelizes the MINIAOD files:
+## Preparing CMSSW area
+
 ```bash
-voms-proxy-init -voms cms -valid 120:00
+# source exactly in this order
+source /cvmfs/cms.cern.ch/crab3/crab.sh
+source /cvmfs/grid.cern.ch/emi-ui-3.17.1-1_sl6v2/etc/profile.d/setup-ui-example.sh
+source /cvmfs/cms.cern.ch/cmsset_default.sh
+
+# create a dedicated CMSSW area to submit the jobs
+mkdir ~/submission_area
+cd $_
+export SCRAM_ARCH=slc6_amd64_gcc700
+cmsrel CMSSW_10_2_10
+cd $_/src/
+cmsenv
+
+# pull our NanoAOD fork
+git init
+git config core.sparseCheckout true
+echo -e 'PhysicsTools/NanoAOD/*\nDataFormats/MuonDetId/*\nRecoTauTag/RecoTau/*\n' > .git/info/sparse-checkout
+git remote add origin https://github.com/HEP-KBFI/cmssw.git
+git fetch origin
+git checkout production_legacy_v1
+git pull
+
+# important
+git clone -b production_legacy_v2 https://github.com/HEP-KBFI/tth-nanoAOD $CMSSW_BASE/src/tthAnalysis/NanoAOD
+```
+
+## Preparing grid proxy
+
+When creating the grid proxy, make sure that you keep it open for a long time so you don't have to rerun the same command multiple times to keep it open:
+```bash
+voms-proxy-init –voms cms –valid 192:00
+```
+By default the proxy would be open 24 hours (I think), but the above command keeps it open for 192 hours.
+If the proxy dies, then all your jobs die (including the idling ones).
+
+To test if you can write to Tallinn servers via grid proxy, run:
+```
+crab checkwrite --site=T2_EE_Estonia
+```
+You should see "success" or something to that effect on your screen.
+
+## Submitting the jobs
+
+The job submission is done with `launchall_nanoaod.sh` script.
+Even though the script is globally available, it assumes that it's executed in:
+
+```bash
 cd $CMSSW_BASE/src/tthAnalysis/NanoAOD
-./test/launchall.sh -e $ERA -f test/datasets_$TYPE_$ERA.txt \
-  -D test/nano_cfg_data_$ERA.py -M test/nano_cfg_mc_$ERA.py \
-  -v $VERSION
 ```
 
-Resubmit failed jobs with:
+The script is sort-of interactive as it might as the following questions:
+```
+Sure you want to run NanoAOD production on samples defined in ...? [y/N]
+Sure you want to generate config file: ...? [y/N]
+Submitting jobs? [y/N]
+```
+These questions serve as the final frontier before the jobs are submitted.
+If you don't spot any problems with the generation of the config files, just press `y` character and the script proceeds.
+
+Here's what the script does:
+- guesses the list of datasets based on the command line arguments.
+  No guess is made if the user has provided the list explicitly with `-f` option;
+- generates NanoAOD configuration files based on the command line arguments.
+  Multiple MiniAOD production campaigns need to be distinguished with the `-e <era>` option.
+  Different MiniAOD types (data, FullSim MC, FastSim MC) determined with `-j <type>` option also imply different NanoAOD configuration.
+  When running on data, golden JSON is automatically applied.
+  There are also more options like:
+    - `-t` to set the number of processing threads (defaults to single thread);
+    - `-p` to publish the datasets (defaults no publication);
+    - `-T` to skim events by OR of all HLT paths needed by the analysis (default no skimming);
+    - `-r` to modify logging frequency (defaults to once per 1000 events);
+    - `-n` to change the number of events produced by a CRAB job (defaults to 100'000 events);
+    - `-v` to give a specific name to the CRAB tasks (defaults to `era_date`).
+  All default values are suitable for NanoAOD production on the grid, so there's no need to change them.
+- generates configuration files in case there's a dataset that has at least one file block containing more than 100'000 luminosity blocks.
+  These kind of datasets cannot be processed with the `EventAwareLumiBased` option -- CRAB servers automatically refuse to submit them, only `FileBased` splitting option possible.
+  However, some of these datasets may contain too large files and cannot be processed in a single CRAB job without exceeding the default time limit of 21h 55mins.
+  To overcome that, multiple configuration files need to be generated to process one MiniAOD file in multiple jobs.
+  For instance, if a CRAB job processes 100'000 but the largest file in the dataset has 250'000 events, three configuration files are generated, where the first one processes the first 100'000 events, the second one 100'000th to 200'000th event and the third one 200'000th to 250'000th event;
+- checks if the grid proxy is long enough;
+- submits the job, one dataset at a time.
+
+Notice that in some cases `-s` option may be used.
+This option is there to give the generated NanoAOD configuration file a different name, so that they wouldn't be overwritten by the next command.
+
+The submission alone may take a few hours.
+
+The CRAB log files will be stored in the subdirectories of `~/crab_projects`.
+Clean up your `~/crab_projects` before the submission:
 ```bash
-for d in ~/crab_projects/${VERSION}*; do crab resubmit -d $d; done
+rm -rf ~/crab_projects/*
 ```
 
-# Post-processing
+### 2016
 
-First, create the meta-dictionary (`python/samples/metaDict_$ERA_$TYPE.py`):
 ```bash
-voms-proxy-init -voms cms -valid 12:00
-cd $CMSSW_BASE/src/tthAnalysis/HiggsToTauTau
-echo "/hdfs/cms/store/user/${CERN_USER_NAME}/$VERSION" >> python/samples/sampleLocations_$ERA.txt
-find_samples.py -V -i ../NanoAOD/test/datasets_$TYPE_$ERA.txt \
-  -s ../NanoAOD/test/datasets_sum_$ERA.txt -m python/samples/metaDict_$ERA_$TYPE.py \
-  -c python/samples/sampleLocations_$ERA.txt
+# to submit data
+launchall_nanoaod.sh -f test/datasets/txt/datasets_data_2016_17Jul18.txt -j data -e 2016v3
+# to submit MC
+launchall_nanoaod.sh -j mc -e 2016v3
 ```
 
-Then generate the sample dictionary (`python/samples/tthAnalyzeSamples_$ERA_nanoAOD.py`):
+### 2017
+
 ```bash
-create_dictionary.py -m python/samples/metaDict_$ERA.py \
-  -p python/samples/sampleLocations_$ERA.txt \
-  -Z zeroes.txt -z zombies.txt -N samples_$ERA -E $ERA \
-  -o python/samples -g tthAnalyzeSamples_$ERA_nanoAOD.py -M
+# to submit data
+launchall_nanoaod.sh -f test/datasets/txt/datasets_data_2017_31Mar18.txt -j data -e 2017v2
+# to submit MC
+launchall_nanoaod.sh -j mc -e 2017v2
 ```
 
-When post-processing MC samples, then obtain the PU distributions in them:
+### 2018
+
 ```bash
-./test/tthPileupProfile.py -e $ERA -v $VERSION -m all -o pileup_$ERA.root
-hadd -f pileup_$ERA.root data/pileup_$ERA.root \
-  /hdfs/local/$USER/ttHPileupProduction/$ERA/$VERSION/pileup_$ERA.root 
-
-hadd -f pileup_$ERA.root data/pileup_$ERA.root /hdfs/local/$USER/ttHPileupProduction/$ERA/$VERSION/pileup_$ERA.root 
-
-mv pileup_$ERA.root data/pileup_$ERA.root 
+# to submit data, runs A, B, C
+launchall_nanoaod.sh -f test/datasets/txt/datasets_data_2018_17Sep18.txt -j data -e 2018
+# to submit data, run D
+launchall_nanoaod.sh -f test/datasets/txt/datasets_data_2018_17Sep18.txt -j data -e 2018prompt
+# to submit MC:
+launchall_nanoaod.sh -j mc -e 2018
 ```
 
-Run the actual post-production:
+### HH samples
+
 ```bash
-./test/tthProdNtuple.py -e $ERA -v $VERSION -m all
+# to submit HH multilepton samples (no 2018)
+launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_multilepton_mc_2016_RunIISummer16MiniAODv3.txt -j mc -e 2016v3 -s hh_multilepton
+launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_multilepton_mc_2017_RunIIFall17MiniAODv2.txt -j mc -e 2017v2 -s hh_multilepton
+# to submit HH bbww samples
+launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2016_RunIISummer16MiniAODv3.txt -j mc -e 2016v3 -s hh_bbww
+launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2017_RunIIFall17MiniAODv2.txt -j mc -e 2017v2 -s hh_bbww
+launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2018_RunIIAutumn18MiniAOD.txt -j mc -e 2018 -s hh_bbww
 ```
 
-Make the post-processed Ntuples available to the analyses via sample dictionary:
-```bash
-create_dictionary.py -m python/samples/metaDict_$ERA.py \
-  -p python/samples/sampleLocations_$ERA_post.txt -Z zeroes.txt -z zombies.txt \
-  -N samples_$ERA -E $ERA -g tthAnalyzeSamples_$ERA.py -o python/samples -M
-```
+## Monitoring & resubmission
 
+# Post-production
 
+## Generate meta-dictionaries (before post-processing)
+
+## Generate sample-dictionaries (before post-processing)
+
+## Obtain PU distributions in MC
+
+## Run post-production
+
+## Obtain denominators for non-resonant GGF HH samples
+
+## Conclusion
