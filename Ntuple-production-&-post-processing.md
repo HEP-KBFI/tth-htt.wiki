@@ -86,6 +86,7 @@ Here's what the script does:
     - `-r` to modify logging frequency (defaults to once per 1000 events);
     - `-n` to change the number of events produced by a CRAB job (defaults to 100'000 events);
     - `-v` to give a specific name to the CRAB tasks (defaults to `era_date`).
+
   All default values are suitable for NanoAOD production on the grid, so there's no need to change them.
 - generates configuration files in case there's a dataset that has at least one file block containing more than 100'000 luminosity blocks.
   These kind of datasets cannot be processed with the `EventAwareLumiBased` option -- CRAB servers automatically refuse to submit them, only `FileBased` splitting option possible.
