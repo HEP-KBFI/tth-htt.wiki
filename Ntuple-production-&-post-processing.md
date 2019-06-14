@@ -218,15 +218,27 @@ The full analysis software is needed to run post-production due to complicated d
 
 ## Generate meta-dictionaries (before post-processing)
 
+TBD.
+
 ## Generate sample-dictionaries (before post-processing)
+
+TBD.
 
 ## Obtain PU distributions in MC
 
+TBD.
+
 ## Run post-production
+
+TBD.
 
 ## Generate sample-dictionaries (after post-processing)
 
+TBD.
+
 ## Obtain denominators of non-resonant GGF HH samples
+
+TBD.
 
 ---
 
