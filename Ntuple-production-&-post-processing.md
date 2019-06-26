@@ -43,7 +43,7 @@ scram b -j 8
 
 When creating the grid proxy, make sure that you keep it open for a long time so you don't have to rerun the same command multiple times to keep it open:
 ```bash
-voms-proxy-init –voms cms –valid 192:00
+voms-proxy-init -voms cms --hours 192
 ```
 By default the proxy would be open 24 hours (I think), but the above command keeps it open for 192 hours.
 If the proxy dies, then all your jobs die (including the idling ones).
