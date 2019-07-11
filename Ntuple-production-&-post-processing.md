@@ -178,7 +178,7 @@ Once the Ntuple production gets going, you can resubmit them automatically like 
 ```
 while true; do for d in ~/crab_projects/crab_2017v2_2019May31_*; do crab_resubmit.sh -d $d; done; echo "Sleeping for 86400 seconds"; echo `date`; sleep 86400; done
 ```
-The one-liner automatically resubmits all failed jobs every 10 hours.
+The one-liner automatically resubmits all failed jobs every 24 hours.
 
 ### Monitoring
 
