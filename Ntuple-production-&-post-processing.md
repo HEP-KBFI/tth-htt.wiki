@@ -17,7 +17,6 @@ source /cvmfs/cms.cern.ch/cmsset_default.sh
 # create a dedicated CMSSW area to submit the jobs
 mkdir ~/submission_area
 cd $_
-export SCRAM_ARCH=slc6_amd64_gcc700
 cmsrel CMSSW_10_2_10
 cd $_/src/
 cmsenv
