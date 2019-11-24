@@ -35,7 +35,7 @@ git pull
 git clone -b production_legacy_v3 https://github.com/HEP-KBFI/tth-nanoAOD $CMSSW_BASE/src/tthAnalysis/NanoAOD
 
 # compile
-$CMSSW_BASE/src
+cd $CMSSW_BASE/src
 scram b -j 8
 ```
 
