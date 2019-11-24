@@ -30,7 +30,7 @@ git config core.sparseCheckout true
 echo -e 'PhysicsTools/NanoAOD/*\nDataFormats/MuonDetId/*\nRecoTauTag/RecoTau/*\n' > .git/info/sparse-checkout
 git remote add origin https://github.com/HEP-KBFI/cmssw.git
 git fetch origin
-git checkout production_legacy_v2
+git checkout production_legacy_v5
 git pull
 
 # important
