@@ -359,6 +359,7 @@ The meta-dictionary has to be generated for:
 * both data and MC separately;
 * every era;
 * each analysis (eg ttH, HH multilepton and HH bbWW samples need separate meta dictionaries).
+
 The point of having a "meta-dictionary" in the analysis is to maintain invariant set of information (as basic as sample categories) that is carried over to the next steps.
 Without this intermediate step, building the sample dictionaries would be much more complex than it already is.
 
