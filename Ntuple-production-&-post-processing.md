@@ -226,7 +226,7 @@ The full analysis software is needed to run post-production due to complicated d
 
 **NB!** Different CMSSW area should be used than what was used to submit CRAB jobs, especially if the CRAB jobs are still running.
 
-![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/ntuple_production.png)
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/ntuple_postproduction.png)
 
 ## Generate meta-dictionaries (before post-processing)
 
