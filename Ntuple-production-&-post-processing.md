@@ -241,7 +241,7 @@ TBD.
 
 ## Obtain PU distributions in MC
 
-TBD.
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/pu_hist.png)
 
 ## Run post-production
 
@@ -253,7 +253,7 @@ TBD.
 
 ## Obtain denominators of non-resonant GGF HH samples
 
-TBD.
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/denom_hist.png)
 
 ---
 
