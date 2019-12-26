@@ -229,11 +229,11 @@ The full analysis software is needed to run post-production due to complicated d
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/ntuple_postproduction.png)
 
 
+## Generate meta-dictionaries
+
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/meta_dict_data.png)
+
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/meta_dict_mc.png)
-
-## Generate meta-dictionaries (before post-processing)
-
-TBD.
 
 ## Generate sample-dictionaries (before post-processing)
 
