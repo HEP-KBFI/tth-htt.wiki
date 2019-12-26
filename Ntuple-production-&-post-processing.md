@@ -349,7 +349,7 @@ TBD.
 
 ### Obtain event filter files for MEM
 
-TBD.
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/mem_filter.png)
 
 <a name="run-mem"/>
 
