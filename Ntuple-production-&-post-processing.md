@@ -285,15 +285,109 @@ The full analysis software is needed to run post-production due to complicated d
 
 **NB!** Different CMSSW area should be used than what was used to submit CRAB jobs, especially if the CRAB jobs are still running.
 
+The post-production/post-processing can be split into three main steps which prepare for and execute:
+* the actual post-processing:
+    * add new information to the Ntuples;
+    * filter out some objects that pass the loosest criteria needed in the analysis;
+* skimming -- select events that contain enough number of objects;
+* MEM computation -- relevant only in a few analyses.
+
+Each of these steps consists of subtasks as shown in the diagram below.
+More details are given in the following sections.
+
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/ntuple_postproduction.png)
 
 <a name="before-post-processing"/>
 
 ## Before post-processing
 
+The following files have to be produced before any post-processing can start in a given era and analysis:
+* for MC:
+    * a text file that lists all MC DBS names;
+    * another text file containing list of sample names that cover the same phase space;
+    * a third text file for keeping the list of paths to the Ntuples produced with CRAB jobs;
+    * meta dictionary;
+    * sample dictionary;
+    * histograms for the true number of PU vertices in every sample individually;
+* for data:
+    * meta dictionary;
+    * sample dictionary.
+
 <a name="generate-meta-dictionaries"/>
 
 ### Generate meta-dictionaries
+
+Preparing post-processing jobs for data is easier than that for MC, because only meta- and sample dictionaries are needed for this step.
+First, the meta-dictionary can be simply generated with `find_samples.py` script which does the following:
+* find all DBS names for data samples, given
+    * list of PD (eg EGamma, SingleMuon), enabled with `-p` option, for a given era (`-r` option);
+    * minimum CMSSW version the samples were produced with, specified with `-v` key;
+    * a list of strings that the DBS names have to include (`+` as prefix) or must not include (`x` as prefix) with `-C` option;
+    * if there are multiple (not invalid) candidates for a given PD and acquisition era, then the one that has more events is selected. All considered DBS names are shown on screen if debug output is enabled with `-V` flag;
+* find golden run ranges;
+    * only if Golden JSON is provided with `-g` option;
+    * the result is purely needed only for documentation purposes.
+* compute integrated luminosity for each PD and acquisition era;
+    * implies that [Normtags](https://github.com/CMS-LUMI-POG/Normtags) has been checked out, preferably in `$HOME` (but can be overwritten with `-N` key);
+    * is actually enabled with `-l` flag;
+    * as with golden run ranges, the result is needed only for documentation purposes.
+
+There are two delivarables:
+* a plain text file (location determined with `-d` option):
+    * each line corresponds to one DBS name, followed by run range, golden run range, integrated luminosity, and integrated luminosity in the golden run range. The figures that correspond to the golden run range should be used in the documentation;
+    * lines starting with a hastag are comments, which include the actual command that generated the file itself;
+    * the text file is actually the one used as an input to `launchall_nanoaod.sh` script that submits Ntuple production jobs to CRAB;
+* meta-dictionary (location set by `-m` option).
+
+The meta-dictionary is a python dictionary that holds useful information about every dataset queried via `dasgoclient` such as:
+* number of valid events (accurate, and a rounded up version for humans to read);
+* number of MINIAOD files;
+* production status of the sample (eg VALID or PRODUCTION);
+* total size of the MINIAOD files;
+* CMSSW version that was used in creating the MINIAOD files;
+* last time the sample was modified in DBS.
+
+Additional information, such as golden run ranges, sample names and sample categories are also stored in the dictionary.
+Sample name should not be confused with DBS name: the former is freely given but must be unique to each sample, while the latter is a fixed name.
+Sample category is basically a label that collects multiple samples under one label (eg TTZ refers to all samples of that process).
+
+Finally, each entry in the meta-dictionary has a field named `crab_string`, which is a unique string present in the Ntuple paths.
+The string is empty if no paths to the CRAB Ntuples are found, or if the list of paths was not supplied to `find_samples.py` with `-c` option.
+
+As with the plaintext files, the meta dictionary also includes the command that generated the file itself.
+The meta-dictionary has to be generated for:
+* both data and MC separately;
+* every era;
+* each analysis (eg ttH, HH multilepton and HH bbWW samples need separate meta dictionaries).
+The point of having a "meta-dictionary" in the analysis is to maintain invariant set of information (as basic as sample categories) that is carried over to the next steps.
+Without this intermediate step, building the sample dictionaries would be much more complex than it already is.
+
+Below are some examples that generated the meta-dictionaries (and accompaying text files) for each era in ttH analysis, and a figure showing excerpts from the generated output files:
+```bash
+# example A:
+find_samples.py -V -v 9_4_9 -r 2016 -l -m python/samples/metaDict_2016_data.py      \
+  -d ../NanoAOD/test/datasets/txt/datasets_data_2016_17Jul18.txt                    \
+  -p SingleElectron SingleMuon DoubleEG DoubleMuon MuonEG Tau                       \
+  -g ../NanoAOD/data/Cert_271036-284044_13TeV_23Sep2016ReReco_Collisions16_JSON.txt \
+  -C +17Jul2018 xDoubleEG/Run2016B-17Jul2018_ver1-v1                                \
+  -c python/samples/sampleLocations_2016_nanoAOD.txt
+# example B
+find_samples.py -V -v 9_4_5_cand1 -r 2017 -l -m python/samples/metaDict_2017_data.py \
+  -d ../NanoAOD/test/datasets/txt/datasets_data_2017_31Mar18.txt -C +31Mar2018       \
+  -p SingleElectron SingleMuon DoubleEG DoubleMuon MuonEG Tau                        \
+  -g ../NanoAOD/data/Cert_294927-306462_13TeV_EOY2017ReReco_Collisions17_JSON_v1.txt \
+  -c python/samples/sampleLocations_2017_nanoAOD.txt
+# example C
+find_samples.py -V -v 10_2_4_patch1 -r 2018 -l -m python/samples/metaDict_2018_data.py                  \
+  -d ../NanoAOD/test/datasets/txt/datasets_data_2018_17Sep18_22Jan19.txt                                \
+  -p SingleMuon EGamma DoubleMuon MuonEG Tau                                                            \
+  -g ../NanoAOD/data/Cert_314472-325175_13TeV_17SeptEarlyReReco2018ABC_PromptEraD_Collisions18_JSON.txt \
+  -C +17Sep2018                                                                                         \
+     +Run2018D-PromptReco +22Jan2019                                                                    \
+     x/SingleMuon/Run2018D-PromptReco-v2/MINIAOD                                                        \
+     x/EGamma/Run2018D-PromptReco-v2/MINIAOD                                                            \
+  -c python/samples/sampleLocations_2018_nanoAOD.txt
+```
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/meta_dict_data.png)
 
