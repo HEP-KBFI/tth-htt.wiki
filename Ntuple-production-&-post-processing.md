@@ -71,7 +71,7 @@ Even though the script is globally available, it assumes that it's executed in:
 cd $CMSSW_BASE/src/tthAnalysis/NanoAOD
 ```
 
-The script is sort-of interactive as it might as the following questions:
+The script is sort-of interactive as it might ask the following questions:
 ```
 Sure you want to run NanoAOD production on samples defined in ...? [y/N]
 Sure you want to generate config file: ...? [y/N]
@@ -168,7 +168,7 @@ The easiest way is to loop over the subdirectories in your `~/crab_projects` are
 for d in ~/crab_projects/crab_2017v2_2019May31_*; do crab status -d $d; done
 ```
 
-You may want to dumpt it to a file so because running `crab status` hundreds of times may take a while:
+You may want to dump it to a file so because running `crab status` hundreds of times may take a while:
 ```
 for d in ~/crab_projects/crab_2017v2_2019May31_*; do crab status -d $d; done &> crab_status.log
 ```
@@ -215,8 +215,8 @@ The argument is supported by the fact that the errors are not reproducable inter
 The main reason why the jobs are idling and why many of them fail is because the datasets are replicated on a very few number of tier-2 (or lower) sites where CRAB jobs can run.
 The only "solution" is to wait for the datasets to be replicated on more sites, which will increase the probability for the jobs to start and finish successfully.
 
-Raising the memory limit on CRAB jobs should be used as a last resort, i.e. when most of the jobs have run at least once and failed due to genuinely hitting the memory cap.
-When the memory limit is raised, it significantly decreases the probability (or outright set it to zero) for the jobs to even start because there are very limited number of sites that allocate more than 2000MB per job.
+Raising the memory limit on CRAB jobs should be used as a last resort, eg. when most of the jobs have run at least once and failed due to genuinely hitting the memory cap.
+When the memory limit is raised, it significantly decreases the probability (or outright set it to zero) for the jobs to even start because there are very limited number of sites that can allocate more than 2000MB per job.
 Combined with limited availability of the datasets and the fact that it's not possible to turn off the locality option via CRAB commands, it follows that the number of cores in the job must be increased as well.
 
 # Post-production
