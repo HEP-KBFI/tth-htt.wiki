@@ -1,4 +1,39 @@
+#### Table of contents
+
+* [Ntuple production](#ntuple-production)
+    * [Preparing CMSSW area](#preparing-cmssw-area)
+    * [Preparing grid proxy](#preparing-grid-proxy)
+    * [Submitting the jobs](#submitting-the-jobs)
+        * [2016](#submitting-the-jobs-2016)
+        * [2017](#submitting-the-jobs-2017)
+        * [2018](#submitting-the-jobs-2018)
+        * [HH samples](#submitting-the-jobs-hh-samples)
+    * [Monitoring & resubmission](#monitoring-and-resubmission)
+        * [First course of action](#first-course-of-action)
+        * [Resubmission](#resubmission)
+        * [Monitoring](#monitoring)
+        * [Failures](#failures)
+* [Post-production](#post-production)
+    * [Before post-processing](#before-post-processing)
+        * [Generate meta-dictionaries](#generate-meta-dictionaries)
+        * [Generate sample-dictionaries](#generate-sample-dictionaries)
+        * [Obtain PU distributions in MC](#obtain-pu-distributions-in-mc)
+        * [Run post-production](#run-post-production)
+    * [After post-processing](#after-post-processing)
+        * [Generate sample-dictionaries](#generate-sample-dictionaries-2)
+        * [Obtain denominators of non-resonant GGF HH samples](#obtain-denominators-of-non-resonant-ggf-hh-samples)
+        * [Run skimming](#run-skimming)
+    * [After skimming](#after-skimming)
+        * [Obtain event filter files for MEM](#obtain-event-filter-files-for-mem)
+        * [Run MEM](#run-mem)
+        * [Generate sample-dictionaries](#generate-sample-dictionaries-3)
+
+
+<a name="ntuple-production"/>
+
 # Ntuple production
+
+<a name="preparing-cmssw-area"/>
 
 ## Preparing CMSSW area
 
@@ -41,6 +76,8 @@ cd $CMSSW_BASE/src
 scram b -j 8
 ```
 
+<a name="preparing-grid-proxy"/>
+
 ## Preparing grid proxy
 
 When creating the grid proxy, make sure that you keep it open for a long time so you don't have to rerun the same command multiple times to keep it open:
@@ -55,6 +92,8 @@ To test if you can write to Tallinn servers via grid proxy, run:
 crab checkwrite --site=T2_EE_Estonia
 ```
 You should see "success" or something to that effect on your screen.
+
+<a name="submitting-the-jobs"/>
 
 ## Submitting the jobs
 
@@ -112,6 +151,8 @@ Unfortunately, it's not possible to redirect the screen output to a file because
 
 The CRAB log files will be stored in the subdirectories of `~/crab_projects`.
 
+<a name="submitting-the-jobs-2016"/>
+
 ### 2016
 
 ```bash
@@ -121,6 +162,8 @@ launchall_nanoaod.sh -f test/datasets/txt/datasets_data_2016_17Jul18.txt -j data
 launchall_nanoaod.sh -j mc -e 2016v3
 ```
 
+<a name="submitting-the-jobs-2017"/>
+
 ### 2017
 
 ```bash
@@ -129,6 +172,8 @@ launchall_nanoaod.sh -f test/datasets/txt/datasets_data_2017_31Mar18.txt -j data
 # to submit MC
 launchall_nanoaod.sh -j mc -e 2017v2
 ```
+
+<a name="submitting-the-jobs-2018"/>
 
 ### 2018
 
@@ -140,6 +185,8 @@ launchall_nanoaod.sh -f test/datasets/txt/datasets_data_2018_17Sep18.txt -j data
 # to submit MC:
 launchall_nanoaod.sh -j mc -e 2018
 ```
+
+<a name="submitting-the-jobs-hh-samples"/>
 
 ### HH samples
 
@@ -155,9 +202,13 @@ launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2017_RunIIFall17Mi
 launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2018_RunIIAutumn18MiniAOD.txt -j mc -e 2018 -n 50000 -s hh_bbww
 ```
 
+<a name="monitoring-and-resubmission"/>
+
 ## Monitoring & resubmission
 
 In the examples below it is assumed that 2017v2 jobs are submitted on May 31st.
+
+<a name="first-course-of-action"/>
 
 ### First course of action
 
@@ -173,6 +224,8 @@ You may want to dump it to a file so because running `crab status` hundreds of t
 for d in ~/crab_projects/crab_2017v2_2019May31_*; do crab status -d $d; done &> crab_status.log
 ```
 
+<a name="resubmission"/>
+
 ### Resubmission
 
 Initially, you want to wait for some jobs to fail before you can resubmit them.
@@ -181,6 +234,8 @@ Once the Ntuple production gets going, you can resubmit them automatically like 
 while true; do for d in ~/crab_projects/crab_2017v2_2019May31_*; do crab_resubmit.sh -d $d; done; echo "Sleeping for 86400 seconds"; echo `date`; sleep 86400; done
 ```
 The one-liner automatically resubmits all failed jobs every 24 hours.
+
+<a name="monitoring"/>
 
 ### Monitoring
 
@@ -202,6 +257,8 @@ Example (production of 193 data & MC datasets, roughly 4.8 billion events):
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/pie.png)
 
+<a name="failures"/>
+
 ### Failures
 
 At the time of writing this text, there should be no obvious problems with the NanoAOD software, except for [this issue](https://github.com/cms-sw/cmssw/issues/26954) where the 900th event in the MiniAOD file triggers a 500MB jump in memory consumption, probably due to "poor clustering" of this event.
@@ -219,6 +276,8 @@ Raising the memory limit on CRAB jobs should be used as a last resort, eg. when 
 When the memory limit is raised, it significantly decreases the probability (or outright set it to zero) for the jobs to even start because there are very limited number of sites that can allocate more than 2000MB per job.
 Combined with limited availability of the datasets and the fact that it's not possible to turn off the locality option via CRAB commands, it follows that the number of cores in the job must be increased as well.
 
+<a name="post-production"/>
+
 # Post-production
 
 The full analysis software is needed to run post-production due to complicated dependencies.
@@ -228,33 +287,78 @@ The full analysis software is needed to run post-production due to complicated d
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/ntuple_postproduction.png)
 
+<a name="before-post-processing"/>
 
-## Generate meta-dictionaries
+## Before post-processing
+
+<a name="generate-meta-dictionaries"/>
+
+### Generate meta-dictionaries
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/meta_dict_data.png)
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/meta_dict_mc.png)
 
-## Generate sample-dictionaries (before post-processing)
+<a name="generate-sample-dictionaries"/>
+
+### Generate sample-dictionaries
 
 TBD.
 
-## Obtain PU distributions in MC
+<a name="obtain-pu-distributions-in-mc"/>
+
+### Obtain PU distributions in MC
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/pu_hist.png)
 
-## Run post-production
+<a name="run-post-production"/>
+
+### Run post-production
 
 TBD.
 
-## Generate sample-dictionaries (after post-processing)
+<a name="after-post-processing"/>
+
+## After post-processing
+
+<a name="generate-sample-dictionaries-2"/>
+
+### Generate sample-dictionaries
 
 TBD.
 
-## Obtain denominators of non-resonant GGF HH samples
+<a name="obtain-denominators-of-non-resonant-ggf-hh-samples"/>
+
+### Obtain denominators of non-resonant GGF HH samples
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/denom_hist.png)
 
----
+<a name="run-skimming"/>
 
-The Ntuples are finally ready for the analysis.
+### Run skimming
+
+TBD.
+
+<a name="after-skimming"/>
+
+## After skimming
+
+TBD.
+
+<a name="obtain-event-filter-files-for-mem"/>
+
+### Obtain event filter files for MEM
+
+TBD.
+
+<a name="run-mem"/>
+
+### Run MEM
+
+TBD.
+
+<a name="generate-sample-dictionaries-3"/>
+
+### Generate sample-dictionaries
+
+TBD.

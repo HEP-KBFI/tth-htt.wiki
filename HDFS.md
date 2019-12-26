@@ -1,3 +1,13 @@
+#### Table of contents
+
+* [General](#general)
+* [HDFS python module](#hdfs-python-module)
+* [HDFS plugin](#hdfs-plugin)
+
+<a name="general"/>
+
+## General
+
 [HDFS](http://hadoop.apache.org/) (Hadoop Distributed File System) is the chosen file system for our main storage.
 
 The users should be concerned about two directories:
@@ -77,6 +87,8 @@ The solution is to temporarily unset `JAVA_HOME` when executing these commands:
 alias hdfs='JAVA_HOME="" hdfs'
 ```
 This line should also be placed to `~/.bashrc` with the other aliases.
+
+<a name="hdfs-python-module"/>
 
 ## HDFS python module
 
@@ -185,6 +197,8 @@ path_objs[1].size
 ```
 
 More examples on how to e.g. move, copy, remove files/directories and create directories can be found in [the unit tests](https://github.com/HEP-KBFI/tth-htt/blob/master/test/hdfs/testHDFS.py).
+
+<a name="hdfs-plugin"/>
 
 ## HDFS plugin
 

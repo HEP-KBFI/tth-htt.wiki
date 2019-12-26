@@ -1,3 +1,30 @@
+#### Table of contents
+
+* [Introduction](#introduction)
+* [Sync Ntuple production](#sync-ntuple-production)
+    * [Ntupelization](#ntupelization)
+    * [Sample dictionaries](#sample-dictionaries)
+        * [JSON files](#json-files)
+        * [Meta dictionaries](#meta-dictionaries)
+        * [Sample dictionaries](#sample-dictionaries-2)
+    * [Post-processing](#post-processing)
+        * [Copying the file](#copying-the-file)
+        * [Running the jobs](#running-the-jobs)
+    * [Producing the sync Ntuple](#producing-the-sync-ntuple)
+        * [Copying the file](#copying-the-file-2)
+        * [Running the jobs](#running-the-jobs-2)
+* [Comparing the sync Ntuples](#comparing-the-sync-ntuples)
+    * [Comparing at the object level](#comparing-at-the-object-level)
+        * [Counting the events and objects](#counting-the-events-and-objects)
+        * [Comparing the objects](#comparing-the-objects)
+    * [Comparing at the event level](#comparing-at-the-event-level)
+        * [Generate sync tables](#generate-the-sync-tables)
+        * [Analyzing the sync tables](#analyzing-the-sync-tables)
+        * [Further action](#further-action)
+
+
+<a name="introduction"/>
+
 # Introduction
 
 In the synchronization exercise we want to compare our analysis FW to other groups' FWs at the Ntuple level.
@@ -20,7 +47,11 @@ We also have the capability to produce the sync Ntuples with the following shape
 
 The following examples are based on 2017 era.
 
+<a name="sync-ntuple-production"/>
+
 # Sync Ntuple production
+
+<a name="ntupelization"/>
 
 ## Ntupelization
 
@@ -104,9 +135,13 @@ Sure you want to use this config file: $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/
 After pressing `y` the config file for this job is generated.
 Notice that there's no question about the dataset file anymore since the user has already provided one.
 
+<a name="sample-dictionaries"/>
+
 ## Sample dictionaries
 
 The location of Ntuples is managed via sample dictionaries, which come about in multiple stages.
+
+<a name="json-files"/>
 
 ### JSON files
 
@@ -192,6 +227,8 @@ The dataset files serve two purposes:
 
 **NB!** Unless you find new datasets that are missing in the JSON files, you don't need to generate the dataset tables. But if you do, please make sure that you push newly generated tables to [the repository](https://github.com/HEP-KBFI/tth-nanoAOD/).
 
+<a name="meta-dictionaries"/>
+
 ### Meta dictionaries
 
 The so-called meta-dictionaries contain basic information about the MINIAOD datasets: what are sample names, category names, cross sections, how many MINIAOD files the dataset has, how many (unweighted) events the dataset includes, in what CMSSW release the MINIAOD files were produced and what's the status of the dataset according to DBS.
@@ -240,6 +277,8 @@ Unlike JSON files and dataset tables which belong to [tth-nanoAOD repository](ht
 The information about production campaign is now dropped in the file name and only the year of the production name is kept.
 
 **NB!** There's no need to generate any meta-dictionaries unless there has something changed in the dataset tables (which in turn implies changes in the JSON files).
+
+<a name="sample-dictionaries-2"/>
 
 ### Sample dictionaries
 
@@ -365,7 +404,11 @@ samples_2017["sum_events"] = [
 
 **NB!** A sample dictionary for the post-processed Ntuples must be always generated after the post-processing step because the scripts that submit the analysis jobs read the Ntuple location from these sample dictionaries.
 
+<a name="post-processing"/>
+
 ## Post-processing
+
+<a name="copying-the-file"/>
 
 ### Copying the file
 
@@ -377,6 +420,8 @@ Good examples of the locations to the NanoAOD Ntuples that haven't been post-pro
 /hdfs/local/$USER/sync_ntuples/2017/nanoAODproduction/2019May04/ttHJetToNonbb_M125_amcatnlo/0000/tree_1.root
 /hdfs/local/$USER/sync_ntuples/2017/nanoAODproduction/2019May01/signal_ggf_spin0_750_hh_2b2v/0000/tree_1.root
 ```
+
+<a name="running-the-jobs"/>
 
 ### Running the jobs
 
@@ -403,7 +448,11 @@ For instance, to run Ntuple post-production for bbWW sync, you need to use `hh_b
 However, if it's not possible to create any files to `/hdfs`, you have to set `outputDir` to `configDir` in `./test/tthProdNtuple.py`.
 The same tips apply to analysis jobs as well.
 
+<a name="producing-the-sync-ntuple"/>
+
 ## Producing the sync Ntuple
+
+<a name="copying-the-file-2"/>
 
 ### Copying the file
 
@@ -445,6 +494,8 @@ create_dictionary.py \
   -M
 ```
 
+<a name="running-the-jobs-2"/>
+
 ### Running the jobs
 
 To get the final sync Ntuple that can be compared to that provided by other groups, you need to run the following command:
@@ -468,6 +519,8 @@ Synchronizing with ourselves on central vs shape uncertainties serves as a preli
 
 **Note** that in the sync exercise of HH bbWW analysis the sync Ntuple is generated with `./test/hhSyncNtuple.py` in `$CMSSW_BASE/src/hhAnalysis/bbww`.
 
+<a name="comparing-the-sync-ntuples"/>
+
 # Comparing the sync Ntuples
 
 There are three-four major tools available in our FW that makes it relatively easy to find out discrepancies in the sync Ntuples:
@@ -475,6 +528,8 @@ There are three-four major tools available in our FW that makes it relatively ea
 - `compareRootRLENumbers.py` which compares event level sync Ntuples by performing various set operations based on the run, lumi and event numbers in each channel and region;
 - `compareSyncNtuples.C` which is a macro for producing plots of variables taken from object level sync Ntuple;
 - `tthSyncNtuple.py` to rerun the sync Ntuple production on the events that other groups select but we reject.
+
+<a name="comparing-at-the-object-level"/>
 
 ## Comparing at the object level
 
@@ -529,6 +584,8 @@ optional arguments:
 
 Unfortunately, the plot function is a bit buggy, so you should avoid it.
 
+<a name="counting-the-events-and-objects"/>
+
 ### Counting the events and objects
 
 The counting function is useful when update the general sync table that is also filled by other groups:
@@ -556,6 +613,8 @@ When adding `-o` to the previous command, you'll also get the object counts at t
 
 In order to compare sync Ntuple produced in HH bbWW analysis, you have to add `-a hh_bbww` to the above command.
 This is needed because the nomenclature of the branch names in the sync Ntuples are a bit different between the two analyses.
+
+<a name="comparing-the-objects"/>
 
 ### Comparing the objects
 
@@ -675,6 +734,8 @@ RLE: 1:8009:13579612
 So, it looks like the other group hasn't cleaned their jets wrt the hadronic taus.
 Further investigation indicates that the group hasn't cleaned their jets at all.
 
+<a name="comparing-at-the-event-level"/>
+
 ## Comparing at the event level
 
 The synchronization at the event level is based on the run, lumi and event (RLE) numbers in each channel and analysis region.
@@ -723,6 +784,8 @@ for tree in input_map:
 f.Close()
 ```
 
+<a name="generate-the-sync-tables"/>
+
 ### Generate sync tables
 
 With the following command:
@@ -760,6 +823,8 @@ It should be noted that this script is self-sufficient and requires the followin
 
 The program works on any platform as long as those two (or three) requirements are satisfied.
 The first two requirements are automatically satisfied in any (recent) CMSSW release.
+
+<a name="analyzing-the-sync-tables"/>
 
 ### Analyzing the sync tables
 
@@ -892,6 +957,8 @@ Explanation:
     - `syncTree_2lSS_SR_Group3_select_Group1_Group2_reject.txt`
     - `syncTree_2lSS_SR_Group3_select_Group1_reject.txt`
     - `syncTree_2lSS_SR_Group3_select_Group2_reject.txt`
+
+<a name="further-action"/>
 
 ### Further action
 
