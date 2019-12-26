@@ -25,7 +25,7 @@ squeue -h -t pd | wc -l
 squeue -h -o "%u" | sort | uniq -c | sort -nr -k2
 ```
 
-**Display the actual command, runtime, node and user who submitted of jobs to the queue**
+**Display the actual command, runtime, node and user who submitted jobs to the queue**
 ```
 squeue -h -o "%o %A %M %u"
 ```
