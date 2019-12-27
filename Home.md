@@ -32,7 +32,7 @@ Welcome to tth-htt wiki! Pick your favorite topic:
     * [After skimming](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#after-skimming)
         * [Obtain event filter files for MEM](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#obtain-event-filter-files-for-mem)
         * [Run MEM](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#run-mem)
-        * [Generate sample-dictionaries](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#generate-sample-dictionaries-3)
+        * [Generate sample dictionaries](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#generate-sample-dictionaries-3)
 
 **[Setup](https://github.com/HEP-KBFI/tth-htt/wiki/Setup)**
 
