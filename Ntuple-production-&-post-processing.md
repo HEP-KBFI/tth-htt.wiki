@@ -698,7 +698,10 @@ The idea is to run a given analysis with full systematics, for example:
 
 Then obtain the list of run-lumi-event numbers for each sample and analysis region, and construct a lookup table with:
 ```bash
-inspect_rle_numbers.py -i /hdfs/local/$USER/ttHAnalysis/$ERA/$VERSION -o data/mem/mem_${ERA}_deepVSjVLoose.root -w 2lss_1tau
+inspect_rle_numbers.py                           \
+  -i /hdfs/local/$USER/ttHAnalysis/$ERA/$VERSION \
+  -o data/mem/mem_${ERA}_deepVSjVLoose.root      \
+  -w 2lss_1tau
 ```
 
 This lookup table (depicted below) is used as a filter in MEM workflow: if the event is not present in the lookup table, the MEM computation is skipped for the event.
