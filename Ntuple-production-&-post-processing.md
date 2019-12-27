@@ -353,6 +353,16 @@ Sample category is basically a label that collects multiple samples under one la
 
 Finally, each entry in the meta-dictionary has a field named `crab_string`, which is a unique string present in the Ntuple paths.
 The string is empty if no paths to the CRAB Ntuples are found, or if the list of paths was not supplied to `find_samples.py` with `-c` option.
+This list can be generated from the CRAB directories, for instance
+```bash
+find_crab_directories.py \
+  -i ~/crab_projects ~anotherUser/crab_projects \
+  -o path/to/sample/locations.txt \
+  -c crab_2017v2 \
+  -t 30
+```
+will save all paths to CRAB tasks that contain `crab_2017v2` in their name and are at least 30% complete.
+The results are found by parsing the log files in the CRAB directories (given by `-i`) and saved to the path specified with `-o` option.
 
 As with the plaintext files, the meta dictionary also includes the command that generated the file itself.
 The meta-dictionary has to be generated for:
@@ -461,7 +471,7 @@ Here is an excerpt from the JSON file for ttH analysis:
 ]
 ```
 
-These JSON files are created for every analysis type (ttH, HH multilepton and HH bbWW) and separate JSON files are needed for the [synchronization workflow](https://github.com/HEP-KBFI/tth-htt/wiki/Synchronization-exercise#json-files).
+These JSON files are required for every analysis (ttH, HH multilepton and HH bbWW) and separate JSON files are needed for the [synchronization workflow](https://github.com/HEP-KBFI/tth-htt/wiki/Synchronization-exercise#json-files).
 These files are very elaborate, but fortunately they're the only files that need to be written and maintained manually: all other text files, meta-dictionaries and sample dictionaries are generated autoamtically and do not require any human intervention.
 
 Before getting to the creation of meta-dictionary, a set of text files need to be generated with `generate_dataset_table.py` which takes only one input -- the dataset JSON file:
@@ -523,19 +533,71 @@ The dictionary may contain INVALID samples -- it's the responsibility of the use
 
 ### Generate sample-dictionaries
 
-TBD.
+Sample dictionaries are needed to store
+* invariant information about the dataset which is pulled from the meta-dictionaries;
+* variable information about the Ntuples such as:
+    * number of files;
+    * total and average file size;
+    * what HLT paths should be used in the dataset;
+    * unweighted number of events (ie how many entries there in `TTree`s in total);
+    * LHA PDF set name (not available before post-production);
+    * number of LHE reweighting weights;
+    * acutal location of the Ntuples;
+    * various lists of missing HLT paths.
+
+The sample dictionary may store information about both data and MC.
+All sample dictionaries are generated with `create_dictionary.py` script that generally supports the following options:
+* `-m` -- path to the meta-dictionary (can use dictionary that combines both data and MC);
+* `-p` -- path to sample locations (can list paths for both data and MC);
+* `-N` -- dictionary name in the Python code;
+* `-E` -- era;
+* `-o` -- output directory;
+* `-g` -- output file name;
+* `-M` -- flag to find inconsistencies in HLT paths in a given sample.
+
+Example:
+```bash
+create_dictionary.py                                 \
+  -m python/samples/metaDict_2016.py                 \
+  -p python/samples/sampleLocations_2016_nanoAOD.txt \
+  -N samples_2016                                    \
+  -E 2016                                            \
+  -o python/samples                                  \
+  -g tthAnalyzeSamples_2016_nanoAOD.py               \
+  -M
+```
+The dictionary will be saved to `python/samples/tthAnalyzeSamples_2016_nanoAOD.py`.
+It may take a few hours to generate the file.
 
 <a name="obtain-pu-distributions-in-mc"/>
 
 ### Obtain PU distributions in MC
 
+The Ntuples are now accessible by the post-production framework.
+However, the post-production of MC Ntuples requires additional input: a ROOT file containing histograms for every MC sample, filled with the true number interactions per bunch crossing.
+These histograms are used in post-production to estimate per-event PU weight.
+Contents of one such file is shown in the figure below.
+
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/pu_hist.png)
+
+Example how to get the above file:
+```bash
+./test/tthPileupProfile.py -e 2017 -v 2019Nov20 -m all -o pileup_2017.root
+```
+It may take up to an hour before the result will arrive on `/hdfs`.
+The file hhas to be copied to the `data` folder in ttH repository.
 
 <a name="run-post-production"/>
 
 ### Run post-production
 
-TBD.
+The post-production is simply run with:
+
+```bash
+./test/tthProdNtuple.py -e $ERA -v $VERSION -m $MODE
+```
+where `$ERA` has to be either 2016, 2017 or 2018, and `$MODE` either `all` (ttH data and MC Ntuples), `hh` (HH multilepton), `hh_bbww` (HH bbWW), `sync` (ttH sync) or `hh_bbww_sync` (HH bbWW sync). `$VERSION` can be anything.
+The ttH jobs may run up to 2 days; post-production of HH datasets takes maybe half a day; time spent on post-processing sync Ntuples is in the order of hours.
 
 <a name="after-post-processing"/>
 
