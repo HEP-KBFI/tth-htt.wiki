@@ -363,7 +363,7 @@ The meta-dictionary has to be generated for:
 The point of having a "meta-dictionary" in the analysis is to maintain invariant set of information (as basic as sample categories) that is carried over to the next steps.
 Without this intermediate step, building the sample dictionaries would be much more complex than it already is.
 
-Below are some examples that generated the meta-dictionaries (and accompaying text files) for each era in ttH analysis, and a figure showing excerpts from the generated output files:
+Below are some examples that generated the meta-dictionaries (and accompanying text files) for each era in ttH analysis, and a figure showing excerpts from the generated output files:
 ```bash
 # example A:
 find_samples.py -V -v 9_4_9 -r 2016 -l -m python/samples/metaDict_2016_data.py      \
@@ -392,7 +392,132 @@ find_samples.py -V -v 10_2_4_patch1 -r 2018 -l -m python/samples/metaDict_2018_d
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/meta_dict_data.png)
 
+Generating a meta-dictionary for MC is much more complicated, because it's not sensible to "harvest" the needed datasets via `dasgoclient`.
+Instead, the list of datasets has to be determined beforehand.
+Furthermore, the samples that represent the same physics process/phase space must share the same name, category and cross section, regardless of which era these samples belong to.
+This motivated the creation of JSON files that have the following nested structure:
+* sample category (such as: ttH, TTZ, QCD);
+* each sample category may contain multiple "sample sets" in order to differentiate them by MC generation. For instance `ttHJetToNonbb_M125_amcatnlo` samples are NLO ttH samples and `ttHToNonbb_M125_powheg` are LO ones. This separation is necessary, because the NLO and LO samples must not be mixed together at the analysis level;
+* each of such sample set is accompanied with:
+    * cross section value in 1/pb, order and origin / method of calculation;
+    * auxiliary information, such as the use case for the sample and which physics process it represents;
+    * sample name;
+    * whether or not the samples should be enabled by default;
+    * list of DBS names;
+* the list of DBS names in each sample set is split by MiniAOD production campaign (eg `RunIISummer16MiniAODv3`, `RunIIFall17MiniAODv2`) and may contain multiple DBS names per campaign in case there are extended samples available. If that's the case, the extended samples must be assigned a different sample name than what was specified for the "sample set" (because the sample names have to be as unique as the DBS names).
+
+Here is an excerpt from the JSON file for ttH analysis:
+```json
+[
+  { ... },
+  {
+    "category": "Rares",
+    "comment": "",
+    "samples": [
+      { ... },
+      {
+        "name": "TTTT",
+        "enabled": 1,
+        "use_case": "irreducible background",
+        "process": "ttbar+xx",
+        "datasets": {
+          "RunIISummer16MiniAODv2": [
+            {
+              "dbs": "/TTTT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6-v1/MINIAODSIM"
+            }
+          ],
+          "RunIISummer16MiniAODv3": [
+            {
+              "dbs": "/TTTT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/RunIISummer16MiniAODv3-PUMoriond17_94X_mcRun2_asymptotic_v3-v2/MINIAODSIM"
+            }
+          ],
+          "RunIIFall17MiniAOD": [
+            {
+              "dbs": "/TTTT_TuneCP5_13TeV-amcatnlo-pythia8/RunIIFall17MiniAOD-PU2017_94X_mc2017_realistic_v11-v1/MINIAODSIM"
+            }
+          ],
+          "RunIIFall17MiniAODv2": [
+            {
+              "dbs": "/TTTT_TuneCP5_13TeV-amcatnlo-pythia8/RunIIFall17MiniAODv2-PU2017_12Apr2018_94X_mc2017_realistic_v14-v2/MINIAODSIM",
+              "alt": "TTTT"
+            },
+            {
+              "dbs": "/TTTT_TuneCP5_PSweights_13TeV-amcatnlo-pythia8/RunIIFall17MiniAODv2-PU2017_12Apr2018_94X_mc2017_realistic_v14-v1/MINIAODSIM",
+              "alt": "TTTT_PSweights"
+            }
+          ],
+          "RunIIAutumn18MiniAOD": [
+            {
+              "dbs": "/TTTT_TuneCP5_13TeV-amcatnlo-pythia8/RunIIAutumn18MiniAOD-102X_upgrade2018_realistic_v15_ext1-v2/MINIAODSIM",
+              "alt": "TTTT_ext1"
+            }
+          ]
+        },
+      },
+      { ... },
+    ]
+  },
+  { ... },
+]
+```
+
+These JSON files are created for every analysis type (ttH, HH multilepton and HH bbWW) and separate JSON files are needed for the [synchronization workflow](https://github.com/HEP-KBFI/tth-htt/wiki/Synchronization-exercise#json-files).
+These files are very elaborate, but fortunately they're the only files that need to be written and maintained manually: all other text files, meta-dictionaries and sample dictionaries are generated autoamtically and do not require any human intervention.
+
+Before getting to the creation of meta-dictionary, a set of text files need to be generated with `generate_dataset_table.py` which takes only one input -- the dataset JSON file:
+```
+generate_dataset_table.py -i test/datasets/json/datasets.json # ttH
+generate_dataset_table.py -i test/datasets/json/datasets_hh_multilepton.json # HH multilepton
+generate_dataset_table.py -i test/datasets/json/datasets_hh_bbww.json # HH bbWW
+generate_dataset_table.py -i test/datasets/json/datasets_sync.json # ttH sync
+generate_dataset_table.py -i test/datasets/json/datasets_hh_bbww_sync.json # HH bbWW sync
+```
+The script creates two sets of files for every MC production campaign.
+For instance, if the JSON file specifies samples for 5 different campaigns (as in the example JSON code above) two sets of (up to) 5 files will be created.
+The first set of files lists the DBS names of each sample, followed by
+* whether or not the sample is enabled by default;
+* sample category;
+* sample name;
+* cross section;
+* reference for the cross section value.
+
+As with data, these files are actually used as input to `launchall_nanoaod.sh` script in Ntuple production.
+The files contain comments (preceded with a hashtag), including the command that generated the file.
+(The DBS names for MC are also used to determine which samples have more than 100'000 luminosity blocks in their "file blocks" -- otherwise the CRAB servers refuse to accept jobs for such samples when running in `EventAwareLumiBased` splitting mode.
+This list of buggy datasets is obtainable with `count_lumis_datasets.sh` script which takes the list of MC DBS names as an input.
+The results are stored in `$CMSSW_BASE/src/tthAnalysis/NanoAOD/test/datasets_fileblock_err.txt` and is automatically read by `launchall_nanoaod.sh` during the CRAB submission.)
+
+The second set of text files list the sample names that cover the same phase space.
+In other words, it lists all sample names that have extended samples, and the sample names of the extended samples, one set per line.
+If there are no such sample pairs (or triplets, quadruplets, ..) the text file is not created.
+
+All of the above is summarized into step "1" in the figure below.
+The two sets of files are highlighted with blue color; meta-dictionaries are highlighted with magenta.
+
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/meta_dict_mc.png)
+
+The meta-dictionary is generated by parsing the DBS names (passed via `-i`) and samples names that cover the same phase space (specified with `-s`):
+```bash
+# example 2a
+find_samples.py -V  -m python/samples/metaDict_2016_mc.py                      \
+  -i ../NanoAOD/test/datasets/txt/datasets_mc_2016_RunIISummer16MiniAODv3.txt  \
+  -s ../NanoAOD/test/datasets/txt/sum_datasets_2016_RunIISummer16MiniAODv3.txt \
+  -c python/samples/sampleLocations_2016_nanoAOD.txt
+# example 2b
+find_samples.py -V -m python/samples/metaDict_2017_mc.py                     \
+  -i ../NanoAOD/test/datasets/txt/datasets_mc_2017_RunIIFall17MiniAODv2.txt  \
+  -s ../NanoAOD/test/datasets/txt/sum_datasets_2017_RunIIFall17MiniAODv2.txt \
+  -c python/samples/sampleLocations_2017_nanoAOD.txt
+# example 2c
+find_samples.py -V -m python/samples/metaDict_2018_mc.py                     \
+  -i ../NanoAOD/test/datasets/txt/datasets_mc_2018_RunIIAutumn18MiniAOD.txt  \
+  -s ../NanoAOD/test/datasets/txt/sum_datasets_2018_RunIIAutumn18MiniAOD.txt \
+  -c python/samples/sampleLocations_2018_nanoAOD.txt
+```
+
+The result is just a python dictionary that contains the same information as the meta-dictionary for data samples, except that the cross section fields are populated with proper values, and there are no fields for run ranges.
+Also, the list of main and extended sample names is preserved.
+The dictionary may contain INVALID samples -- it's the responsibility of the user to make sure that none of the samples used in the analysis are invalidated.
 
 <a name="generate-sample-dictionaries"/>
 
