@@ -26,7 +26,7 @@
     * [After skimming](#after-skimming)
         * [Obtain event filter files for MEM](#obtain-event-filter-files-for-mem)
         * [Run MEM](#run-mem)
-        * [Generate sample-dictionaries](#generate-sample-dictionaries-3)
+        * [Generate sample dictionaries](#generate-sample-dictionaries-3)
 
 
 <a name="ntuple-production"/>
@@ -281,7 +281,7 @@ Combined with limited availability of the datasets and the fact that it's not po
 # Post-production
 
 The full analysis software is needed to run post-production due to complicated dependencies.
-[Here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TTHtautauFor13TeV-Tallinn) are the instruction of setting up the rest of the software.
+[Here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TTHtautauFor13TeV-Tallinn) are the instruction for setting up the rest of the software.
 
 **NB!** Different CMSSW area should be used than what was used to submit CRAB jobs, especially if the CRAB jobs are still running.
 
@@ -569,6 +569,12 @@ create_dictionary.py                                 \
 The dictionary will be saved to `python/samples/tthAnalyzeSamples_2016_nanoAOD.py`.
 It may take a few hours to generate the file.
 
+Since MC Ntuples require far more time on post-production, it is preferable to post-process data and MC Ntuples seprately.
+The jobs for data Ntuples can take 20 input files, while the jobs for MC Ntuples shouldn't take more than 5 files as input.
+In practice, this can be done by adding the following to the above command:
+* data: `-j 20 -f cat:data_obs`;
+* MC: `-j 5 -f "cat:~data_obs"` (tilde works as negation operator in this context).
+
 <a name="obtain-pu-distributions-in-mc"/>
 
 ### Obtain PU distributions in MC
@@ -585,7 +591,7 @@ Example how to get the above file:
 ./test/tthPileupProfile.py -e 2017 -v 2019Nov20 -m all -o pileup_2017.root
 ```
 It may take up to an hour before the result will arrive on `/hdfs`.
-The file hhas to be copied to the `data` folder in ttH repository.
+The file has to be copied to the `data` folder in ttH repository.
 
 <a name="run-post-production"/>
 
@@ -607,40 +613,124 @@ The ttH jobs may run up to 2 days; post-production of HH datasets takes maybe ha
 
 ### Generate sample-dictionaries
 
-TBD.
+This step is the same as before post-processing: only the path to the Ntuples and output file name need to be changed (note subtle differences in arguments of `-p` and `-g` options):
+```bash
+create_dictionary.py                         \
+  -m python/samples/metaDict_2016.py         \
+  -p python/samples/sampleLocations_2016.txt \
+  -N samples_2016                            \
+  -E 2016                                    \
+  -o python/samples                          \
+  -g tthAnalyzeSamples_2016_base.py          \
+  -M
+```
+It shouldn't take longer than an hour for this command to finish.
+At this point, the Ntuples are finally usable in the analysis framework.
 
 <a name="obtain-denominators-of-non-resonant-ggf-hh-samples"/>
 
 ### Obtain denominators of non-resonant GGF HH samples
 
+There's one extra step required for non-resonant HH samples: getting the so-called denominator histograms needed in HH reweighting.
+The denominator histogram (shown below) is 2D histogram binned in di-Higgs mass and cosine angle of the di-Higgs system at the LHE particle level.
+
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/denom_hist.png)
+
+These histograms can be found by running:
+```bash
+./test/hhNonResDenom.py -e $ERA -v $VERSION -m $MODE
+```
+in `$CMSSW_BASE/src/hhAnalysis/multilepton`.
+Acceptable values for `$MODE` are: `hh_multilepton`, `hh_bbww`, `hh_bbww_sync`.
+Similarly to PU histogram case, the output will be stored to `/hdfs` and must be copied to the `data` directory of a given repository.
+The jobs may take up to an hour to run.
 
 <a name="run-skimming"/>
 
 ### Run skimming
 
-TBD.
+Although the Ntuples are now fully compatible with the analysis framework, they're simply too large to analyze with full systematics.
+In order to get around this problem, the Ntuples have to be skimmed, or filtered by some loose criteria that satisfies most analysis requirements.
+
+In practice, this step is identical to the post-processing, except that the skimming is enabled with `-p`:
+```bash
+./test/tthProdNtuple.py -e $ERA -v $VERSION -m $MODE -p
+```
+Because this step throws out a lot of events, it may create lots of small files.
+The solution is to use more input files per job, for instance 20 (just adding `-j 20` will do the trick).
+Note that there's really no need to run skimming separately for data and MC, because the the time-consuming part (adding more information to the Ntuples) is not enabled.
+The skimming shouldn't take more than few hours to complete.
+
+The sample dictionary for the skimmed samples can be generated with eg:
+```bash
+create_dictionary.py                                                             \
+  -m python/samples/metaDict_2016.py                                             \
+  -p /hdfs/local/karl/ttHNtupleProduction/2016/2019Dec12_wPresel_nom_all/ntuples \
+  -N samples_2016                                                                \
+  -E 2016                                                                        \
+  -o python/samples                                                              \
+  -g tthAnalyzeSamples_2016_preselected_base.py                                  \
+  -M
+```
+Notice that the sample location parameter `-p` also accepts the actual paths to the Ntuples.
+At this point, the Ntuples are ready for all analyses, with the exception of MEM.
 
 <a name="after-skimming"/>
 
 ## After skimming
 
-TBD.
+Some analyses, such as 2lss+1tau and 3l in ttH, may require MEM computation.
+Because the MEM computation is very CPU-intense, it is desirable to compute the scores only once per event.
+It follows that the MEM information should be added to the existing Ntuples and read back at the analysis level, instead of computing the MEM score on the fly in the analysis.
 
 <a name="obtain-event-filter-files-for-mem"/>
 
 ### Obtain event filter files for MEM
 
+However, computing the MEM scores for all events is also unfeasible due to sheer number of events in each era.
+The workaround is to determine the list of events that enter the signal region or fake application region of a given channel that implements MEM.
+Systematic shifts of observables that affect the event selection (tauES, JES, JER) must also be taken into account.
+
+The idea is to run a given analysis with full systematics, for example:
+```bash
+./test/tthAnalyzeRun_2lss_1tau.py -e $ERA -v $VERSION -m default -s full -G
+```
+
+Then obtain the list of run-lumi-event numbers for each sample and analysis region, and construct a lookup table with:
+```bash
+inspect_rle_numbers.py -i /hdfs/local/$USER/ttHAnalysis/$ERA/$VERSION -o data/mem/mem_${ERA}_deepVSjVLoose.root -w 2lss_1tau
+```
+
+This lookup table (depicted below) is used as a filter in MEM workflow: if the event is not present in the lookup table, the MEM computation is skipped for the event.
+This ensures that MEM scores are found only for the events that actually enter the analysis.
+
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/mem_filter.png)
+
+The analysis jobs may take a day to complete, but constructing the so-called filter file is a matter of minutes.
 
 <a name="run-mem"/>
 
 ### Run MEM
 
-TBD.
+The filter file created in the previous step is automatically read during the creation of configuration files to the MEM jobs:
+```bash
+./test/addMEM_2lss_1tau.py -e $ERA -v $VERSION -m default
+```
+
+Estimates vary, but these jobs may take a week or two to finish.
 
 <a name="generate-sample-dictionaries-3"/>
 
-### Generate sample-dictionaries
+### Generate sample dictionaries
 
-TBD.
+The Ntuples with MEM scores attached become usable in the analysis framework once there is a sample dictionary available to access them:
+```bash
+create_dictionary.py \
+  -m python/samples/metaDict_${ERA}.py \
+  -p /hdfs/local/$USER/addMEM/$ERA/${VERSION}_default_nom_high/final_ntuples/2lss_1tau \
+  -N samples_${ERA} \
+  -E $ERA \
+  -o python/samples \
+  -g tthAnalyzeSamples_${ERA}_addMEM_2lss1tau_deepVSjVLoose.py \
+  -M
+```
