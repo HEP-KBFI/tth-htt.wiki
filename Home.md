@@ -35,6 +35,9 @@ Welcome to tth-htt wiki! Pick your favorite topic:
         * [Generate sample dictionaries](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#generate-sample-dictionaries-3)
 
 **[Setup](https://github.com/HEP-KBFI/tth-htt/wiki/Setup)**
+* [Setting up combine](https://github.com/HEP-KBFI/tth-htt/wiki/Setup#setting-up-combine)
+    * [For auxiliary measurements](https://github.com/HEP-KBFI/tth-htt/wiki/Setup#for-auxiliary-measurements)
+    * [For analysis post-fits](https://github.com/HEP-KBFI/tth-htt/wiki/Setup#for-analysis-post-fits)
 
 **[squeue cheat sheet](https://github.com/HEP-KBFI/tth-htt/wiki/squeue-cheat-sheet)**
 
