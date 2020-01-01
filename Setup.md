@@ -10,7 +10,8 @@ For the complete set of instructions, visit: https://twiki.cern.ch/twiki/bin/vie
 
 ## Setting up combine
 
-You need to install the CombineHarvester package by following [these](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation) and [these](https://github.com/cms-analysis/CombineHarvester) instructions.
+You need to install the `CombineHarvester` package by following [these](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation) and [these](https://github.com/cms-analysis/CombineHarvester) instructions.
+In general, the CMSSW area where the `combine` toolset is built can be different from the CMSSW area where the analysis is run.
 
 <a name="for-auxiliary-measurements"/>
 
@@ -33,6 +34,11 @@ git clone https://github.com/cms-analysis/CombineHarvester $CMSSW_BASE/src/Combi
 
 cd $CMSSW_BASE/src
 scram b clean -j8 && scram b -j8
+```
+
+The instructions for lepton fake rate analysis stop here, but for the charge flip rate, the following package has to be cloned (in the same CMSSW area where `combine` resides):
+```bash
+git clone https://github.com/HEP-KBFI/tth_charge-flip_estimation $CMSSW_BASE/src/tthAnalysis/ChargeFlipEstimation
 ```
 
 <a name="for-analysis-post-fits"/>
