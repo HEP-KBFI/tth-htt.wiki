@@ -45,7 +45,9 @@ Dedicated CMSSW area in CRAB submission ensures that the jobs are submitted with
 
 ```bash
 # source exactly in this order
-source /cvmfs/cms.cern.ch/crab3/crab.sh
+# on SL6 (deprecated)
+#source /cvmfs/cms.cern.ch/crab3/crab_slc6.sh
+source /cvmfs/cms.cern.ch/crab3/crab_slc7.sh
 # on SL6 (deprecated)
 #source /cvmfs/grid.cern.ch/emi-ui-3.17.1-1_sl6v2/etc/profile.d/setup-ui-example.sh
 # on Centos7:
