@@ -14,6 +14,7 @@ Welcome to tth-htt wiki! Pick your favorite topic:
         * [2017](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#submitting-the-jobs-2017)
         * [2018](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#submitting-the-jobs-2018)
         * [HH samples](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#submitting-the-jobs-hh-samples)
+        * [ttbar samples](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#submitting-the-jobs-ttbar-samples)
     * [Monitoring & resubmission](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#monitoring-and-resubmission)
         * [First course of action](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#first-course-of-action)
         * [Resubmission](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#resubmission)
