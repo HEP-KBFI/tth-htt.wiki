@@ -8,6 +8,7 @@
         * [2017](#submitting-the-jobs-2017)
         * [2018](#submitting-the-jobs-2018)
         * [HH samples](#submitting-the-jobs-hh-samples)
+        * [ttbar samples](#submitting-the-jobs-ttbar-samples)
     * [Monitoring & resubmission](#monitoring-and-resubmission)
         * [First course of action](#first-course-of-action)
         * [Resubmission](#resubmission)
@@ -67,11 +68,11 @@ git config core.sparseCheckout true
 echo -e 'PhysicsTools/NanoAOD/*\nDataFormats/MuonDetId/*\nRecoTauTag/RecoTau/*\n' > .git/info/sparse-checkout
 git remote add origin https://github.com/HEP-KBFI/cmssw.git
 git fetch origin
-git checkout production_legacy_v6
+git checkout production_legacy_v5
 git pull
 
 # important
-git clone -b production_legacy_v5 https://github.com/HEP-KBFI/tth-nanoAOD $CMSSW_BASE/src/tthAnalysis/NanoAOD
+git clone -b production_legacy_v7 https://github.com/HEP-KBFI/tth-nanoAOD $CMSSW_BASE/src/tthAnalysis/NanoAOD
 
 # compile
 cd $CMSSW_BASE/src
@@ -202,6 +203,16 @@ launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_multilepton_mc_2017_RunIIF
 launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2016_RunIISummer16MiniAODv3.txt -j mc -e 2016v3 -n 50000 -s hh_bbww
 launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2017_RunIIFall17MiniAODv2.txt -j mc -e 2017v2 -n 50000 -s hh_bbww
 launchall_nanoaod.sh -f test/datasets/txt/datasets_hh_bbww_mc_2018_RunIIAutumn18MiniAOD.txt -j mc -e 2018 -n 50000 -s hh_bbww
+```
+
+<a name="submitting-the-jobs-ttbar-samples"/>
+
+### ttbar samples
+
+```bash
+launchall_nanoaod.sh -f test/datasets/txt/datasets_ttbar_mc_2016_RunIISummer16MiniAODv3.txt -j mc -e 2016v3 -s ttbar
+launchall_nanoaod.sh -f test/datasets/txt/datasets_ttbar_mc_2017_RunIIFall17MiniAODv2.txt -j mc -e 2017v2 -s ttbar
+launchall_nanoaod.sh -f test/datasets/txt/datasets_ttbar_mc_2018_RunIIAutumn18MiniAOD.txt -j mc -e 2018 -s ttbar
 ```
 
 <a name="monitoring-and-resubmission"/>
