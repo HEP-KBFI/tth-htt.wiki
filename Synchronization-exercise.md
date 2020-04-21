@@ -101,9 +101,9 @@ If the job is run locally, there's no need to open the grid proxy at all.
 **Example.** Let's say we want to produce synchronization Ntuple for 2017 legacy ttH analysis.
 In order to do that, we need to generate `cmsRun` config file with the following command:
 ```bash
-launchall_nanoaod.sh -e 2017v2 -j sync -g -r 1 -t 4
+launchall_nanoaod.sh -e 2017v2 -j sync -g -r 1
 ```
-The command basically tells that we want to only generate the config files (`-g`) from RunIIFall17MiniAODv2 (`2017v2`) MiniAOD for the synchronization exercise (`-j sync`) where the reporting frequency is set to 1 per every event (`-r 1`) and that the `cmsRun` job should use 4 threads (`-t 4`).
+The command basically tells that we want to only generate the config files (`-g`) from RunIIFall17MiniAODv2 (`2017v2`) MiniAOD for the synchronization exercise (`-j sync`) where the reporting frequency is set to 1 per every event (`-r 1`).
 The user is first prompted the following message:
 ```
 Sure you want to run NanoAOD production on samples defined in $CMSSW_BASE/src/tthAnalysis/NanoAOD/test/datasets/txt/datasets_sync_2017_RunIIFall17MiniAODv2.txt? [y/N]
