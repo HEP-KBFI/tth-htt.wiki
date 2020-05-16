@@ -43,6 +43,7 @@ Welcome to tth-htt wiki! Pick your favorite topic:
 * [Publications & references](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#publications-&-references)
 * [Repositories](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#repositories)
 * [NanoAOD](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#nanoaod)
+* [Grid computing](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#grid-computing)
 * [Twikis](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#twikis)
 * [Misc](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#misc)
 
