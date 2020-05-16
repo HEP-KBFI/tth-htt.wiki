@@ -7,6 +7,7 @@
 * [Publications & references](#publications-&-references)
 * [Repositories](#repositories)
 * [NanoAOD](#nanoaod)
+* [Grid computing](#grid-computing)
 * [Twikis](#twikis)
 * [Misc](#misc)
 
@@ -67,7 +68,10 @@
 
 ### Repositories
 
-- https://github.com/cms-data -- CMS data
+- CombineHarvester
+    - https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit
+    - https://github.com/cms-analysis/CombineHarvester
+    - http://cms-analysis.github.io/CombineHarvester -- documentation
 - JMAR/JERC
     - https://github.com/cms-jet/JECDatabase -- JECs
     - https://github.com/cms-jet/JRDatabase -- JER corrections
@@ -78,7 +82,9 @@
     - https://github.com/cms-tau-pog/TauIDSFs -- tau ID SFs
 - https://github.com/cms-ttH/ttH-TauMCGeneration -- MC sample generation in the context of ttH analysis
 - https://github.com/CMS-LUMI-POG/Normtags -- normtags
+- https://github.com/cms-data -- CMS data
 - https://github.com/clelange/cmssw-docker -- custom CMSSW docker images
+- https://github.com/dmwm/dasgoclient -- command line interface to DAS
 
 <a name="nanoaod"/>
 
@@ -91,21 +97,78 @@
 - https://gitlab.cern.ch/cms-nanoAOD/nanoaod-doc -- campaign descriptions
 - see also: [*A further reduction in CMS event data for analysis: the NANOAOD format*](https://doi.org/10.1051/epjconf/201921406021)
 
+<a name="grid-computing"/>
+
+### Grid computing
+
+- https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookStartingGrid -- introduction to grid computing
+- https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideLcgAccess -- access to the grid
+- https://twiki.cern.ch/twiki/bin/view/CMSPublic/PersonalCertificate -- instructions on obtaining the grid certificate
+- CRAB
+    - https://twiki.cern.ch/twiki/bin/view/CMSPublic/CRAB3ConfigurationFile -- how to write the config file
+    - https://twiki.cern.ch/twiki/bin/view/CMSPublic/CRAB3Commands -- how to control your CRAB task via command line
+    - https://twiki.cern.ch/twiki/bin/view/CMSPublic/CRAB3FAQ
+    - https://twiki.cern.ch/twiki/bin/view/CMSPublic/JobExitCodes -- exit codes of CRAB jobs
+- https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookXrootdService -- data access via xrootd
+
 <a name="twikis"/>
 
 ### Twikis
 
+- https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBook -- CMS workbook
+    - https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookMiniAOD -- MiniAOD workbook
+    - https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCMSSWFramework -- EDM
+- PdmV
+    - https://twiki.cern.ch/twiki/bin/view/CMS/PdmV -- details of data & MC processing
+    - https://twiki.cern.ch/twiki/bin/view/CMS/PdmVMcCampaigns -- details of MC production campaign
+- POGs and PAGs
+    - https://twiki.cern.ch/twiki/bin/view/CMS/EgammaPOG -- E/gamma POG
+        - https://twiki.cern.ch/twiki/bin/view/CMS/EgammaIDRecipesRun2 -- E/gamma ID & its SFs
+        - https://twiki.cern.ch/twiki/bin/view/CMS/EgHLTPathDetails -- E/gamma HLT settings
+    - https://twiki.cern.ch/twiki/bin/view/CMS/MuonPOG -- Muon POG
+        - https://twiki.cern.ch/twiki/bin/viewauth/CMS/SWGuideMuonIdRun2 -- Muon ID
+    - https://twiki.cern.ch/twiki/bin/view/CMS/BtagPOG -- BTV POG
+        - https://twiki.cern.ch/twiki/bin/view/CMS/BtagRecommendation -- b-tagging & its SFs
+    - https://twiki.cern.ch/twiki/bin/view/CMS/Tau -- Tau POG
+        - https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2 -- recipes for Run2
+    - https://twiki.cern.ch/twiki/bin/view/CMS/TWikiLUM -- Lumi POG
+    - https://twiki.cern.ch/twiki/bin/view/CMS/TWikiTopQuark -- TOP PAG
+        - https://twiki.cern.ch/twiki/bin/view/CMS/TopSystematics -- systematics
 - LHC cross section working group
     - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/LHCHXSWG -- front page
     - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/CERNYellowReportPageBR -- Higgs branching ratios
-    - ...
-
+    - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/CERNYellowReportPageAt13TeV -- Higgs production cross sections
+- cross sections
+    - https://twiki.cern.ch/twiki/bin/viewauth/CMS/StandardModelCrossSectionsat13TeV -- SM XS @ 13 TeV
+    - https://twiki.cern.ch/twiki/bin/viewauth/CMS/SummaryTable1G25ns -- cross sections from previous campaigns
+    - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/TtbarNNLO -- ttbar
+    - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/SingleTopRefXsec -- single top
+    - https://twiki.cern.ch/twiki/bin/viewauth/CMS/SingleTopHiggsGeneration13TeV -- single top + Higgs
+- jet energy corrections
+    - https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetEnergyScale -- front page
+    - https://twiki.cern.ch/twiki/bin/view/CMS/IntroToJEC -- jumpstart
+    - https://twiki.cern.ch/twiki/bin/view/CMS/JECDataMC -- recommendations for GT and uncertainties
+    - https://twiki.cern.ch/twiki/bin/view/CMS/JECUncertaintySources -- uncertainty sources, regrouping
+    - https://twiki.cern.ch/twiki/bin/view/CMS/JetResolution -- jet energy resolution (methods, recipes)
+- https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuide -- software building
+    - https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideScram -- building suite
+    - https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideBuildFile -- how to write BuildFile.xml
+- https://twiki.cern.ch/twiki/bin/view/CMSPublic/TagAndProbe -- tag & probe method
+- https://twiki.cern.ch/twiki/bin/view/CMS/DataQuality -- data acquisition plots
+- https://twiki.cern.ch/twiki/bin/view/CMS/CertificationTools -- many examples on how to use lumi tools
+- https://twiki.cern.ch/twiki/bin/viewauth/CMS/PhysicsApprovals -- procedure of approving physics results
+- https://twiki.cern.ch/twiki/bin/view/CMS/XSecDBTool -- tool for obtaining cross section
+- https://twiki.cern.ch/twiki/bin/view/CMS/PileupJSONFileforData -- pileup
+    
 <a name="misc"/>
 
 ### Misc
 
+- https://cms-service-dqm.web.cern.ch/cms-service-dqm/CAF/certification/ -- PU and Golden JSONs;
 - https://account.cern.ch/account/ -- account management (lxplus/AFS config, web hosting)
 - https://its.cern.ch/jira -- CERN Jira
 - https://cms-cric.cern.ch/ -- overview of CMS computing resources
 - http://cmsdoc.cern.ch/~chenyi/JECViewer -- JEC viewer
 - https://hub.docker.com/r/cmssw -- official CMSSW docker images
+- http://reanahub.io -- reusable analysis platform
+- http://pdg.lbl.gov/ -- PDG
