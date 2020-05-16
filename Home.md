@@ -5,17 +5,6 @@ Welcome to tth-htt wiki! Pick your favorite topic:
 * [HDFS python module](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-python-module)
 * [HDFS plugin](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-plugin)
 
-**[Quick links](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links)**
-* [Dataset management](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#dataset-management)
-* [CMSSW](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#cmssw)
-* [Tools and monitoring](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#tools-and-monitoring)
-* [Information sharing](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#information-sharing)
-* [Publications & references](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#publications-&-references)
-* [Repositories](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#repositories)
-* [NanoAOD](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#nanoaod)
-* [Twikis](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#twikis)
-* [Misc](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#misc)
-
 **[Ntuple production & post processing](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing)**
 * [Ntuple production](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#ntuple-production)
     * [Preparing CMSSW area](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#preparing-cmssw-area)
@@ -45,6 +34,17 @@ Welcome to tth-htt wiki! Pick your favorite topic:
         * [Obtain event filter files for MEM](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#obtain-event-filter-files-for-mem)
         * [Run MEM](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#run-mem)
         * [Generate sample dictionaries](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#generate-sample-dictionaries-3)
+
+**[Quick links](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links)**
+* [Dataset management](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#dataset-management)
+* [CMSSW](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#cmssw)
+* [Tools and monitoring](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#tools-and-monitoring)
+* [Information sharing](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#information-sharing)
+* [Publications & references](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#publications-&-references)
+* [Repositories](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#repositories)
+* [NanoAOD](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#nanoaod)
+* [Twikis](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#twikis)
+* [Misc](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#misc)
 
 **[Setup](https://github.com/HEP-KBFI/tth-htt/wiki/Setup)**
 * [Setting up combine](https://github.com/HEP-KBFI/tth-htt/wiki/Setup#setting-up-combine)
