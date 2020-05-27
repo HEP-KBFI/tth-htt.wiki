@@ -72,11 +72,12 @@ With or without FUSE, its a bit prohibitive anyways in case the directory contai
 - the commands are very long to type.
 Therefore, it makes sense to `alias` them into shorter number of characters, e.g.
 ```bash
-alias hls='hdfs dfs -ls'          # example: hls /local/$USER
-alias hcp='hdfs dfs -copyToLocal' # example: hcp /local/$USER/afile.txt /home/$USER/afile.txt
+alias hls='hdfs dfs -fs hdfs://hdfs-nn:9000/ -ls'          # example: hls /local/$USER
+alias hcp='hdfs dfs -fs hdfs://hdfs-nn:9000/ -copyToLocal' # example: hcp /local/$USER/afile.txt /home/$USER/afile.txt
 # (make up your own aliases)
 ```
 All these aliases should be put to `~/.bashrc` file (and source it if you want these changes to immediately take effect).
+Note that the aliases also include a URL that may be useful if you're working in a host machine that has incorrect defaults.
 
 As mentioned earlier, HDFS relies on JVM which in turn is set by JRE libraries.
 It turns out that the setup for grid computing uses a bit different set of libraries which are incompatible with HDFS stack.
