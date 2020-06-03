@@ -47,6 +47,8 @@ Welcome to tth-htt wiki! Pick your favorite topic:
 * [Twikis](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#twikis)
 * [Misc](https://github.com/HEP-KBFI/tth-htt/wiki/Quick-links#misc)
 
+**[Rucio](https://github.com/HEP-KBFI/tth-htt/wiki/Rucio)**
+
 **[Setup](https://github.com/HEP-KBFI/tth-htt/wiki/Setup)**
 * [Setting up combine](https://github.com/HEP-KBFI/tth-htt/wiki/Setup#setting-up-combine)
     * [For auxiliary measurements](https://github.com/HEP-KBFI/tth-htt/wiki/Setup#for-auxiliary-measurements)
