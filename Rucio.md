@@ -1,0 +1,23 @@
+Documentation available at: https://twiki.cern.ch/twiki/bin/view/CMSPublic/Rucio
+
+Add this to your `$HOME/.bashrc`:
+```bash
+export RUCIO_ACCOUNT=yourcmsusername
+alias rucio='rucio --ca-certificate /home/$USER/.globus/usercert.pem'
+```
+The first line makes it easier to perform `rucio` calls that use this environment variable, such as
+```bash
+rucio list-rules --account $RUCIO_ACCOUNT
+```
+As for the second line in the `.bashrc`, apparently `rucio` requires to specify the certificate in each and every call, but it defaults to a path that we don't normally have write access to.
+Thus, it's easier to override the default path to the certificate by creating an alias accordingly.
+
+Make sure that your grid proxy is always open when working with `rucio`.
+
+---
+
+If you want to copy over a bunch of datasets that are listed in, say, `datasets.txt`, and you don't have a quota set up (hence the `--ask-approval`):
+```bash
+rucio add-rule --ask-approval $(cat datasets.txt | sed 's/^/cms:/g' | tr '\n' ' ') 1 T2_EE_Estonia
+```
+If you already a quota set up for you and the rule to copy over the samples is below the quota threshold, then you don't need to include `--ask-approval` to your command.
