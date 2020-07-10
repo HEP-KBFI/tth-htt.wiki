@@ -601,10 +601,15 @@ Contents of one such file is shown in the figure below.
 
 Example how to get the above file:
 ```bash
-./test/tthPileupProfile.py -e 2017 -v 2019Nov20 -m all -o pileup_2017.root
+./test/tthProjection.py -e 2017 -v 2019Nov20 -m all -p pileup -o pileup_2017.root
 ```
 It may take up to an hour before the result will arrive on `/hdfs`.
 The file has to be copied to the `data` folder in ttH repository.
+
+Note that the b-tagging SF normalization SFs (described in [this post](https://github.com/HEP-KBFI/tth-htt/issues/147)) can be determined with the same submission script; for instance:
+```bash
+./test/tthProjection.py -e 2016 -v 2020Jul09 -m all -p btagSF -j 2
+```
 
 <a name="run-post-production"/>
 
