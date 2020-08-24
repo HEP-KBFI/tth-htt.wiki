@@ -1,5 +1,7 @@
 Documentation available at: https://twiki.cern.ch/twiki/bin/view/CMSPublic/Rucio
 
+(Apparently, `/cvmfs/cms.cern.ch/rucio/setup.sh` should be sourced after `source /cvmfs/cms.cern.ch/cmsset_default.sh` but before `cmsenv`.)
+
 Add this to your `$HOME/.bashrc`:
 ```bash
 export RUCIO_ACCOUNT=yourcmsusername
