@@ -172,3 +172,4 @@
 - https://hub.docker.com/r/cmssw -- official CMSSW docker images
 - http://reanahub.io -- reusable analysis platform
 - http://pdg.lbl.gov/ -- PDG
+- https://gitlab.cern.ch/gitlabci-examples -- CI/CD examples
