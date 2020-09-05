@@ -173,3 +173,4 @@
 - http://reanahub.io -- reusable analysis platform
 - http://pdg.lbl.gov/ -- PDG
 - https://gitlab.cern.ch/gitlabci-examples -- CI/CD examples
+- https://clouddocs.web.cern.ch/ -- CERN OpenStack guide
