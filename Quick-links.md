@@ -175,3 +175,4 @@
 - https://gitlab.cern.ch/gitlabci-examples -- CI/CD examples
 - https://clouddocs.web.cern.ch/ -- CERN OpenStack guide
 - https://linux.web.cern.ch/ -- CERN Linux guide
+- https://espace.cern.ch/webservices-help -- CERN web hosting
