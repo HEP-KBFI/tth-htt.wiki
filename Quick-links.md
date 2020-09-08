@@ -177,3 +177,4 @@
 - https://clouddocs.web.cern.ch/ -- CERN OpenStack guide
 - https://linux.web.cern.ch/ -- CERN Linux guide
 - https://espace.cern.ch/webservices-help -- CERN web hosting
+- http://eos-docs.web.cern.ch/eos-docs/ -- EOS documentation
