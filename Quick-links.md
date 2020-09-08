@@ -178,3 +178,4 @@
 - https://linux.web.cern.ch/ -- CERN Linux guide
 - https://espace.cern.ch/webservices-help -- CERN web hosting
 - http://eos-docs.web.cern.ch/eos-docs/ -- EOS documentation
+- https://cern.service-now.com/service-portal?id=kb_article&n=KB0001998 -- EOS quickstart
