@@ -84,6 +84,7 @@
 - https://github.com/CMS-LUMI-POG/Normtags -- normtags
 - https://github.com/cms-data -- CMS data
 - https://github.com/clelange/cmssw-docker -- custom CMSSW docker images
+- https://gitlab.cern.ch/cms-cloud/cmssw-docker -- official (?) CMSSW docker images
 - https://github.com/dmwm/dasgoclient -- command line interface to DAS
 
 <a name="nanoaod"/>
