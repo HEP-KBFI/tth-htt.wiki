@@ -21,6 +21,7 @@
 - https://cms-pdmv-dev.cern.ch/samples/ -- production campaign requests (*NEW!*)
 - https://dmytro.web.cern.ch/dmytro/cmsprodmon/campaigns.php -- summary of production campaigns
 - https://cms-gen-dev.cern.ch/xsdb/ -- native cross sections of datasets
+- https://cms-pdmv.cern.ch/rereco -- ReReco campaigns
 
 <a name="cmssw"/>
 
