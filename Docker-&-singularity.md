@@ -61,3 +61,5 @@ need to be turned into
 hdfs dfs -fs hdfs-nn:9000 -ls /local/$USER
 ```
 in this particular singularity instance.
+
+See also: https://github.com/HEP-KBFI/singularity/blob/master/README.md
