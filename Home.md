@@ -5,9 +5,9 @@ Welcome to tth-htt wiki! Pick your favorite topic:
 * [HDFS python module](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-python-module)
 * [HDFS plugin](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-plugin)
 
-**[Docker & singulary](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singulary)**
-* [Docker](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singulary#docker)
-* [Singularity](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singulary#singularity)
+**[Docker & singulary](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singularity)**
+* [Docker](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singularity#docker)
+* [Singularity](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singularity#singularity)
 
 **[Ntuple production & post processing](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing)**
 * [Ntuple production](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#ntuple-production)
