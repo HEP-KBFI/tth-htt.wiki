@@ -32,10 +32,32 @@ By default, the container instance cannot access any directories of the host mac
 to the run command.
 For instance, if we want to run an image with native CVMFS and EOS support, and make a directory `some_dir` in our `$HOME` accessible in `~/host_dir` of the instance, we would have to run:
 ```bash
-docker run --rm \
+docker run --rm                                                              \
   --cap-add SYS_ADMIN --device /dev/fuse -v /sys/fs/cgroup:/sys/fs/cgroup:ro \
-  -v ~/Docker/some_dir:/home/cmsusr/host_dir \
+  -v ~/Docker/some_dir:/home/cmsusr/host_dir                                 \
   -it ktht/cc7-cmssw-cvmfs /bin/bash
 ```
 First and last lines are standard; the second line adds higher privileges to the docker instance; the third line makes a directory on the host machine accessible from the container instance.
 Note that using `~/host_dir` in the above command would create the mounting point in `/home/$USER/host_dir` where `$USER` is the host user name because the expression `~` is evaluated in the shell session of the host machine.
+
+### Singularity
+
+More information can be found in [CMSSW documentation](https://cms-sw.github.io/singularity.html) as well as on [these slides](https://indico.cern.ch/event/612601/contributions/2495602/attachments/1424434/2184476/Singularity-in-CMS-v2.pdf).
+List of singularity images can be found [here](https://github.com/opensciencegrid/cvmfs-singularity-sync/blob/master/docker_images.txt).
+Here's how to bring up a CC7 session with singularity on manivald:
+```bash
+singularity exec --home $HOME:/srv        \
+  --bind /cvmfs --bind /hdfs --bind /home \
+  --pwd /srv --contain --ipc --pid        \
+  /cvmfs/singularity.opensciencegrid.org/kreczko/workernode:centos7 bash
+```
+Hadoop is configured differently in this image than it is in the host environment. When making native Hadoop commands, one has to always specify the address to the namenode (`hdfs-nn:9000`).
+This means that commands such as
+```bash
+hdfs dfs -ls /local/$USER
+```
+need to be turned into
+```bash
+hdfs dfs -fs hdfs-nn:9000 -ls /local/$USER
+```
+in this particular singularity instance.
