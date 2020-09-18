@@ -11,4 +11,12 @@ There are many tutorials about `docker` (for example [this one](https://docker-c
 3. run the image interactively (`-it`) in a `bash` session with `docker run --rm ${RUN_OPTS} -it ${IMAGE_ID} /bin/bash` such that it cleans up after itself (`--rm`);
 4. optionally, end the `dockerd` process if you're done working with `docker`.
 
-Typically, we want to run a container application that has access to CVMFS, and is capable of building CMSSW and our analysis software.
+Typically, we want to run a container application that has access to CVMFS, and is capable of building CMSSW and our analysis software. The list of such images is given the table below. All listed images correspond Centos7 environment.
+
+| Image                                            | Native CVMFS support | Instance user | Dockerfile | Notes                     |
+|--------------------------------------------------|----------------------|---------------|------------|---------------------------|
+| `gitlab-registry.cern.ch/ci-tools/ci-worker:cc7` | No                   | `root`        | [here](https://gitlab.cern.ch/ci-tools/ci-worker/-/blob/master/ci-base/Dockerfile)       | Good for CI/CD            |
+| `gitlab-registry.cern.ch/linuxsupport/cc7-base`  | No                   | `root`        | N/A        | Base CC7 image, [more info](https://gitlab.cern.ch/linuxsupport/cc7-base) |
+| `clelange/cc7-cmssw-cvmfs:latest`                | Yes                  | `cmsusr`      | [here](https://github.com/clelange/cmssw-docker/blob/master/cc7-cvmfs/Dockerfile)       | Based on an older CC7 image  |
+| `ktht/ci-worker`                                 | No                   | `root`        | [here](https://gitlab.cern.ch/kaehatah/ci-worker/-/blob/master/ci-base/Dockerfile)       | Forked, added EOS client  |
+| `ktht/cc7-cmssw-cvmfs`                           | Yes                  | `cmsusr`      | [here](https://github.com/ktht/cmssw-docker/blob/master/cc7-cvmfs/Dockerfile)       | Forked, added EOS client  |
