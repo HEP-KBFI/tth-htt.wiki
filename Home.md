@@ -58,7 +58,9 @@ Welcome to tth-htt wiki! Pick your favorite topic:
     * [For auxiliary measurements](https://github.com/HEP-KBFI/tth-htt/wiki/Setup#for-auxiliary-measurements)
     * [For analysis post-fits](https://github.com/HEP-KBFI/tth-htt/wiki/Setup#for-analysis-post-fits)
 
-**[squeue cheat sheet](https://github.com/HEP-KBFI/tth-htt/wiki/squeue-cheat-sheet)**
+**[squeue & CephFS cheat sheet](https://github.com/HEP-KBFI/tth-htt/wiki/squeue-&-CephFS-cheat-sheet)**
+* [squeue](https://github.com/HEP-KBFI/tth-htt/wiki/squeue-&-CephFS-cheat-sheet#squeue)
+* [CephFS](https://github.com/HEP-KBFI/tth-htt/wiki/squeue-&-CephFS-cheat-sheet#cephfs)
 
 **[Synchronization exercise](https://github.com/HEP-KBFI/tth-htt/wiki/Synchronization-exercise)**
 * [Introduction](https://github.com/HEP-KBFI/tth-htt/wiki/Synchronization-exercise#introduction)
