@@ -45,9 +45,9 @@ squeue -h -o "%o %A %M %u"
 
 List statistics of your `$HOME` directory:
 ```
-getfattr -d -m ceph.dir.* $HOME
+getfattr -n "<option>" $HOME
 ```
-Meaning:
+Where `<option>` in double quotes can be:
 - `ceph.dir.files` -- number of files, including hidden
 - `ceph.dir.subdirs` -- number of subdirectories, including hidden
 - `ceph.dir.entries` -- sum of `ceph.dir.files` and `ceph.dir.subdirs`
