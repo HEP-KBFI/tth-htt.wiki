@@ -59,6 +59,7 @@ The most common options that the users should be aware of are:
 - `-copyFromLocal <localsrc> ... <dst>`
 - `-copyToLocal [-ignoreCrc] [-crc] <src> ... <localdst>`
 - `-du [-s] [-h] <path> ...`
+- `-count [path]`
 
 For example, `hdfs dfs -ls /local/$USER` does the same job as `ls /hdfs/local/$USER` but the former skips FUSE altogether (which is the preferred choice).
 For more information see `hdfs dfs -help`.
