@@ -56,6 +56,8 @@ Where `<option>` in double quotes can be:
 - `ceph.dir.rentries` -- sum of `ceph.dir.rfiles` and `ceph.dir.rsubdirs`
 - `ceph.dir.rbytes` -- total number of bytes allocated by the directory
 
+The `getfattr` command works with directories on `/scratch*`, too. In case you need to get the directory size or file count of a folder that's on `/hdfs`, cf the [guide on HDFS](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS).
+
 If you want to delete files faster than `rm`, you can use `rsync`. First, you have to set up an empty directory at, say `$HOME/empty_dir/`.
 Assuming that the directory you want to delete is at `$HOME/to_delete/`, you can use the following command to delete the contents of `$HOME/to_delete/`:
 ```bash
