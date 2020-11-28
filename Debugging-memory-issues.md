@@ -9,7 +9,7 @@
     * [callgrind](#callgrind)
 * [igprof](#igprof)
 
-This section gives a brief overview of the tools that help to recognize and identify any problems that are caused by excessive memory usage.
+This section gives a brief overview of the tools that help to recognize and identify any problems that are caused by excessive memory usage. All programs mentioned here are expected to work in a CMSSW environment.
 
 The memory footprint can come in many flavors, the most notable of which are the VSIZE (or virtual size) and RSS (or resident set size) memory. In simple terms, one can think of the RSS memory that is "intrinsic" to a given process while VSIZE memory includes additional overhead cost associated with loading all shared libraries and binaries that the program is linked against. In a way, VSIZE overestimates the "true" memory usage while the RSS memory gives a more realistic estimate of the memory footprint. For this reason, many cluster and grid schedulers are configured to monitor the RSS memory of a program, and instantly kill the process if its RSS memory consumption exceeds a certain threshold. The default limit in most schedulers (such as SLURM or grid) is 2GB.
 
@@ -63,10 +63,61 @@ The log file can be turned into a plot detailing the VSIZE, PSS, RSS memory and 
 
 ### Valgrind
 
+[Valgrind](https://valgrind.org/) bundle refers to a collection of profiling programs, each of which have specific purpose and range of applications. The most useful of those are described here.
+
+If you're trying to debug an FWLite application with any of the Valgrind tools, you need to make sure that the debug symbols in all of your binaries and libraries are enabled. You can do that by adding `-ggdb3 -Og` (or replacing any other optimization flag, such as `-O3`) in `BuildFile.xml`:
+
+```xml
+<Flags CXXFLAGS="-ggdb3 -Og" /> <!-- can keep other flags if you have any !>
+```
+
+When debugging a program that runs via `cmsRun`, you might have to use `cmsRunGlibC` instead.
+
 #### massif
 
-#### memcheck
+This program is very similar to `prmon`, as it needs an additional tool (`massif-visualizer`) to visualize the memory consumptiopn over time. The only difference is that `massif` monitors only the heap memory and keeps track of the calls that allocate to the heap (so anything that's called via the `new` operator in C++). Because of this additional granuality, programs run in `massif` take longer to finish compared to `prmon` (which presumably just calculates the sum of memory maps).
+
+Example:
+```bash
+valgrind --tool=massif --depth=40 --time-stamp=yes --time-unit=ms --threshold=0.1 \
+  [your command with arguments]
+```
+
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/debug_massif.png)
 
 #### callgrind
 
+This is another program, not speficially to monitor the memory usage per se, but rather a complementary tool that helps to understand how the call graph of a program is constructed. Similarly to `massif` and `prmon`, it also requires an extra program to visualize the call graphs.
+
+Example:
+```bash
+valgrind --tool=callgrind [your command with arguments]
+```
+
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/debug_callgraph.png)
+
+For instance, it has been useful in identifying a problem with MEM integration. At first glance, the issue manifested itself as a memory leak, but upon later inspection with `callgrind` the program instead entered to an infite loop that continously allocated more and more memory because of improper initialization of the integrator.
+
+#### memcheck
+
+Finally, `memcheck` is a heavy-weight tool to get a very detailed report on the memory usage of your process. In simple terms, it works by "sandboxing" or redirecting the system calls to its own calls, with the aim to keep track of every minute allocation and free operation. If there are more allocations than there are free operations, then we interpret it as memory leak. This level of extreme granuality can help to identify even the smallest of leaks. Because of this, `memcheck` takes also very long time to run, and in certain applications (such as in real-time applications) it's even unusable due to the lag it produces.
+
+Most of the shared libraries your program is linked against (ROOT, CMSSW) are necessarily not free from memory leaks, either. In fact, the memory leaks can be so abundant in 3rd party libraries that they can mask a legitimate issue in your own library or executable. For this reason, it's sensible to "suppress" claims of memory leaks that from practical point of view are completely harmless. `memcheck` can be instructed to ignore leaks from certain libraries with a "supplicant" file. CMSSSW provides its own supplicant file via the `cmsvgsupp` command.
+
+Unlike any of the previous tools mentioned thus far, `memcheck` does not have, nor does it need an additional tool to visualize the results. Instead, the user is expected to analyze the generated report themself. Valgrind's [documentation](https://www.valgrind.org/docs/manual/mc-manual.html) gives a good overview of how to interpret the output of `memcheck`.
+
+Example:
+```bash
+valgrind --tool=memcheck `cmsvgsupp` \
+--leak-check=yes                     \
+--show-reachable=yes                 \
+--num-callers=20                     \
+--track-fds=yes                      \
+--track-origins=yes                  \
+--log-file="valgrind.log"            \
+[your command with arguments]
+```
+
 ### igprof
+
+[`igprof`](http://igprof.org/) can be viewed as an alternative to `memcheck` or `massif`. Seems to be the standard when it comes to profiling submodules in CMSSW. See [this Twiki](https://twiki.cern.ch/twiki/bin/view/CMS/RelValTestingTools) for more.
