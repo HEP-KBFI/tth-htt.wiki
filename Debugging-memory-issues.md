@@ -144,3 +144,7 @@ In ttH analysis repository, we also have a small class, [`MemoryLogger`](https:/
 ```
 
 Here's an example output:
+
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/debug_memorylogger.png)
+
+This approach can be used if you already know where to look for the leak, and use the logging statements to narrow down the offending piece of code. The downside of using this class is that it is also a source of memory consumption itself, especially if the memory consumption is logged in an event loop spanning over millions of events. A remedy to this is to either use fewer events in the loop, or instruction `MemoryLogger` to keep only the last measurement with its `record_last()` call.
