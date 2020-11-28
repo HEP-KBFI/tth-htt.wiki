@@ -8,6 +8,7 @@
     * [callgrind](#callgrind)
     * [memcheck](#memcheck)
 * [igprof](#igprof)
+* [C++](#c)
 
 This section gives a brief overview of the tools that help to recognize and identify problems that are caused by excessive memory usage. All programs mentioned here are expected to work in a CMSSW environment.
 
@@ -122,3 +123,24 @@ valgrind --tool=memcheck `cmsvgsupp` \
 ### igprof
 
 [`igprof`](http://igprof.org/) can be viewed as an alternative to `memcheck` or `massif`. Seems to be the standard when it comes to profiling submodules in CMSSW. See [this Twiki](https://twiki.cern.ch/twiki/bin/view/CMS/RelValTestingTools) for more.
+
+### C++
+
+In ttH analysis repository, we also have a small class, [`MemoryLogger`](https://github.com/HEP-KBFI/tth-htt/blob/master/interface/MemoryLogger.h), that records the VSIZE and RSS memory at a point where it is called. The class can also handle event loops by keeping track of the count of times it has been called. A summary is printed out when its instance goes out of scope, ie when its destructor is called. Here's an example for how to use it:
+
+```cpp
+#include "tthAnalysis/HiggsToTauTau/interface/MemoryLogger.h" // MemoryLogger
+
+{
+  MemoryLogger memLogger(2); // print first and last two instances in an event loop
+  // ...
+  memLogger.log(__LINE__); // record VSIZE and RSS at this line
+  // ...
+  for(...)
+  {
+    memLogger.log(__LINE__); // record VSIZE and RSS in the event loop
+  }
+} // memLogger prints out a summary before it is destroyed
+```
+
+Here's an example output:
