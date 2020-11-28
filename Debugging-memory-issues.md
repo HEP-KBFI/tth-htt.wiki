@@ -5,8 +5,8 @@
 * [prmon](#prmon)
 * [Valgrind](#valgrind)
     * [massif](#massif)
-    * [memcheck](#memcheck)
     * [callgrind](#callgrind)
+    * [memcheck](#memcheck)
 * [igprof](#igprof)
 
 This section gives a brief overview of the tools that help to recognize and identify any problems that are caused by excessive memory usage. All programs mentioned here are expected to work in a CMSSW environment.
