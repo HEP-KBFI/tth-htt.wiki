@@ -1,3 +1,8 @@
+#### Table of contents
+
+* [Docker](#docker)
+* [Singularity](#singularity)
+
 [Docker](https://www.docker.com/) is a containerization software that allows to run virtually any computing environment of your choosing. The computing environments are stored as images that anyone can boot up and run. Users can create their own images if there are none available with the desired features. There's a public registry of containers available at [Docker Hub](http://dockerhub.com/) but companies and institutions can host their own container images. Alternatives to docker include [singularity](https://sylabs.io/singularity/). Container software is useful if you want to:
 * develop your code on your PC but in a computing environment that is typically available in a remote server (such as lxplus);
 * provide a fixed environment for CI/CD tests;
