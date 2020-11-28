@@ -1,13 +1,24 @@
 Welcome to tth-htt wiki! Pick your favorite topic:
 
-**[HDFS](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS)**
-* [General](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#general)
-* [HDFS python module](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-python-module)
-* [HDFS plugin](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-plugin)
+**[Debugging memory issues](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues)**
+* [htop](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#htop)
+* [time](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#time)
+* [prmon](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#prmon)
+* [Valgrind](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#valgrind)
+    * [massif](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#massif)
+    * [callgrind](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#callgrind)
+    * [memcheck](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#memcheck)
+* [igprof](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#igprof)
+* [C++](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#c)
 
 **[Docker & singularity](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singularity)**
 * [Docker](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singularity#docker)
 * [Singularity](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singularity#singularity)
+
+**[HDFS](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS)**
+* [General](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#general)
+* [HDFS python module](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-python-module)
+* [HDFS plugin](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-plugin)
 
 **[Ntuple production & post processing](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing)**
 * [Ntuple production](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#ntuple-production)
