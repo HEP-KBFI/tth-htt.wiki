@@ -161,6 +161,7 @@
 - https://twiki.cern.ch/twiki/bin/viewauth/CMS/PhysicsApprovals -- procedure of approving physics results
 - https://twiki.cern.ch/twiki/bin/view/CMS/XSecDBTool -- tool for obtaining cross section
 - https://twiki.cern.ch/twiki/bin/view/CMS/PileupJSONFileforData -- pileup
+- https://twiki.cern.ch/twiki/bin/viewauth/CMS/Internal/TdrProcessing -- procedure for creating TDR
     
 <a name="misc"/>
 
