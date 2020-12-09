@@ -45,6 +45,8 @@ docker run --rm                                                              \
 First and last lines are standard; the second line adds higher privileges to the docker instance; the third line makes a directory on the host machine accessible from the container instance.
 Note that using `~/host_dir` in the above command would create the mounting point in `/home/$USER/host_dir` where `$USER` is the host user name because the expression `~` is evaluated in the shell session of the host machine.
 
+For Ubuntu users who can't (e.g in GitHub action cloud) or don't want to use the '--privileged' options, it might be necessary to use also the following option to enable docker to mount CVMFS: --security-opt apparmor=unconfined
+
 ### Singularity
 
 More information can be found in [CMSSW documentation](https://cms-sw.github.io/singularity.html) as well as on [these slides](https://indico.cern.ch/event/612601/contributions/2495602/attachments/1424434/2184476/Singularity-in-CMS-v2.pdf).
