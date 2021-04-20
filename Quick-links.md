@@ -22,6 +22,7 @@
 - https://dmytro.web.cern.ch/dmytro/cmsprodmon/campaigns.php -- summary of production campaigns
 - https://cms-gen-dev.cern.ch/xsdb/ -- native cross sections of datasets
 - https://cms-pdmv.cern.ch/rereco -- ReReco campaigns
+- https://cms-pdmv.gitbook.io/ -- PdmV information hub
 
 <a name="cmssw"/>
 
@@ -181,3 +182,5 @@
 - https://espace.cern.ch/webservices-help -- CERN web hosting
 - http://eos-docs.web.cern.ch/eos-docs/ -- EOS documentation
 - https://cern.service-now.com/service-portal?id=kb_article&n=KB0001998 -- EOS quickstart
+- https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/ -- documentation of the `combine` tool
+- https://cms-hh.web.cern.ch/tools/inference/ -- documentation of HH inference tools
