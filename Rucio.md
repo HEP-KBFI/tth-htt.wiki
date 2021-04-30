@@ -1,4 +1,4 @@
-Documentation available at: https://twiki.cern.ch/twiki/bin/view/CMSPublic/Rucio
+Documentation available at: https://twiki.cern.ch/twiki/bin/viewauth/CMS/Rucio
 
 (Apparently, `/cvmfs/cms.cern.ch/rucio/setup-py3.sh` should be sourced after `source /cvmfs/cms.cern.ch/cmsset_default.sh`. Never run `cmsenv`, though, as it seems to pollute the environment variables that python needs.)
 
