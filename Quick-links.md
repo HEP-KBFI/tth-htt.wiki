@@ -85,6 +85,7 @@
     - https://github.com/cms-tau-pog/TauIDSFs -- tau ID SFs
 - https://github.com/cms-ttH/ttH-TauMCGeneration -- MC sample generation in the context of ttH analysis
 - https://github.com/CMS-LUMI-POG/Normtags -- normtags
+- https://github.com/CMS-LUMI-POG/PileupTools -- PU computation
 - https://github.com/cms-data -- CMS data
 - https://github.com/clelange/cmssw-docker -- custom CMSSW docker images
 - https://gitlab.cern.ch/cms-cloud/cmssw-docker -- official (?) CMSSW docker images
