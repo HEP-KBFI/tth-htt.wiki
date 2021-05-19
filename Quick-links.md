@@ -24,6 +24,7 @@
 - https://cms-pdmv.cern.ch/rereco -- ReReco campaigns
 - https://cms-pdmv.gitbook.io/ -- PdmV information hub
 - https://cms-pdmv.cern.ch/grasp/ -- GrASP
+- https://twiki.cern.ch/twiki/bin/view/CMS/MCKnownIssues -- known issues with centrally produced samples
 
 <a name="cmssw"/>
 
