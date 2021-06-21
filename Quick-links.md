@@ -144,6 +144,7 @@
     - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/LHCHXSWG -- front page
     - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/CERNYellowReportPageBR -- Higgs branching ratios
     - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/CERNYellowReportPageAt13TeV -- Higgs production cross sections
+    - https://twiki.cern.ch/twiki/bin/view/LHCPhysics/LHCHWGHH -- HH subgroup
 - cross sections
     - https://twiki.cern.ch/twiki/bin/viewauth/CMS/StandardModelCrossSectionsat13TeV -- SM XS @ 13 TeV
     - https://twiki.cern.ch/twiki/bin/viewauth/CMS/SummaryTable1G25ns -- cross sections from previous campaigns
