@@ -188,3 +188,4 @@
 - https://cern.service-now.com/service-portal?id=kb_article&n=KB0001998 -- EOS quickstart
 - https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/ -- documentation of the `combine` tool
 - https://cms-hh.web.cern.ch/tools/inference/ -- documentation of HH inference tools
+- https://twiki.cern.ch/twiki/bin/viewauth/CMS/CitationsForGenerators -- citations for generators
