@@ -1,7 +1,7 @@
 Welcome to tth-htt wiki! Pick your favorite topic:
 
 **[Debugging tools](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools)**
-* [Debugging memory issues](#debugging-memory-issues)
+* [Debugging memory issues](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#debugging-memory-issues)
     * [htop](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#htop)
     * [time](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#time)
     * [prmon](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#prmon)
