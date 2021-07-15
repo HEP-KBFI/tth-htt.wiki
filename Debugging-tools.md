@@ -158,7 +158,7 @@ This approach can be used if you already know where to look for the leak, and us
 
 ## Debugging runtime problems
 
-This sections lists references to profiling tools that help to better understand the internal workings of a program.
+This sections lists references to profiling tools that help to better understand the internal workings of a program. From the following examples, `perf` and Intel VTune may require elevated permissions or, at the very least, modified values in `/proc`, and thus can only be run in native environment.
 
 ### strace
 
@@ -179,8 +179,8 @@ Given that there are many more syscalls that handle communication with the file 
 
 ### perf
 
-...
+[`perf`](https://man7.org/linux/man-pages/man1/perf.1.html) is advanced performance analyzer that helps, among many other things, to determine performance bottlenecks and so-called hotspots in a given program, count cache misses, pull statistics about threads, open files etc. There are many resources available like [this one](https://www.brendangregg.com/perf.html) that go into the details on how to use the program. Since this is a command line tool, there are many 3rd party programs that help with visualizing the results.
 
 ### Intel's VTune
 
-...
+[Intel VTune](https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/vtune-profiler.html) seems to the same what `perf` already does but with a GUI.
