@@ -1,14 +1,21 @@
 #### Table of contents
 
-* [htop](#htop)
-* [time](#time)
-* [prmon](#prmon)
-* [Valgrind](#valgrind)
-    * [massif](#massif)
-    * [callgrind](#callgrind)
-    * [memcheck](#memcheck)
-* [igprof](#igprof)
-* [C++](#c)
+* [Debugging memory issues](#debugging-memory-issues)
+    * [htop](#htop)
+    * [time](#time)
+    * [prmon](#prmon)
+    * [Valgrind](#valgrind)
+        * [massif](#massif)
+        * [callgrind](#callgrind)
+        * [memcheck](#memcheck)
+    * [igprof](#igprof)
+    * [C++](#c)
+* [Debugging runtime problems](#debugging-runtime-problems)
+    * [strace](#strace)
+    * [perf](#perf)
+    * [Intel's VTune](#intels-vtune)
+
+## Debugging memory issues
 
 This section gives a brief overview of the tools that help to recognize and identify problems that are caused by excessive memory usage. All programs mentioned here are expected to work in a CMSSW environment.
 
@@ -148,3 +155,19 @@ Here's an example output:
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/debug_memorylogger.png)
 
 This approach can be used if you already know where to look for the leak, and use the logging statements to narrow down the offending piece of code. The downside of using this class is that it is also a source of memory consumption itself, especially if the memory consumption is logged in an event loop spanning over millions of events. A remedy to this is to either use fewer events in the loop, or instruction `MemoryLogger` to keep only the last measurement with its `record_last()` call.
+
+## Debugging runtime problems
+
+This sections lists references to profiling tools that help to better understand the internal workings of a program.
+
+### strace
+
+...
+
+### perf
+
+...
+
+### Intel's VTune
+
+...
