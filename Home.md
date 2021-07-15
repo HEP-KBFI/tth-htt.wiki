@@ -1,15 +1,20 @@
 Welcome to tth-htt wiki! Pick your favorite topic:
 
-**[Debugging memory issues](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues)**
-* [htop](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#htop)
-* [time](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#time)
-* [prmon](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#prmon)
-* [Valgrind](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#valgrind)
-    * [massif](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#massif)
-    * [callgrind](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#callgrind)
-    * [memcheck](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#memcheck)
-* [igprof](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#igprof)
-* [C++](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-memory-issues#c)
+**[Debugging tools](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools)**
+* [Debugging memory issues](#debugging-memory-issues)
+    * [htop](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#htop)
+    * [time](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#time)
+    * [prmon](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#prmon)
+    * [Valgrind](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#valgrind)
+        * [massif](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#massif)
+        * [callgrind](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#callgrind)
+        * [memcheck](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#memcheck)
+    * [igprof](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#igprof)
+    * [C++](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#c)
+* [Debugging runtime problems](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#debugging-runtime-problems)
+    * [strace](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#strace)
+    * [perf](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#perf)
+    * [Intel's VTune](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#intels-vtune)
 
 **[Docker & singularity](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singularity)**
 * [Docker](https://github.com/HEP-KBFI/tth-htt/wiki/Docker-&-singularity#docker)
