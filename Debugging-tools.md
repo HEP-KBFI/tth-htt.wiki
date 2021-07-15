@@ -196,3 +196,5 @@ vtune --report=gprof-cc --result-dir=results --format=text --report-output=resul
 # visualize the results
 gprof2dot -f axe results.txt | dot -T pdf -o callgraph.pdf
 ```
+
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/vtune_callgraph.png)
