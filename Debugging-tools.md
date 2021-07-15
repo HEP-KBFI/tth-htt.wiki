@@ -186,3 +186,13 @@ Given that there are many more syscalls that handle communication with the file 
 [Intel VTune](https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/vtune-profiler.html) seems to the same what `perf` already does but with a GUI. Here's an example output after running hotspot analysis on Madgraph NLO event generation, isolating to `smatrix_real` Fortran subroutine and filtering out the thread that took the longest to run:
 
 ![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/vtune_hotspot.png)
+
+The program has a complementary command line interface that can be used to create callgraphs from hotspots analysis, like so:
+```bash
+# run the hotspots analysis, store the results in directory called 'results'
+vtune --collect=hotspots --result-dir=results <your command with arguments>
+# convert the output stored in directory called 'results' to gprof format and save it to 'results.txt'
+vtune --report=gprof-cc --result-dir=results --format=text --report-output=results.txt
+# visualize the results
+gprof2dot -f axe results.txt | dot -T pdf -o callgraph.pdf
+```
