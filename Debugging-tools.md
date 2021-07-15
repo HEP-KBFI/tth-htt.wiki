@@ -162,7 +162,15 @@ This sections lists references to profiling tools that help to better understand
 
 ### strace
 
-...
+[`strace`](https://man7.org/linux/man-pages/man1/strace.1.html) is a tool for tracing system calls aka syscalls, ie calls to the kernel. It's very useful for deconstructing an otherwise complicated program that is creating lots of child processes. `strace` can be attached to a running process via PID, or by running the program from start to finish via itself. Example of the latter:
+
+```bash
+strace -s 9999 -f -e trace=execve <some command with arguments> &> out.log
+```
+
+This command traces [`execve`](https://man7.org/linux/man-pages/man2/execve.2.html) syscall that tells a current process to replace itself with a new process. This call usually follows after forking which is why there's `-f` flag that tells `strace` to follow forks. Finally, `-s 9999` configures `strace` to show up to 9999 characters of syscall arguments (the default is just 32 characters).
+
+Given that there are many more syscalls that handle communication with the file system, network, memory allocation, permissions, process control, which all require communication with the kernel, `strace` can be very helpful in better understanding how some aspects of a program work in case the source code is very complicated or unavailable.
 
 ### perf
 
