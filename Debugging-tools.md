@@ -183,4 +183,6 @@ Given that there are many more syscalls that handle communication with the file 
 
 ### Intel's VTune
 
-[Intel VTune](https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/vtune-profiler.html) seems to the same what `perf` already does but with a GUI.
+[Intel VTune](https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/vtune-profiler.html) seems to the same what `perf` already does but with a GUI. Here's an example output after running hotspot analysis on Madgraph NLO event generation, isolating to `smatrix_real` Fortran subroutine and filtering out the thread that took the longest to run:
+
+![](https://raw.githubusercontent.com/wiki/HEP-KBFI/tth-htt/figures/vtune_hotspot.png)
