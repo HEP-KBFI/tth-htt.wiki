@@ -64,3 +64,6 @@ Assuming that the directory you want to delete is at `$HOME/to_delete/`, you can
 rsync -a --delete $HOME/empty_dir/ $HOME/to_delete/
 ```
 If you want to delete multiple directories in this manner, you can always `mv` your stuff to `$HOME/to_delete/` and then run the above command.
+Though having to remember that long command and to create the empty can be hard, so instead you may just create a function to you .bashrc:
+```bash
+function rmsync(){ mkdir -p empty/ && rsync -r empty/ "$1" --delete && rm -r "$1" empty/; }
