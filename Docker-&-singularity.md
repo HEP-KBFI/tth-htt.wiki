@@ -41,6 +41,7 @@ docker run --rm --privileged                 \
 ```
 First and last lines are standard; the second line adds higher privileges to the docker instance; the third line makes a directory on the host machine accessible from the container instance.
 Note that using `~/host_dir` in the above command would create the mounting point in `/home/$USER/host_dir` where `$USER` is the host user name because the expression `~` is evaluated in the shell session of the host machine.
+Linking a local directory to the docker session can be useful in case you want to run DAS queries in docker. This can be achieved by passing your `.globus` directory (with necessary `*.pem` keys) via command line.
 
 For Ubuntu users who can't (e.g in GitHub action cloud) or don't want to use the '--privileged' options, it might be necessary to use also the following option to enable docker to mount CVMFS: --security-opt apparmor=unconfined
 
