@@ -26,10 +26,8 @@ Typically, we want to run a container application that has access to CVMFS, and 
 | `ktht/ci-worker`                                 | No                   | `root`        | [here](https://gitlab.cern.ch/kaehatah/ci-worker/-/blob/master/ci-base/Dockerfile)       | Forked, added EOS client  |
 | `ktht/cc7-cmssw-cvmfs`                           | Yes                  | `cmsusr`      | [here](https://github.com/ktht/cmssw-docker/blob/master/cc7-cvmfs/Dockerfile)       | Forked, added EOS client  |
 
-In case the CVMFS is natively supported in the image, it has to be run with higher privileges than `docker` initially supplies. These privileges are added with the following (`${RUN_OPTS}`) options:
-```bash
---cap-add SYS_ADMIN --device /dev/fuse -v /sys/fs/cgroup:/sys/fs/cgroup:ro
-```
+In case the CVMFS is natively supported in the image, it has to be run with higher privileges than `docker` initially supplies. These privileges are added with the following `--privileged` option.
+
 By default, the container instance cannot access any directories of the host machine. In order to make a directory on the host machine accessible from the instance, one has to add
 ```
 -v <path in host>:<path in instance>
@@ -37,15 +35,16 @@ By default, the container instance cannot access any directories of the host mac
 to the run command.
 For instance, if we want to run an image with native CVMFS and EOS support, and make a directory `some_dir` in our `$HOME` accessible in `~/host_dir` of the instance, we would have to run:
 ```bash
-docker run --rm                                                              \
-  --cap-add SYS_ADMIN --device /dev/fuse -v /sys/fs/cgroup:/sys/fs/cgroup:ro \
-  -v ~/Docker/some_dir:/home/cmsusr/host_dir                                 \
+docker run --rm --privileged                 \
+  -v ~/Docker/some_dir:/home/cmsusr/host_dir \
   -it ktht/cc7-cmssw-cvmfs /bin/bash
 ```
 First and last lines are standard; the second line adds higher privileges to the docker instance; the third line makes a directory on the host machine accessible from the container instance.
 Note that using `~/host_dir` in the above command would create the mounting point in `/home/$USER/host_dir` where `$USER` is the host user name because the expression `~` is evaluated in the shell session of the host machine.
 
 For Ubuntu users who can't (e.g in GitHub action cloud) or don't want to use the '--privileged' options, it might be necessary to use also the following option to enable docker to mount CVMFS: --security-opt apparmor=unconfined
+
+The development of the official images is available in https://gitlab.cern.ch/cms-cloud/cmssw-docker
 
 ### Singularity
 
