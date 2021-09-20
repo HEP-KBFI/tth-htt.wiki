@@ -5,7 +5,7 @@ Documentation available at: https://twiki.cern.ch/twiki/bin/viewauth/CMS/Rucio
 Add this to your `$HOME/.bashrc`:
 ```bash
 export RUCIO_ACCOUNT=yourcmsusername
-alias rucio='rucio --ca-certificate /home/$USER/.globus/usercert.pem'
+#alias rucio='rucio --ca-certificate /home/$USER/.globus/usercert.pem' # NOT A GOOD IDEA ANYMORE
 ```
 The first line makes it easier to perform `rucio` calls that use this environment variable, such as
 ```bash
