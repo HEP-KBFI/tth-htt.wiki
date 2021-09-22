@@ -173,7 +173,7 @@
 
 ### Misc
 
-- https://cms-service-dqm.web.cern.ch/cms-service-dqm/CAF/certification/ -- PU and Golden JSONs;
+- https://cms-service-dqmdc.web.cern.ch/CAF/certification/ -- PU and Golden JSONs;
 - https://account.cern.ch/account/ -- account management (lxplus/AFS config, web hosting)
 - https://its.cern.ch/jira -- CERN Jira
 - https://cms-cric.cern.ch/ -- overview of CMS computing resources
