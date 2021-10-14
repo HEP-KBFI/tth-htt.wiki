@@ -168,6 +168,7 @@
 - https://twiki.cern.ch/twiki/bin/view/CMS/XSecDBTool -- tool for obtaining cross section
 - https://twiki.cern.ch/twiki/bin/view/CMS/PileupJSONFileforData -- pileup
 - https://twiki.cern.ch/twiki/bin/viewauth/CMS/Internal/TdrProcessing -- procedure for creating TDR
+- https://twiki.cern.ch/twiki/bin/viewauth/CMS/PDFatCMS -- PDF recommendations
     
 <a name="misc"/>
 
