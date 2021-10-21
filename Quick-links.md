@@ -25,6 +25,8 @@
 - https://cms-pdmv.gitbook.io/ -- PdmV information hub
 - https://cms-pdmv.cern.ch/grasp/ -- GrASP
 - https://twiki.cern.ch/twiki/bin/view/CMS/MCKnownIssues -- known issues with centrally produced samples
+- https://twiki.cern.ch/twiki/bin/view/CMS/PdmVMcMScript -- McM scripting
+- https://twiki.cern.ch/twiki/bin/view/CMS/DBS3APIInstructions -- access DAS via Python
 
 <a name="cmssw"/>
 
