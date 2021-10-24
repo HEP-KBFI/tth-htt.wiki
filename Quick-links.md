@@ -29,7 +29,6 @@
 - https://cms-pdmv.cern.ch/mcm/restapi/ -- McM API
 - https://twiki.cern.ch/twiki/bin/view/CMS/DBS3APIInstructions -- access DAS via Python
 - https://cms-http-group.web.cern.ch/cms-http-group/apidoc/dbs3-client/current/dbs.apis.html -- DAS client API
-    - https://gitlab.cern.ch/-/snippets/1877 -- script for querying dataset information
 
 <a name="cmssw"/>
 
