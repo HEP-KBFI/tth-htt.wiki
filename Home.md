@@ -25,6 +25,10 @@ Welcome to tth-htt wiki! Pick your favorite topic:
 * [HDFS python module](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-python-module)
 * [HDFS plugin](https://github.com/HEP-KBFI/tth-htt/wiki/HDFS#hdfs-plugin)
 
+**[McM and XSDB queries](https://github.com/HEP-KBFI/tth-htt/wiki/McM-and-XSDB-queries)**
+* [McM](https://github.com/HEP-KBFI/tth-htt/wiki/McM-and-XSDB-queries#mcm)
+* [XSDB](https://github.com/HEP-KBFI/tth-htt/wiki/McM-and-XSDB-queries#xsdb)
+
 **[Ntuple production & post processing](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing)**
 * [Ntuple production](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#ntuple-production)
     * [Preparing CMSSW area](https://github.com/HEP-KBFI/tth-htt/wiki/Ntuple-production-&-post-processing#preparing-cmssw-area)
