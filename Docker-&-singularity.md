@@ -51,14 +51,18 @@ The development of the official images is available in https://gitlab.cern.ch/cm
 
 More information can be found in [CMSSW documentation](https://cms-sw.github.io/singularity.html) as well as on [these slides](https://indico.cern.ch/event/612601/contributions/2495602/attachments/1424434/2184476/Singularity-in-CMS-v2.pdf).
 List of singularity images can be found [here](https://github.com/opensciencegrid/cvmfs-singularity-sync/blob/master/docker_images.txt).
-Here's how to bring up a CC7 session with singularity on manivald:
+Here's how to bring up a session with singularity on manivald:
 ```bash
 singularity exec --home $HOME:/srv        \
   --bind /cvmfs --bind /hdfs --bind /home \
   --pwd /srv --contain --ipc --pid        \
-  /cvmfs/singularity.opensciencegrid.org/kreczko/workernode:centos7 bash
+  <container> bash
 ```
-Hadoop is configured differently in this image than it is in the host environment. When making native Hadoop commands, one has to always specify the address to the namenode (`hdfs-nn:9000`).
+One can use `/cvmfs/singularity.opensciencegrid.org/kreczko/workernode:centos7` for CC7 and `/cvmfs/singularity.opensciencegrid.org/cmssw/cms:rhel8` for CC8.
+The above command can be wrapped into a function that takes the container name as argument.
+Implementing such function in `.bashrc` would make it convenient to start the singularity session without having to recall all of its parameters.
+
+Hadoop is configured differently in CC7 image than it is in the host environment. When making native Hadoop commands, one has to always specify the address to the namenode (`hdfs-nn:9000`).
 This means that commands such as
 ```bash
 hdfs dfs -ls /local/$USER
@@ -68,5 +72,6 @@ need to be turned into
 hdfs dfs -fs hdfs-nn:9000 -ls /local/$USER
 ```
 in this particular singularity instance.
+CC8 image appears do not have native Hadoop support.
 
 See also: https://github.com/HEP-KBFI/singularity/blob/master/README.md
