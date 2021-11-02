@@ -74,4 +74,6 @@ hdfs dfs -fs hdfs-nn:9000 -ls /local/$USER
 in this particular singularity instance.
 CC8 image appears do not have native Hadoop support.
 
+Singularity is able to run docker images if they are prefixed with `docker://`.
+
 See also: https://github.com/HEP-KBFI/singularity/blob/master/README.md
