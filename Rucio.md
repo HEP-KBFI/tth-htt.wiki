@@ -24,4 +24,5 @@ rucio add-rule --ask-approval $(cat datasets.txt | sed 's/^/cms:/g' | tr '\n' ' 
 ```
 If you already a quota set up for you and the rule to copy over the samples is below the quota threshold, then you don't need to include `--ask-approval` to your command.
 
-You can follow the progress of your data transfer rules and check the status of our tier from this link: https://cms-rucio-webui.cern.ch/
+You can follow the progress of your data transfer rules and check the status of our tier from this link:  
+https://cms-rucio-webui.cern.ch/
