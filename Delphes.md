@@ -35,7 +35,7 @@ Decrease the jet cone radius from 0.5 to 0.4:
 sed -i -e 's/set ParameterR 0.5/set ParameterR 0.4/g' cards/delphes_card_CMS_PileUp.tcl
 ```
 
-Decrease the average number of PU interactions from 50 to 32 (corresponding to 69.2 minimum bias cross section, see [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/LumiPublicResults)):
+Decrease the average number of PU interactions from 50 to 32 (corresponding to 69.2 mb minimum bias cross section, see [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/LumiPublicResults)):
 ```bash
 sed -i -e 's/set MeanPileUp 50/set MeanPileUp 32/g' cards/delphes_card_CMS_PileUp.tcl
 ```
