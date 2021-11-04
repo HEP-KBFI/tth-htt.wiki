@@ -25,6 +25,8 @@ rm -f output.root # otherwise the next line produces an error if the file exists
 ```
 
 `input.root` can be any ROOT file in CMS data tier format that stores `std::vector<reco::GenParticle>` (and possibly `std::vector<pat::PackedGenParticle>`), such as `GEN`, `GEN-SIM`, `AODSIM` or `MINIAODSIM`.
+The `DelphesCMSFWLite` command can be cancelled at any time.
+Whatever has been processed during the execution will be saved to an Ntuple called `output.root`.
 
 ### Customization
 
