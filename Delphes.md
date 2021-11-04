@@ -24,3 +24,8 @@ With an average of 50 pileup interactions per event using CMS Run 2 configuratio
 ```
 
 `input.root` can be any ROOT file in CMS data tier format that stores `std::vector<reco::GenParticle>` (and possibly `std::vector<pat::PackedGenParticle>`), such as `GEN`, `GEN-SIM`, `AODSIM` or `MINIAODSIM`.
+
+Decrease the jet cone radius from 0.5 to 0.4:
+```bash
+sed -i -e 's/set ParameterR 0.5/set ParameterR 0.4/g' cards/delphes_card_CMS_PileUp.tcl
+```
