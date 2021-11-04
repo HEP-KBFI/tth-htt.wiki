@@ -20,12 +20,20 @@ make -j8 # build
 
 With an average of 50 pileup interactions per event using CMS Run 2 configuration:
 ```bash
+rm -f output.root # otherwise the next line produces an error if the file exists
 ./DelphesCMSFWLite cards/delphes_card_CMS_PileUp.tcl output.root input.root
 ```
 
 `input.root` can be any ROOT file in CMS data tier format that stores `std::vector<reco::GenParticle>` (and possibly `std::vector<pat::PackedGenParticle>`), such as `GEN`, `GEN-SIM`, `AODSIM` or `MINIAODSIM`.
 
+### Customization
+
 Decrease the jet cone radius from 0.5 to 0.4:
 ```bash
 sed -i -e 's/set ParameterR 0.5/set ParameterR 0.4/g' cards/delphes_card_CMS_PileUp.tcl
+```
+
+Decrease the average number of PU interactions from 50 to 32 (corresponding to 69.2 minimum bias cross section, see [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/LumiPublicResults)):
+```bash
+sed -i -e 's/set MeanPileUp 50/set MeanPileUp 32/g' cards/delphes_card_CMS_PileUp.tcl
 ```
