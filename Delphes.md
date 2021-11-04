@@ -18,7 +18,7 @@ make -j8 # build
 
 ### Run Delphes
 
-With an average of 50 pileup interactions per event using CMS Run 2 configuration:
+With an average of 50 pileup interactions per event using CMS Run 1 (?) configuration:
 ```bash
 rm -f output.root # otherwise the next line produces an error if the file exists
 ./DelphesCMSFWLite cards/delphes_card_CMS_PileUp.tcl output.root input.root
