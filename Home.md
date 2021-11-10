@@ -13,6 +13,7 @@ Welcome to tth-htt wiki! Pick your favorite topic:
     * [C++](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#c)
 * [Debugging runtime problems](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#debugging-runtime-problems)
     * [strace](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#strace)
+    * [gdb](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#gdb)
     * [perf](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#perf)
     * [Intel's VTune](https://github.com/HEP-KBFI/tth-htt/wiki/Debugging-tools#intels-vtune)
 
