@@ -12,6 +12,7 @@
     * [C++](#c)
 * [Debugging runtime problems](#debugging-runtime-problems)
     * [strace](#strace)
+    * [gdb](#gdb)
     * [perf](#perf)
     * [Intel's VTune](#intels-vtune)
 
@@ -176,6 +177,24 @@ And an example output:
 In this example, `strace` follows [`execve`](https://man7.org/linux/man-pages/man2/execve.2.html) syscalls that tell a current process to replace itself with a new process. This call usually follows after forking which is why there's `-f` flag that instructs `strace` to follow forks. Finally, `-s 9999` configures `strace` to show up to 9999 characters of syscall arguments (the default is just 32 characters).
 
 Given that there are many more syscalls that handle communication with the file system, network, memory allocation, permissions, process control, which all require communication with the kernel, `strace` can be very helpful in better understanding how some aspects of a program work in case the source code is very complicated or unavailable.
+
+### gdb
+
+[`gdb`](https://www.gnu.org/software/gdb/) or GNU Debugger is a handy tool in case you are struggling to find the cause for runtime errors such as segmentation violations, out-of-bounds array access etc, and your program is written in C or C++.
+It works by sandboxing the program and keeping track of each call.
+If a runtime error occurs, a stacktrace/backtrace (ie the chain of calls in the state of failure) can be printed on screen using the `bt` command.
+It can only produce a sensible output (such as function names, arguments and line numbers) if there are enough debug symbols present in the binary of your executable (and also in the shared libraries that are linked to the executable).
+The debug symbols can be enabled with compilation flag `-ggdb3`, but it's sometimes useful to accompany it with a flag that optimizes for debugging experience (`-Og`).
+If you're debugging a `cmsRun` of FWLite application, please follow the instructions given in the [valgrind](#valgrind) section.
+Minimal example:
+```
+$ gdb YourProgram # notice that there are no arguments
+> r arg1 arg2 ... # run the program with arguments (if any)
+> bt              # after your program crashes
+> q               # to quit the gdb session
+```
+The above is usually enough to debug simple problems.
+In more complicated settings, one can move between frames and print variables; utilize breakpoints and stepping into the functions; attach gdb to an already running program etc which won't be covered here.
 
 ### perf
 
