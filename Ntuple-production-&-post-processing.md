@@ -53,7 +53,7 @@ source /cvmfs/cms.cern.ch/crab3/crab.sh prod
 # on SL6 (deprecated)
 #source /cvmfs/grid.cern.ch/emi-ui-3.17.1-1_sl6v2/etc/profile.d/setup-ui-example.sh
 # on Centos7:
-source /cvmfs/grid.cern.ch/centos7-umd4-ui-4.0.3-1_191003/etc/profile.d/setup-c7-ui-example.sh
+source /cvmfs/grid.cern.ch/umd-c7ui-latest/etc/profile.d/setup-c7-ui-example.sh
 source /cvmfs/cms.cern.ch/cmsset_default.sh
 
 # create a dedicated CMSSW area to submit the jobs
