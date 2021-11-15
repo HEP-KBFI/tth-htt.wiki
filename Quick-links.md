@@ -64,6 +64,7 @@
 - https://codimd.web.cern.ch/ -- Pastebin / github gists alternative
 - https://gitlab.cern.ch/dashboard/snippets -- Pastebin / github gists alternative
 - https://e-groups.cern.ch/e-groups/EgroupsSearchForm.do -- searching for and subscribing to e-groups / mailing lists
+- https://cms-docdb.cern.ch/ -- CMS documents
 
 <a name="publications-&-references"/>
 
