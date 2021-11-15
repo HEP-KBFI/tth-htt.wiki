@@ -60,7 +60,9 @@
 - https://mattermost.cern.ch/ -- instant messaging
 - https://indico.cern.ch/ -- meeting agendas
 - https://cernbox.cern.ch/ -- like Dropbox, but for CERN
-- https://stikked.web.cern.ch/stikked/ -- like Pastebin, but for CERN
+- ~https://stikked.web.cern.ch/stikked/ -- like Pastebin, but for CERN~
+- https://codimd.web.cern.ch/ -- Pastebin / github gists alternative
+- https://gitlab.cern.ch/dashboard/snippets -- Pastebin / github gists alternative
 - https://e-groups.cern.ch/e-groups/EgroupsSearchForm.do -- searching for and subscribing to e-groups / mailing lists
 
 <a name="publications-&-references"/>
