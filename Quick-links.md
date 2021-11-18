@@ -111,6 +111,7 @@
 - https://cms-nanoaod-integration.web.cern.ch/integration/ -- generated documentation of NanoAOD branches and PRs
 - https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookNanoAOD -- NanoAOD workbook
 - https://gitlab.cern.ch/cms-nanoAOD/nanoaod-doc -- campaign descriptions
+- https://twiki.cern.ch/twiki/bin/viewauth/CMS/NanoGen -- NanoAOD from GEN/LHE tier
 - see also: [*A further reduction in CMS event data for analysis: the NANOAOD format*](https://doi.org/10.1051/epjconf/201921406021)
 
 <a name="grid-computing"/>
