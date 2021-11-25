@@ -22,7 +22,10 @@ If you want to copy over a bunch of datasets that are listed in, say, `datasets.
 ```bash
 rucio add-rule --ask-approval $(cat datasets.txt | sed 's/^/cms:/g' | tr '\n' ' ') 1 T2_EE_Estonia
 ```
-If you already a quota set up for you and the rule to copy over the samples is below the quota threshold, then you don't need to include `--ask-approval` to your command.
+If you already a quota set up for you and the rule to copy over the samples is below the quota threshold, then you don't need to include `--ask-approval` to your command:
+```bash
+rucio add-rule $(cat datasets.txt | sed 's/^/cms:/g' | tr '\n' ' ') 1 T2_EE_Estonia
+```
 
 You can follow the progress of your data transfer rules and check the status of our tier from this link:  
 https://cms-rucio-webui.cern.ch/
