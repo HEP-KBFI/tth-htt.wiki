@@ -72,7 +72,7 @@ externalLHEProducer = cms.EDProducer("ExternalLHEProducer",
 All you need is to pick the file in _any_ data tier, as long as it's in EDM format, and use the following function to retrieve the gridpack:
 ```bash
 get_gridpack() {
-  edmProvDump "$1" 2>/dev/null | grep gridpack | sed "s/'/ /g" | awk '{print $(NF - 1)}';
+  edmProvDump -f ExternalLHEProducer "$1" 2>/dev/null | grep gridpack | sed "s/'/ /g" | awk '{print $(NF - 1)}';
 }
 ```
 For example:
