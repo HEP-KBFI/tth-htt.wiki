@@ -85,6 +85,7 @@ get_gridpack root://cms-xrd-global.cern.ch//store/mc/RunIISummer20UL16NanoAODv9/
 ```
 If you want to dump Pythia showering settings that is typically included in the generator fragments, then you can just use `edmProvDump -f Pythia8HadronizerFilter` to get this information.
 None of this works if the provenance information is dropped from the input file (for instance during the post-processing).
+Moreover, EDM utilities are available only in CMSSW.
 
 <a name="xsdb"/>
 
