@@ -203,3 +203,4 @@
 - https://cms-hh.web.cern.ch/tools/inference/ -- documentation of HH inference tools
 - https://twiki.cern.ch/twiki/bin/viewauth/CMS/CitationsForGenerators -- citations for generators
 - https://cms-ml.github.io/documentation/ -- ML documentation
+- https://lpc.web.cern.ch/ -- LHC Programme Coordination (operational data)
