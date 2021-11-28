@@ -47,7 +47,8 @@
 - https://gitlab.cern.ch/ -- CERN gitlab
 - https://cms-conddb.cern.ch/cmsDbBrowser/ -- search and inspect GlobalTags
 - https://cms-service-lumi.web.cern.ch/cms-service-lumi/ -- tool to compute integrated luminosity of a dataset or an HLT path
-- https://cmswbm.cern.ch/cmsdb/servlet/RunSummary -- to inspect a data event for trigger menus, HLT paths and other details (*deprecated?!*)
+- ~https://cmswbm.cern.ch/cmsdb/servlet/RunSummary -- to inspect a data event for trigger menus, HLT paths and other details~ _deprecated_
+- https://cmsoms.cern.ch/cms/runs/summary -- to inspect a data event for trigger menus, HLT paths and other details
 - https://monit-grafana.cern.ch/ -- to monitor CRAB jobs
 - http://wlcg-sam-cms.cern.ch/templates/ember/#/historicalsmry -- to check the status of computing sites
 
@@ -60,7 +61,7 @@
 - https://mattermost.cern.ch/ -- instant messaging
 - https://indico.cern.ch/ -- meeting agendas
 - https://cernbox.cern.ch/ -- like Dropbox, but for CERN
-- ~https://stikked.web.cern.ch/stikked/ -- like Pastebin, but for CERN~
+- ~https://stikked.web.cern.ch/stikked/ -- like Pastebin, but for CERN~ _deprecated_
 - https://codimd.web.cern.ch/ -- Pastebin / github gists alternative
 - https://gitlab.cern.ch/dashboard/snippets -- Pastebin / github gists alternative
 - https://e-groups.cern.ch/e-groups/EgroupsSearchForm.do -- searching for and subscribing to e-groups / mailing lists
