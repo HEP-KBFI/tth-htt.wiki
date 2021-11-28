@@ -14,7 +14,7 @@ There are many tutorials about `docker` (for example [this one](https://docker-c
 1. start `dockerd` (the `docker` daemon process). For instance, in Arch Linux the commands that starts the daemon is `systemctl start docker`;
 2. pull the image with `docker pull ${IMAGE_ID}` where `${IMAGE_ID}` is an image identifier in the image registry. Pull the image only if you don't have it installed on your host (check with `docker image ls`);
 3. run the image interactively (`-it`) in a `bash` session with `docker run --rm ${RUN_OPTS} -it ${IMAGE_ID} /bin/bash` such that it cleans up after itself (`--rm`);
-4. optionally, end the `dockerd` process if you're done working with `docker`.
+4. optionally, end the `dockerd` process with `systemctl stop docker` if you're done working with `docker`.
 
 Typically, we want to run a container application that has access to CVMFS, and is capable of building CMSSW and our analysis software. The list of such images is given the table below. All listed images correspond Centos7 environment. If native CVMFS support is missing in any of the images, then it is expected that the host machine has access to CVMFS.
 
@@ -26,7 +26,7 @@ Typically, we want to run a container application that has access to CVMFS, and 
 | `ktht/ci-worker`                                 | No                   | `root`        | [here](https://gitlab.cern.ch/kaehatah/ci-worker/-/blob/master/ci-base/Dockerfile)       | Forked, added EOS client  |
 | `ktht/cc7-cmssw-cvmfs`                           | Yes                  | `cmsusr`      | [here](https://github.com/ktht/cmssw-docker/blob/master/cc7-cvmfs/Dockerfile)       | Forked, added EOS client  |
 
-In case the CVMFS is natively supported in the image, it has to be run with higher privileges than `docker` initially supplies. These privileges are added with the following `--privileged` option.
+In case the CVMFS is natively supported in the image, it has to be run with higher privileges than `docker` initially supplies. These privileges are added with the following `--privileged` option (which is equivalent to: `--cap-add SYS_ADMIN --device /dev/fuse -v /sys/fs/cgroup:/sys/fs/cgroup:ro` (?)).
 
 By default, the container instance cannot access any directories of the host machine. In order to make a directory on the host machine accessible from the instance, one has to add
 ```
@@ -41,7 +41,8 @@ docker run --rm --privileged                 \
 ```
 First and last lines are standard; the second line adds higher privileges to the docker instance; the third line makes a directory on the host machine accessible from the container instance.
 Note that using `~/host_dir` in the above command would create the mounting point in `/home/$USER/host_dir` where `$USER` is the host user name because the expression `~` is evaluated in the shell session of the host machine.
-Linking a local directory to the docker session can be useful in case you want to run DAS queries in docker. This can be achieved by passing your `.globus` directory (with necessary `*.pem` keys) via command line.
+Linking a local directory to the docker session can be useful in case you want to run DAS queries in docker. This can be achieved by passing your `~/.globus` directory (with necessary `*.pem` keys) via command line.
+In addition to the `~/.globus` directory, it's also beneficial to pass your `~/.ssh` directory to the docker image as well (to make repository cloning easier).
 
 For Ubuntu users who can't (e.g in GitHub action cloud) or don't want to use the '--privileged' options, it might be necessary to use also the following option to enable docker to mount CVMFS: --security-opt apparmor=unconfined
 
