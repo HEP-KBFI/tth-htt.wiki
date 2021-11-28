@@ -1,6 +1,7 @@
 #### Table of contents
 
 * [McM](#mcm)
+    * [Provenance](#provenance)
 * [XSDB](#xsdb)
 
 Thanks to [`cern-get-sso-cookie`](https://linux.web.cern.ch/docs/cernssocookie/) it is now possible to create a temporary secure connection that can be used to perform queries to various services provided by CERN.
@@ -68,7 +69,9 @@ externalLHEProducer = cms.EDProducer("ExternalLHEProducer",
 )
 ```
 
-**NB!** If the intention is to just get the gridpack of a sample and Pythia showering settings are irrelevant then querying McM is not necessary.
+### Provenance
+
+If the intention is to just get the gridpack of a sample and the fragment itself is irrelevant, and if the sample files are easily accessible, then querying McM is not necessary.
 All you need is to pick the file in _any_ data tier, as long as it's in EDM format, and use the following function to retrieve the gridpack:
 ```bash
 get_gridpack() {
@@ -80,7 +83,8 @@ For example:
 get_gridpack root://cms-xrd-global.cern.ch//store/mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/280000/80640BFB-6356-E548-95D7-33B727585FB1.root
 #> /cvmfs/cms.cern.ch/phys_generator/gridpacks/2017/13TeV/madgraph/V5_2.6.1/WJetsToLNu/WJetsToLNu_13TeV-madgraphMLM-pythia8_slc6_amd64_gcc630_CMSSW_9_3_16_tarball.tar.xz
 ```
-It does not work if the provenance information is dropped from the input file (for instance during the post-processing).
+If you want to dump Pythia showering settings that is typically included in the generator fragments, then you can just use `edmProvDump -f Pythia8HadronizerFilter` to get this information.
+None of this works if the provenance information is dropped from the input file (for instance during the post-processing).
 
 <a name="xsdb"/>
 
