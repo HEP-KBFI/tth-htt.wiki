@@ -49,6 +49,7 @@
 - https://cms-service-lumi.web.cern.ch/cms-service-lumi/ -- tool to compute integrated luminosity of a dataset or an HLT path
 - ~https://cmswbm.cern.ch/cmsdb/servlet/RunSummary -- to inspect a data event for trigger menus, HLT paths and other details~ _deprecated_
 - https://cmsoms.cern.ch/cms/runs/summary -- to inspect a data event for trigger menus, HLT paths and other details
+    - https://gitlab.cern.ch/cmsoms/oms-api-client -- API for CMS OMS
 - https://monit-grafana.cern.ch/ -- to monitor CRAB jobs
 - http://wlcg-sam-cms.cern.ch/templates/ember/#/historicalsmry -- to check the status of computing sites
 
@@ -204,3 +205,8 @@
 - https://twiki.cern.ch/twiki/bin/viewauth/CMS/CitationsForGenerators -- citations for generators
 - https://cms-ml.github.io/documentation/ -- ML documentation
 - https://lpc.web.cern.ch/ -- LHC Programme Coordination (operational data)
+- https://auth.docs.cern.ch/ -- authorization services
+    - https://application-portal.web.cern.ch/
+    - https://auth.docs.cern.ch/service-links/
+    - https://users-portal.web.cern.ch/
+- https://cmsweb.cern.ch/dqm/online/ -- DQM plots
