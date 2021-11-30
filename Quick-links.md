@@ -211,3 +211,4 @@
     - https://auth.docs.cern.ch/service-links/
     - https://users-portal.web.cern.ch/
 - https://cmsweb.cern.ch/dqm/online/ -- DQM plots
+- https://analysispreservation.cern.ch/ -- analysis preservation
