@@ -213,3 +213,4 @@
 - https://cmsweb.cern.ch/dqm/online/ -- DQM plots
 - https://analysispreservation.cern.ch/ -- analysis preservation
 - https://phonebook.cern.ch/ -- quickly find contact information
+- https://cms-project-generators.web.cern.ch/cms-project-generators/ -- MG5 models
