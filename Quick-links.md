@@ -52,6 +52,7 @@
 - https://cmsoms.cern.ch/cms/runs/summary -- to inspect a data event for trigger menus, HLT paths and other details
     - https://gitlab.cern.ch/cmsoms/oms-api-client -- API for CMS OMS
 - https://monit-grafana.cern.ch/ -- to monitor CRAB jobs
+    - https://monit-grafana.cern.ch/goto/2XCqKhrGk -- status of tiers
 - http://wlcg-sam-cms.cern.ch/templates/ember/#/historicalsmry -- to check the status of computing sites
 
 <a name="information-sharing"/>
