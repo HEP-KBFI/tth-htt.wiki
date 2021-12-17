@@ -54,9 +54,9 @@ More information can be found in [CMSSW documentation](https://cms-sw.github.io/
 List of singularity images can be found [here](https://github.com/opensciencegrid/cvmfs-singularity-sync/blob/master/docker_images.txt).
 Here's how to bring up a session with singularity on manivald:
 ```bash
-singularity exec --home $HOME:/srv        \
-  --bind /cvmfs --bind /hdfs --bind /home \
-  --pwd /srv --contain --ipc --pid        \
+singularity exec --home $HOME:/home/cmsusr \
+  --bind /cvmfs --bind /hdfs --bind /home  \
+  --pwd /home/cmsusr --contain --ipc --pid \
   <container> bash
 ```
 One can use `/cvmfs/singularity.opensciencegrid.org/kreczko/workernode:centos7` for CC7 and `/cvmfs/singularity.opensciencegrid.org/cmssw/cms:rhel8` for CC8.
