@@ -73,7 +73,7 @@ git checkout production_legacy_v5
 git pull
 
 # important
-git clone -b production_legacy_v7 https://github.com/HEP-KBFI/tth-nanoAOD $CMSSW_BASE/src/tthAnalysis/NanoAOD
+git clone -b production_legacy_v9 https://github.com/HEP-KBFI/tth-nanoAOD $CMSSW_BASE/src/tthAnalysis/NanoAOD
 
 # compile
 cd $CMSSW_BASE/src
