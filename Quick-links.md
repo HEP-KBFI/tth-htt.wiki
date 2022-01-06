@@ -215,3 +215,4 @@
 - https://analysispreservation.cern.ch/ -- analysis preservation
 - https://phonebook.cern.ch/ -- quickly find contact information
 - https://cms-project-generators.web.cern.ch/cms-project-generators/ -- MG5 models
+- https://icms.cern.ch/tools-api/cadi/checkLatexBuild -- for validating Latex code of PAS and papers
