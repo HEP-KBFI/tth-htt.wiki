@@ -217,3 +217,4 @@
 - https://cms-project-generators.web.cern.ch/cms-project-generators/ -- MG5 models
 - https://icms.cern.ch/tools-api/cadi/checkLatexBuild -- for validating Latex code of PAS and papers
 - https://lms.cern.ch/ -- learning hub
+- https://ispy-webgl.web.cern.ch/ -- event display
