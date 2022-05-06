@@ -26,6 +26,8 @@ If you already a quota set up for you and the rule to copy over the samples is b
 ```bash
 rucio add-rule $(cat datasets.txt | sed 's/^/cms:/g' | tr '\n' ' ') 1 T2_EE_Estonia
 ```
+The input file (`datasets.txt`) should include the DBS names of each sample, one per line.
+It is also possible to create rules for individual lines, in which case there should be one LFN (logical file name) per line that starts with `/store/mc` (or with `/store/data` if you want to copy individual data files).
 
 You can follow the progress of your data transfer rules and check the status of our tier from this link:  
 https://cms-rucio-webui.cern.ch/
