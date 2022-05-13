@@ -79,6 +79,8 @@
     - http://cms.cern.ch/iCMS/analysisadmin/cadilines -- CADI (search ANs)
     - http://cms.cern.ch/iCMS/jsp/iCMS.jsp -- manage your own papers
 - https://cms-results.web.cern.ch/cms-results/public-results/publications -- CMS publications
+- https://cms-results-search.web.cern.ch/ -- search engine for CMS publications
+- https://twiki.cern.ch/twiki/bin/view/AtlasPublic/HiggsPublicResults -- search engine for Higgs publications by ATLAS
 - https://cmssdt.gitbook.io/wiki/ -- yet another Wiki (oriented towards new devs)
 
 <a name="repositories"/>
