@@ -221,3 +221,4 @@
 - https://lms.cern.ch/ -- learning hub
 - https://ispy-webgl.web.cern.ch/ -- event display
 - https://op-webtools.web.cern.ch/ -- OP Webtools
+- https://newdle.cern.ch/ -- Doodle-style polling
