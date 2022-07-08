@@ -14,7 +14,12 @@ rucio list-rules --account $RUCIO_ACCOUNT
 As for the second line in the `.bashrc`, apparently `rucio` requires to specify the certificate in each and every call, but it defaults to a path that we don't normally have write access to.
 Thus, it's easier to override the default path to the certificate by creating an alias accordingly.
 
-Make sure that your grid proxy is always open when working with `rucio`.
+Make sure that your grid proxy is always open when working with `rucio`:
+```bash
+source /cvmfs/grid.cern.ch/umd-c7ui-latest/etc/profile.d/setup-c7-ui-example.sh
+voms-proxy-init -voms cms
+# voms-proxy-destroy # once you're done
+```
 
 ---
 
