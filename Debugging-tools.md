@@ -74,12 +74,13 @@ The log file can be turned into a plot detailing the VSIZE, PSS, RSS memory and 
 
 [Valgrind](https://valgrind.org/) bundle refers to a collection of profiling programs, each of which have specific purpose and range of applications. The most useful of those are described here.
 
-If you're trying to debug an FWLite application with any of the Valgrind tools, you need to make sure that the debug symbols in all of your binaries and libraries are enabled. You can do that by adding `-ggdb3`, and also replacing replacing any other optimization flag, such as `-O3` with debugger-friendly option `-Og` in `BuildFile.xml`:
+If you're trying to debug an FWLite application with any of the Valgrind tools, you need to make sure that the debug symbols in all of your binaries and libraries are enabled. You can do that by rebuilding your project with `gdb`-friendly compilation flags:
 
 ```xml
-<Flags CXXFLAGS="-ggdb3 -Og" /> <!-- can keep other flags if you have any !>
+scram b clean
+USER_CXXFLAGS="-g -Og" scram b -j8
 ```
-Note that these compilation flags are also relevant when debugging in `gdb`.
+Note that these compilation flags are also relevant when debugging in `gdb`. Remember to rebuild your project with the default compilation flags (ie without `USER_CXXFLAGS`) when running your programs in normal operation.
 
 When debugging a program that runs via `cmsRun`, you might have to use `cmsRunGlibC` instead.
 
