@@ -82,6 +82,7 @@
 - https://cms-results-search.web.cern.ch/ -- search engine for CMS publications
 - https://twiki.cern.ch/twiki/bin/view/AtlasPublic/HiggsPublicResults -- search engine for Higgs publications by ATLAS
 - https://cmssdt.gitbook.io/wiki/ -- yet another Wiki (oriented towards new devs)
+- https://cms-mgt-conferences.web.cern.ch/ -- conference submissions
 
 <a name="repositories"/>
 
