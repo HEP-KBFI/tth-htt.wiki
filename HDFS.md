@@ -1,3 +1,6 @@
+**ATTENTION! AS OF OCTOBER 2022 THE HADOOP FILE SYSTEM HAS BEEN PHASED OUT IN FAVOR OF CEPH**  
+See [this page](https://github.com/HEP-KBFI/tth-htt/wiki/squeue-&-CephFS-cheat-sheet#cephfs) for some basic commands that can be used with Ceph.
+
 #### Table of contents
 
 * [General](#general)
