@@ -186,6 +186,7 @@
 - https://twiki.cern.ch/twiki/bin/viewauth/CMS/Internal/TdrProcessing -- procedure for creating TDR
 - https://twiki.cern.ch/twiki/bin/viewauth/CMS/PDFatCMS -- PDF recommendations
 - https://twiki.cern.ch/twiki/bin/view/CMS/CMSPubComm -- PubComm Twiki
+- https://twiki.cern.ch/twiki/bin/view/CMSPublic/FacilitiesServices -- links to facilities & services (eg site status)
     
 <a name="misc"/>
 
