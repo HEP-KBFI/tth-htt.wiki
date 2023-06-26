@@ -226,4 +226,4 @@
 - https://op-webtools.web.cern.ch/ -- OP Webtools
 - https://newdle.cern.ch/ -- Doodle-style polling
 - https://greybook.cern.ch/ -- misc info about the LHC experiments
-- https://icms.cern.ch/epr/ -- EPR tool
+- https://icms.cern.ch/epr/ -- EPR pledges
