@@ -60,7 +60,7 @@
 
 - https://hypernews.cern.ch/HyperNews/CMS/top.pl -- CMS HyperNews (_deprecated_ by the end of 2021)
 - https://cms-talk.web.cern.ch/ -- discussion forum (successor to CMS HyperNews)
-- https://mattermost.cern.ch/ -- instant messaging
+- https://mattermost.web.cern.ch/ -- instant messaging
 - https://indico.cern.ch/ -- meeting agendas
 - https://cernbox.cern.ch/ -- like Dropbox, but for CERN
 - ~https://stikked.web.cern.ch/stikked/ -- like Pastebin, but for CERN~ _deprecated_
