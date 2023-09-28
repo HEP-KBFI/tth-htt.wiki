@@ -188,6 +188,7 @@
 - https://twiki.cern.ch/twiki/bin/view/CMS/CMSPubComm -- PubComm Twiki
 - https://twiki.cern.ch/twiki/bin/view/CMS/Internal/FigGuidelines -- guidelines for formatting figures in CMS publications
 - https://twiki.cern.ch/twiki/bin/view/CMSPublic/FacilitiesServices -- links to facilities & services (eg site status)
+- https://twiki.cern.ch/twiki/bin/view/CMS/BrilcalcQuickStart -- brilconda
     
 <a name="misc"/>
 
